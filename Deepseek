@@ -19,7 +19,7 @@
         {
           "action": "game_set_region",
           "values": [
-            { "name": "location1", "value": { "type": "location", "x": 0, "y": 65, "z": 0, "yaw": 0, "pitch": 0 } },
+            { "type": "location", "x": 0, "y": 65, "z": 0, "yaw": 0, "pitch": 0 },
             { "name": "location2", "value": { "type": "location", "x": 0, "y": 70, "z": 10, "yaw": 0, "pitch": 0 } },
             { "name": "block", "value": { "type": "item", "item": "H4sIAAAAAAAA/+NiYGBm4HZJLEkMSy0qzszPY2AQVudgYMpMYRDNzcxLTS5KTCuxKkpMSsosic/ITEllZmBNzi/NK2FgYGBkAADedcXrPgAAAA==" } }
           ]
