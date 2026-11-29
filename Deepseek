@@ -1,7 +1,7 @@
 {
   "name": "runner_sim",
   "display_name": "Симулятор бега",
-  "description": "ПКМ часами — старт, компасом — финиш, бумагой — рекорд, золотым блоком — топ. Топ пересоздаётся при старте мира.",
+  "description": "ПКМ часами — старт, компасом — финиш, бумагой — рекорд, золотым блоком — топ. Топ пересоздаётся при старте мира. Время в тиках; если timestamp в мс — замени 20 на 1000 в %math.",
   "handlers": [
     {
       "type": "event",
@@ -22,6 +22,70 @@
       "event": "player_join",
       "position": 1,
       "operations": [
+        {
+          "action": "if_variable_exists",
+          "values": [
+            { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%набор_выдан", "scope": "save" } }
+          ],
+          "operations": [],
+          "is_inverted": true
+        },
+        {
+          "action": "if_variable_exists",
+          "values": [
+            { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%набор_выдан", "scope": "save" } }
+          ],
+          "is_inverted": true,
+          "operations": [
+            {
+              "action": "player_give_items",
+              "values": [
+                {
+                  "name": "items",
+                  "value": {
+                    "type": "array",
+                    "values": [
+                      { "type": "item", "item": "H4sIAAAAAAAA/+NiYGBm4HZJLEkMSy0qzszPY2AQVudgYMpMYeDPzcxLTS5KTCuxSs7JT85mZmBNzi/NK2FgYGBkAAA1Vyt3OAAAAA==" },
+                      { "type": "item", "item": "H4sIAAAAAAAA/+NiYGBm4HZJLEkMSy0qzszPY2AQVudgYMpMYRDMzcxLTS5KTCuxSs7PLUgsLmZmYE3OL80rYWBgYGQAACZn8Hk6AAAA" },
+                      { "type": "item", "item": "H4sIAAAAAAAA/+NiYGBm4HZJLEkMSy0qzszPY2AQVudgYMpMYeDPzcxLTS5KTCuxKkgsSC1iZmBNzi/NK2FgYGBkAAAnO2MjOAAAAA==" },
+                      { "type": "item", "item": "H4sIAAAAAAAA/+NiYGBm4HZJLEkMSy0qzszPY2AQVudgYMpMYRDJzcxLTS5KTCuxSs/PSYlPyslPzmZmYE3OL80rYWBgYGQAAN341BI9AAAA" }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%набор_выдан", "scope": "save" } },
+                { "name": "value", "value": { "type": "number", "number": 1.0 } }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "if_variable_exists",
+          "values": [
+            { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%лучшее", "scope": "save" } }
+          ],
+          "is_inverted": true,
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%лучшее", "scope": "save" } },
+                { "name": "value", "value": { "type": "number", "number": 999999.0 } }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%бежит", "scope": "game" } },
+            { "name": "value", "value": { "type": "number", "number": 0.0 } }
+          ]
+        },
         {
           "action": "player_send_message",
           "values": [
@@ -54,7 +118,7 @@
               "value": {
                 "type": "array",
                 "values": [
-                  { "type": "item", "item": "{Count:1b,id:\"minecraft:clock\"}" }
+                  { "type": "item", "item": "H4sIAAAAAAAA/+NiYGBm4HZJLEkMSy0qzszPY2AQVudgYMpMYeDPzcxLTS5KTCuxSs7JT85mZmBNzi/NK2FgYGBkAAA1Vyt3OAAAAA==" }
                 ]
               }
             }
@@ -72,7 +136,7 @@
               "value": {
                 "type": "array",
                 "values": [
-                  { "type": "item", "item": "{Count:1b,id:\"minecraft:compass\"}" }
+                  { "type": "item", "item": "H4sIAAAAAAAA/+NiYGBm4HZJLEkMSy0qzszPY2AQVudgYMpMYRDMzcxLTS5KTCuxSs7PLUgsLmZmYE3OL80rYWBgYGQAACZn8Hk6AAAA" }
                 ]
               }
             }
@@ -90,7 +154,7 @@
               "value": {
                 "type": "array",
                 "values": [
-                  { "type": "item", "item": "{Count:1b,id:\"minecraft:paper\"}" }
+                  { "type": "item", "item": "H4sIAAAAAAAA/+NiYGBm4HZJLEkMSy0qzszPY2AQVudgYMpMYeDPzcxLTS5KTCuxKkgsSC1iZmBNzi/NK2FgYGBkAAAnO2MjOAAAAA==" }
                 ]
               }
             }
@@ -108,7 +172,7 @@
               "value": {
                 "type": "array",
                 "values": [
-                  { "type": "item", "item": "{Count:1b,id:\"minecraft:gold_block\"}" }
+                  { "type": "item", "item": "H4sIAAAAAAAA/+NiYGBm4HZJLEkMSy0qzszPY2AQVudgYMpMYRDJzcxLTS5KTCuxSs/PSYlPyslPzmZmYE3OL80rYWBgYGQAAN341BI9AAAA" }
                 ]
               }
             }
@@ -155,6 +219,22 @@
       "position": 4,
       "operations": [
         {
+          "action": "if_variable_equals",
+          "values": [
+            { "name": "compare", "value": { "type": "array", "values": [{ "type": "number", "number": 1.0 }] } },
+            { "name": "value", "value": { "type": "variable", "variable": "%player_uuid%бежит", "scope": "game" } }
+          ],
+          "operations": [
+            {
+              "action": "player_send_message",
+              "values": [
+                { "name": "messages", "value": { "type": "array", "values": [{ "type": "text", "text": "&#FF8888Ты уже бежишь! Сначала финиш компасом.", "parsing": "legacy" }] } }
+              ]
+            },
+            { "action": "control_end_thread", "values": [] }
+          ]
+        },
+        {
           "action": "set_variable_value",
           "values": [
             { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%старт", "scope": "game" } },
@@ -186,116 +266,155 @@
       "position": 5,
       "operations": [
         {
-          "action": "if_variable_not_equals",
+          "action": "if_variable_equals",
           "values": [
             { "name": "compare", "value": { "type": "array", "values": [{ "type": "number", "number": 0.0 }] } },
             { "name": "value", "value": { "type": "variable", "variable": "%player_uuid%бежит", "scope": "game" } }
           ],
           "operations": [
             {
+              "action": "player_send_message",
+              "values": [
+                { "name": "messages", "value": { "type": "array", "values": [{ "type": "text", "text": "&#FF8888Сначала старт — ПКМ часами.", "parsing": "legacy" }] } }
+              ]
+            },
+            { "action": "control_end_thread", "values": [] }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%финиш", "scope": "game" } },
+            { "name": "value", "value": { "type": "game_value", "game_value": "timestamp", "selection": "null" } }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%время", "scope": "game" } },
+            { "name": "value", "value": { "type": "number", "number": "%math(%var(%player_uuid%финиш)-%var(%player_uuid%старт))" } }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%бежит", "scope": "game" } },
+            { "name": "value", "value": { "type": "number", "number": 0.0 } }
+          ]
+        },
+        {
+          "action": "if_variable_greater_or_equals",
+          "values": [
+            { "name": "value", "value": { "type": "variable", "variable": "%player_uuid%лучшее", "scope": "save" } },
+            { "name": "compare", "value": { "type": "number", "number": 999999.0 } }
+          ],
+          "operations": [
+            {
               "action": "set_variable_value",
               "values": [
-                { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%финиш", "scope": "game" } },
-                { "name": "value", "value": { "type": "game_value", "game_value": "timestamp", "selection": "null" } }
+                { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%лучшее", "scope": "save" } },
+                { "name": "value", "value": { "type": "variable", "variable": "%player_uuid%время", "scope": "game" } }
               ]
             },
             {
               "action": "set_variable_value",
               "values": [
-                { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%время", "scope": "game" } },
-                { "name": "value", "value": { "type": "number", "number": "%math(%var(%player_uuid%финиш)-%var(%player_uuid%старт))" } }
+                { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%лучшее_ник", "scope": "save" } },
+                { "name": "value", "value": { "type": "game_value", "game_value": "name", "selection": "{\"type\":\"default\"}" } }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "if_variable_less",
+          "values": [
+            { "name": "value", "value": { "type": "variable", "variable": "%player_uuid%время", "scope": "game" } },
+            { "name": "compare", "value": { "type": "variable", "variable": "%player_uuid%лучшее", "scope": "save" } }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%лучшее", "scope": "save" } },
+                { "name": "value", "value": { "type": "variable", "variable": "%player_uuid%время", "scope": "game" } }
               ]
             },
             {
               "action": "set_variable_value",
               "values": [
-                { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%бежит", "scope": "game" } },
+                { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%лучшее_ник", "scope": "save" } },
+                { "name": "value", "value": { "type": "game_value", "game_value": "name", "selection": "{\"type\":\"default\"}" } }
+              ]
+            },
+            {
+              "action": "set_variable_text",
+              "values": [
+                { "name": "text", "value": { "type": "array", "values": [
+                  { "type": "variable", "variable": "%player_uuid%время", "scope": "game" },
+                  { "type": "text", "text": "|", "parsing": "plain" },
+                  { "type": "text", "text": "%player_uuid%", "parsing": "plain" },
+                  { "type": "text", "text": "|", "parsing": "plain" },
+                  { "type": "text", "text": "%player%", "parsing": "legacy" }
+                ] } },
+                { "name": "variable", "value": { "type": "variable", "variable": "new_entry", "scope": "line" } },
+                { "name": "merging", "value": { "type": "enum", "enum": "CONCATENATION" } }
+              ]
+            },
+            {
+              "action": "set_variable_create_list",
+              "values": [
+                { "name": "values", "value": { "type": "array", "values": [] } },
+                { "name": "variable", "value": { "type": "variable", "variable": "new_top", "scope": "line" } }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                { "name": "variable", "value": { "type": "variable", "variable": "inserted", "scope": "line" } },
                 { "name": "value", "value": { "type": "number", "number": 0.0 } }
               ]
             },
             {
-              "action": "if_variable_less",
+              "action": "repeat_for_each_in_list",
               "values": [
-                { "name": "value", "value": { "type": "variable", "variable": "%player_uuid%время", "scope": "game" } },
-                { "name": "compare", "value": { "type": "variable", "variable": "%player_uuid%лучшее", "scope": "save" } }
+                { "name": "index_variable", "value": {} },
+                { "name": "value_variable", "value": { "type": "variable", "variable": "entry", "scope": "line" } },
+                { "name": "list", "value": { "type": "variable", "variable": "топ_5", "scope": "save" } }
               ],
               "operations": [
                 {
-                  "action": "set_variable_value",
+                  "action": "set_variable_split_text",
                   "values": [
-                    { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%лучшее", "scope": "save" } },
-                    { "name": "value", "value": { "type": "variable", "variable": "%player_uuid%время", "scope": "game" } }
+                    { "name": "variable", "value": { "type": "variable", "variable": "split_arr", "scope": "line" } },
+                    { "name": "text", "value": { "type": "variable", "variable": "entry", "scope": "line" } },
+                    { "name": "delimiter", "value": { "type": "text", "text": "|", "parsing": "plain" } }
                   ]
                 },
                 {
-                  "action": "set_variable_value",
+                  "action": "set_variable_get_list_value",
                   "values": [
-                    { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%лучшее_ник", "scope": "save" } },
-                    { "name": "value", "value": { "type": "game_value", "game_value": "name", "selection": "{\"type\":\"default\"}" } }
+                    { "name": "variable", "value": { "type": "variable", "variable": "entry_uuid", "scope": "line" } },
+                    { "name": "list", "value": { "type": "variable", "variable": "split_arr", "scope": "line" } },
+                    { "name": "number", "value": { "type": "number", "number": 1.0 } },
+                    { "name": "default_value", "value": { "type": "text", "text": "", "parsing": "plain" } }
                   ]
                 },
                 {
-                  "action": "set_variable_text",
+                  "action": "set_variable_get_list_value",
                   "values": [
-                    { "name": "text", "value": { "type": "array", "values": [
-                      { "type": "variable", "variable": "%player_uuid%время", "scope": "game" },
-                      { "type": "text", "text": "|", "parsing": "plain" },
-                      { "type": "text", "text": "%player_uuid%", "parsing": "plain" },
-                      { "type": "text", "text": "|", "parsing": "plain" },
-                      { "type": "text", "text": "%player%", "parsing": "legacy" }
-                    ] } },
-                    { "name": "variable", "value": { "type": "variable", "variable": "new_entry", "scope": "line" } },
-                    { "name": "merging", "value": { "type": "enum", "enum": "CONCATENATION" } }
+                    { "name": "variable", "value": { "type": "variable", "variable": "entry_time_str", "scope": "line" } },
+                    { "name": "list", "value": { "type": "variable", "variable": "split_arr", "scope": "line" } },
+                    { "name": "number", "value": { "type": "number", "number": 0.0 } },
+                    { "name": "default_value", "value": { "type": "text", "text": "", "parsing": "plain" } }
                   ]
                 },
                 {
-                  "action": "set_variable_create_list",
+                  "action": "if_variable_not_equals",
                   "values": [
-                    { "name": "values", "value": { "type": "array", "values": [] } },
-                    { "name": "variable", "value": { "type": "variable", "variable": "new_top", "scope": "line" } }
-                  ]
-                },
-                {
-                  "action": "set_variable_value",
-                  "values": [
-                    { "name": "variable", "value": { "type": "variable", "variable": "inserted", "scope": "line" } },
-                    { "name": "value", "value": { "type": "number", "number": 0.0 } }
-                  ]
-                },
-                {
-                  "action": "repeat_for_each_in_list",
-                  "values": [
-                    { "name": "index_variable", "value": {} },
-                    { "name": "value_variable", "value": { "type": "variable", "variable": "entry", "scope": "line" } },
-                    { "name": "list", "value": { "type": "variable", "variable": "топ_5", "scope": "save" } }
+                    { "name": "compare", "value": { "type": "array", "values": [{ "type": "text", "text": "", "parsing": "plain" }] } },
+                    { "name": "value", "value": { "type": "variable", "variable": "entry_uuid", "scope": "line" } }
                   ],
                   "operations": [
-                    {
-                      "action": "set_variable_split_text",
-                      "values": [
-                        { "name": "variable", "value": { "type": "variable", "variable": "split_arr", "scope": "line" } },
-                        { "name": "text", "value": { "type": "variable", "variable": "entry", "scope": "line" } },
-                        { "name": "delimiter", "value": { "type": "text", "text": "|", "parsing": "plain" } }
-                      ]
-                    },
-                    {
-                      "action": "set_variable_get_list_value",
-                      "values": [
-                        { "name": "variable", "value": { "type": "variable", "variable": "entry_uuid", "scope": "line" } },
-                        { "name": "list", "value": { "type": "variable", "variable": "split_arr", "scope": "line" } },
-                        { "name": "number", "value": { "type": "number", "number": 1.0 } },
-                        { "name": "default_value", "value": {} }
-                      ]
-                    },
-                    {
-                      "action": "set_variable_get_list_value",
-                      "values": [
-                        { "name": "variable", "value": { "type": "variable", "variable": "entry_time_str", "scope": "line" } },
-                        { "name": "list", "value": { "type": "variable", "variable": "split_arr", "scope": "line" } },
-                        { "name": "number", "value": { "type": "number", "number": 0.0 } },
-                        { "name": "default_value", "value": {} }
-                      ]
-                    },
                     {
                       "action": "if_variable_not_equals",
                       "values": [
@@ -311,24 +430,33 @@
                           ],
                           "operations": [
                             {
-                              "action": "if_variable_less",
+                              "action": "if_variable_not_equals",
                               "values": [
-                                { "name": "value", "value": { "type": "variable", "variable": "%player_uuid%время", "scope": "game" } },
-                                { "name": "compare", "value": { "type": "number", "number": "%math(%var_line(entry_time_str))" } }
+                                { "name": "compare", "value": { "type": "array", "values": [{ "type": "text", "text": "", "parsing": "plain" }] } },
+                                { "name": "value", "value": { "type": "variable", "variable": "entry_time_str", "scope": "line" } }
                               ],
                               "operations": [
                                 {
-                                  "action": "set_variable_append_value",
+                                  "action": "if_variable_less",
                                   "values": [
-                                    { "name": "values", "value": { "type": "array", "values": [{ "type": "variable", "variable": "new_entry", "scope": "line" }] } },
-                                    { "name": "variable", "value": { "type": "variable", "variable": "new_top", "scope": "line" } }
-                                  ]
-                                },
-                                {
-                                  "action": "set_variable_value",
-                                  "values": [
-                                    { "name": "variable", "value": { "type": "variable", "variable": "inserted", "scope": "line" } },
-                                    { "name": "value", "value": { "type": "number", "number": 1.0 } }
+                                    { "name": "value", "value": { "type": "variable", "variable": "%player_uuid%время", "scope": "game" } },
+                                    { "name": "compare", "value": { "type": "number", "number": "%math(%var_line(entry_time_str))" } }
+                                  ],
+                                  "operations": [
+                                    {
+                                      "action": "set_variable_append_value",
+                                      "values": [
+                                        { "name": "values", "value": { "type": "array", "values": [{ "type": "variable", "variable": "new_entry", "scope": "line" }] } },
+                                        { "name": "variable", "value": { "type": "variable", "variable": "new_top", "scope": "line" } }
+                                      ]
+                                    },
+                                    {
+                                      "action": "set_variable_value",
+                                      "values": [
+                                        { "name": "variable", "value": { "type": "variable", "variable": "inserted", "scope": "line" } },
+                                        { "name": "value", "value": { "type": "number", "number": 1.0 } }
+                                      ]
+                                    }
                                   ]
                                 }
                               ]
@@ -345,102 +473,102 @@
                       ]
                     }
                   ]
-                },
+                }
+              ]
+            },
+            {
+              "action": "if_variable_equals",
+              "values": [
+                { "name": "compare", "value": { "type": "array", "values": [{ "type": "number", "number": 0.0 }] } },
+                { "name": "value", "value": { "type": "variable", "variable": "inserted", "scope": "line" } }
+              ],
+              "operations": [
                 {
-                  "action": "if_variable_equals",
+                  "action": "set_variable_append_value",
                   "values": [
-                    { "name": "compare", "value": { "type": "array", "values": [{ "type": "number", "number": 0.0 }] } },
-                    { "name": "value", "value": { "type": "variable", "variable": "inserted", "scope": "line" } }
-                  ],
-                  "operations": [
-                    {
-                      "action": "set_variable_append_value",
-                      "values": [
-                        { "name": "values", "value": { "type": "array", "values": [{ "type": "variable", "variable": "new_entry", "scope": "line" }] } },
-                        { "name": "variable", "value": { "type": "variable", "variable": "new_top", "scope": "line" } }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "action": "set_variable_create_list",
-                  "values": [
-                    { "name": "values", "value": { "type": "array", "values": [] } },
-                    { "name": "variable", "value": { "type": "variable", "variable": "топ_5", "scope": "save" } }
-                  ]
-                },
-                {
-                  "action": "set_variable_value",
-                  "values": [
-                    { "name": "variable", "value": { "type": "variable", "variable": "cnt", "scope": "line" } },
-                    { "name": "value", "value": { "type": "number", "number": 0.0 } }
-                  ]
-                },
-                {
-                  "action": "repeat_for_each_in_list",
-                  "values": [
-                    { "name": "index_variable", "value": {} },
-                    { "name": "value_variable", "value": { "type": "variable", "variable": "e2", "scope": "line" } },
-                    { "name": "list", "value": { "type": "variable", "variable": "new_top", "scope": "line" } }
-                  ],
-                  "operations": [
-                    {
-                      "action": "if_variable_less",
-                      "values": [
-                        { "name": "value", "value": { "type": "variable", "variable": "cnt", "scope": "line" } },
-                        { "name": "compare", "value": { "type": "number", "number": 5.0 } }
-                      ],
-                      "operations": [
-                        {
-                          "action": "set_variable_append_value",
-                          "values": [
-                            { "name": "values", "value": { "type": "array", "values": [{ "type": "variable", "variable": "e2", "scope": "line" }] } },
-                            { "name": "variable", "value": { "type": "variable", "variable": "топ_5", "scope": "save" } }
-                          ]
-                        },
-                        {
-                          "action": "set_variable_increment",
-                          "values": [
-                            { "name": "variable", "value": { "type": "variable", "variable": "cnt", "scope": "line" } },
-                            { "name": "number", "value": { "type": "number", "number": 1.0 } }
-                          ]
-                        }
-                      ]
-                    }
+                    { "name": "values", "value": { "type": "array", "values": [{ "type": "variable", "variable": "new_entry", "scope": "line" }] } },
+                    { "name": "variable", "value": { "type": "variable", "variable": "new_top", "scope": "line" } }
                   ]
                 }
               ]
             },
             {
-              "action": "set_variable_value",
+              "action": "set_variable_create_list",
               "values": [
-                { "name": "variable", "value": { "type": "variable", "variable": "fmt_time", "scope": "line" } },
-                { "name": "value", "value": { "type": "number", "number": "%math(floor(%var(%player_uuid%время)/10)/100)" } }
+                { "name": "values", "value": { "type": "array", "values": [] } },
+                { "name": "variable", "value": { "type": "variable", "variable": "топ_5", "scope": "save" } }
               ]
             },
             {
               "action": "set_variable_value",
               "values": [
-                { "name": "variable", "value": { "type": "variable", "variable": "fmt_best", "scope": "line" } },
-                { "name": "value", "value": { "type": "number", "number": "%math(floor(%var_save(%player_uuid%лучшее)/10)/100)" } }
+                { "name": "variable", "value": { "type": "variable", "variable": "cnt", "scope": "line" } },
+                { "name": "value", "value": { "type": "number", "number": 0.0 } }
               ]
             },
             {
-              "action": "player_send_message",
+              "action": "repeat_for_each_in_list",
               "values": [
+                { "name": "index_variable", "value": {} },
+                { "name": "value_variable", "value": { "type": "variable", "variable": "e2", "scope": "line" } },
+                { "name": "list", "value": { "type": "variable", "variable": "new_top", "scope": "line" } }
+              ],
+              "operations": [
                 {
-                  "name": "messages",
-                  "value": {
-                    "type": "array",
-                    "values": [
-                      { "type": "text", "text": "&#FFD966Время: &#FFFFFF%var_line(fmt_time) с", "parsing": "legacy" },
-                      { "type": "text", "text": "&#FFD966Личный рекорд: &#FFFFFF%var_line(fmt_best) с", "parsing": "legacy" }
-                    ]
-                  }
-                },
-                { "name": "merging", "value": { "type": "enum", "enum": "SEPARATE_LINES" } }
+                  "action": "if_variable_less",
+                  "values": [
+                    { "name": "value", "value": { "type": "variable", "variable": "cnt", "scope": "line" } },
+                    { "name": "compare", "value": { "type": "number", "number": 5.0 } }
+                  ],
+                  "operations": [
+                    {
+                      "action": "set_variable_append_value",
+                      "values": [
+                        { "name": "values", "value": { "type": "array", "values": [{ "type": "variable", "variable": "e2", "scope": "line" }] } },
+                        { "name": "variable", "value": { "type": "variable", "variable": "топ_5", "scope": "save" } }
+                      ]
+                    },
+                    {
+                      "action": "set_variable_increment",
+                      "values": [
+                        { "name": "variable", "value": { "type": "variable", "variable": "cnt", "scope": "line" } },
+                        { "name": "number", "value": { "type": "number", "number": 1.0 } }
+                      ]
+                    }
+                  ]
+                }
               ]
             }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            { "name": "variable", "value": { "type": "variable", "variable": "fmt_time", "scope": "line" } },
+            { "name": "value", "value": { "type": "number", "number": "%math(floor(%var(%player_uuid%время)/20*100)/100)" } }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            { "name": "variable", "value": { "type": "variable", "variable": "fmt_best", "scope": "line" } },
+            { "name": "value", "value": { "type": "number", "number": "%math(floor(%var_save(%player_uuid%лучшее)/20*100)/100)" } }
+          ]
+        },
+        {
+          "action": "player_send_message",
+          "values": [
+            {
+              "name": "messages",
+              "value": {
+                "type": "array",
+                "values": [
+                  { "type": "text", "text": "&#FFD966Время: &#FFFFFF%var_line(fmt_time) с", "parsing": "legacy" },
+                  { "type": "text", "text": "&#FFD966Личный рекорд: &#FFFFFF%var_line(fmt_best) с", "parsing": "legacy" }
+                ]
+              }
+            },
+            { "name": "merging", "value": { "type": "enum", "enum": "SEPARATE_LINES" } }
           ]
         }
       ]
@@ -451,10 +579,10 @@
       "position": 6,
       "operations": [
         {
-          "action": "if_variable_equals",
+          "action": "if_variable_greater_or_equals",
           "values": [
-            { "name": "compare", "value": { "type": "array", "values": [{ "type": "number", "number": 999999.0 }] } },
-            { "name": "value", "value": { "type": "variable", "variable": "%player_uuid%лучшее", "scope": "save" } }
+            { "name": "value", "value": { "type": "variable", "variable": "%player_uuid%лучшее", "scope": "save" } },
+            { "name": "compare", "value": { "type": "number", "number": 999999.0 } }
           ],
           "operations": [
             {
@@ -473,7 +601,7 @@
               "action": "set_variable_value",
               "values": [
                 { "name": "variable", "value": { "type": "variable", "variable": "fmt_best", "scope": "line" } },
-                { "name": "value", "value": { "type": "number", "number": "%math(floor(%var_save(%player_uuid%лучшее)/10)/100)" } }
+                { "name": "value", "value": { "type": "number", "number": "%math(floor(%var_save(%player_uuid%лучшее)/20*100)/100)" } }
               ]
             },
             {
@@ -552,7 +680,7 @@
                     { "name": "variable", "value": { "type": "variable", "variable": "tp_time", "scope": "line" } },
                     { "name": "list", "value": { "type": "variable", "variable": "sp", "scope": "line" } },
                     { "name": "number", "value": { "type": "number", "number": 0.0 } },
-                    { "name": "default_value", "value": {} }
+                    { "name": "default_value", "value": { "type": "text", "text": "0", "parsing": "plain" } }
                   ]
                 },
                 {
@@ -561,14 +689,14 @@
                     { "name": "variable", "value": { "type": "variable", "variable": "tp_nick", "scope": "line" } },
                     { "name": "list", "value": { "type": "variable", "variable": "sp", "scope": "line" } },
                     { "name": "number", "value": { "type": "number", "number": 2.0 } },
-                    { "name": "default_value", "value": {} }
+                    { "name": "default_value", "value": { "type": "text", "text": "?", "parsing": "plain" } }
                   ]
                 },
                 {
                   "action": "set_variable_value",
                   "values": [
                     { "name": "variable", "value": { "type": "variable", "variable": "tp_fmt", "scope": "line" } },
-                    { "name": "value", "value": { "type": "number", "number": "%math(floor(%var_line(tp_time)/10)/100)" } }
+                    { "name": "value", "value": { "type": "number", "number": "%math(floor(%var_line(tp_time)/20*100)/100)" } }
                   ]
                 },
                 {
