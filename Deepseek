@@ -1,4 +1,7 @@
 {
+  "name": "runner_sim",
+  "display_name": "Симулятор бега",
+  "description": "ПКМ часами — старт, компасом — финиш, бумагой — рекорд, золотым блоком — топ. Топ пересоздаётся при старте мира.",
   "handlers": [
     {
       "type": "event",
@@ -11,66 +14,6 @@
             { "name": "values", "value": { "type": "array", "values": [] } },
             { "name": "variable", "value": { "type": "variable", "variable": "топ_5", "scope": "save" } }
           ]
-        },
-        {
-          "action": "select_entity_by_name",
-          "values": [
-            { "name": "name_or_uuid", "value": { "type": "array", "values": [{ "type": "text", "text": "runner_start", "parsing": "plain" }] } }
-          ]
-        },
-        { "action": "entity_remove", "values": [] },
-        {
-          "action": "select_entity_by_name",
-          "values": [
-            { "name": "name_or_uuid", "value": { "type": "array", "values": [{ "type": "text", "text": "runner_stop", "parsing": "plain" }] } }
-          ]
-        },
-        { "action": "entity_remove", "values": [] },
-        {
-          "action": "select_entity_by_name",
-          "values": [
-            { "name": "name_or_uuid", "value": { "type": "array", "values": [{ "type": "text", "text": "runner_best", "parsing": "plain" }] } }
-          ]
-        },
-        { "action": "entity_remove", "values": [] },
-        {
-          "action": "select_entity_by_name",
-          "values": [
-            { "name": "name_or_uuid", "value": { "type": "array", "values": [{ "type": "text", "text": "runner_top", "parsing": "plain" }] } }
-          ]
-        },
-        { "action": "entity_remove", "values": [] },
-        {
-          "action": "game_spawn_entity",
-          "values": [
-            { "name": "entity_type", "value": { "type": "text", "text": "minecraft:villager", "parsing": "plain" } },
-            { "name": "custom_name", "value": { "type": "text", "text": "runner_start", "parsing": "plain" } },
-            { "name": "spawn_location", "value": { "type": "location", "x": 0.0, "y": 64.0, "z": 0.0, "yaw": 0.0, "pitch": 0.0 } }
-          ]
-        },
-        {
-          "action": "game_spawn_entity",
-          "values": [
-            { "name": "entity_type", "value": { "type": "text", "text": "minecraft:villager", "parsing": "plain" } },
-            { "name": "custom_name", "value": { "type": "text", "text": "runner_stop", "parsing": "plain" } },
-            { "name": "spawn_location", "value": { "type": "location", "x": 2.0, "y": 64.0, "z": 0.0, "yaw": 0.0, "pitch": 0.0 } }
-          ]
-        },
-        {
-          "action": "game_spawn_entity",
-          "values": [
-            { "name": "entity_type", "value": { "type": "text", "text": "minecraft:villager", "parsing": "plain" } },
-            { "name": "custom_name", "value": { "type": "text", "text": "runner_best", "parsing": "plain" } },
-            { "name": "spawn_location", "value": { "type": "location", "x": 4.0, "y": 64.0, "z": 0.0, "yaw": 0.0, "pitch": 0.0 } }
-          ]
-        },
-        {
-          "action": "game_spawn_entity",
-          "values": [
-            { "name": "entity_type", "value": { "type": "text", "text": "minecraft:villager", "parsing": "plain" } },
-            { "name": "custom_name", "value": { "type": "text", "text": "runner_top", "parsing": "plain" } },
-            { "name": "spawn_location", "value": { "type": "location", "x": 6.0, "y": 64.0, "z": 0.0, "yaw": 0.0, "pitch": 0.0 } }
-          ]
         }
       ]
     },
@@ -80,28 +23,6 @@
       "position": 1,
       "operations": [
         {
-          "action": "if_variable_exists",
-          "values": [
-            { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%лучшее", "scope": "save" } }
-          ],
-          "operations": [],
-          "is_inverted": true
-        },
-        {
-          "action": "set_variable_value",
-          "values": [
-            { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%бежит", "scope": "game" } },
-            { "name": "value", "value": { "type": "number", "number": 0.0 } }
-          ]
-        },
-        {
-          "action": "set_variable_value",
-          "values": [
-            { "name": "variable", "value": { "type": "variable", "variable": "%player_uuid%лучшее", "scope": "save" } },
-            { "name": "value", "value": { "type": "number", "number": 999999.0 } }
-          ]
-        },
-        {
           "action": "player_send_message",
           "values": [
             {
@@ -110,11 +31,8 @@
                 "type": "array",
                 "values": [
                   { "type": "text", "text": "&#9BFF8FПривет, %display_name%!", "parsing": "legacy" },
-                  { "type": "text", "text": "&#FFD966Подойди к жителям и нажми ПКМ:", "parsing": "legacy" },
-                  { "type": "text", "text": "&#9BFF8F• runner_start&#FFFFFF — старт забега", "parsing": "legacy" },
-                  { "type": "text", "text": "&#9BFF8F• runner_stop&#FFFFFF — финиш", "parsing": "legacy" },
-                  { "type": "text", "text": "&#9BFF8F• runner_best&#FFFFFF — личный рекорд", "parsing": "legacy" },
-                  { "type": "text", "text": "&#9BFF8F• runner_top&#FFFFFF — топ-5", "parsing": "legacy" }
+                  { "type": "text", "text": "&#FFD966ПКМ часами — старт, компасом — финиш", "parsing": "legacy" },
+                  { "type": "text", "text": "&#FFD966Бумагой — рекорд, золотым блоком — топ-5", "parsing": "legacy" }
                 ]
               }
             },
@@ -125,51 +43,79 @@
     },
     {
       "type": "event",
-      "event": "player_interact_entity",
+      "event": "player_interact",
       "position": 2,
       "operations": [
         {
-          "action": "if_variable_equals",
+          "action": "if_game_event_item_equals",
           "values": [
-            { "name": "compare", "value": { "type": "array", "values": [{ "type": "text", "text": "runner_start", "parsing": "plain" }] } },
-            { "name": "value", "value": { "type": "text", "text": "%entity%", "parsing": "plain" } }
+            {
+              "name": "items",
+              "value": {
+                "type": "array",
+                "values": [
+                  { "type": "item", "item": "{Count:1b,id:\"minecraft:clock\"}" }
+                ]
+              }
+            }
           ],
           "operations": [
             { "action": "game_cancel_event", "values": [] },
-            { "action": "call_function", "values": [{ "name": "function_name", "value": { "type": "text", "text": "run_start", "parsing": "plain" } }] }
+            { "action": "call_function", "values": [{ "name": "function_name", "value": { "type": "text", "text": "run_start", "parsing": "plain" } }, { "name": "args", "value": { "type": "map", "values": {} } }] }
           ]
         },
         {
-          "action": "if_variable_equals",
+          "action": "if_game_event_item_equals",
           "values": [
-            { "name": "compare", "value": { "type": "array", "values": [{ "type": "text", "text": "runner_stop", "parsing": "plain" }] } },
-            { "name": "value", "value": { "type": "text", "text": "%entity%", "parsing": "plain" } }
+            {
+              "name": "items",
+              "value": {
+                "type": "array",
+                "values": [
+                  { "type": "item", "item": "{Count:1b,id:\"minecraft:compass\"}" }
+                ]
+              }
+            }
           ],
           "operations": [
             { "action": "game_cancel_event", "values": [] },
-            { "action": "call_function", "values": [{ "name": "function_name", "value": { "type": "text", "text": "run_stop", "parsing": "plain" } }] }
+            { "action": "call_function", "values": [{ "name": "function_name", "value": { "type": "text", "text": "run_stop", "parsing": "plain" } }, { "name": "args", "value": { "type": "map", "values": {} } }] }
           ]
         },
         {
-          "action": "if_variable_equals",
+          "action": "if_game_event_item_equals",
           "values": [
-            { "name": "compare", "value": { "type": "array", "values": [{ "type": "text", "text": "runner_best", "parsing": "plain" }] } },
-            { "name": "value", "value": { "type": "text", "text": "%entity%", "parsing": "plain" } }
+            {
+              "name": "items",
+              "value": {
+                "type": "array",
+                "values": [
+                  { "type": "item", "item": "{Count:1b,id:\"minecraft:paper\"}" }
+                ]
+              }
+            }
           ],
           "operations": [
             { "action": "game_cancel_event", "values": [] },
-            { "action": "call_function", "values": [{ "name": "function_name", "value": { "type": "text", "text": "run_best", "parsing": "plain" } }] }
+            { "action": "call_function", "values": [{ "name": "function_name", "value": { "type": "text", "text": "run_best", "parsing": "plain" } }, { "name": "args", "value": { "type": "map", "values": {} } }] }
           ]
         },
         {
-          "action": "if_variable_equals",
+          "action": "if_game_event_item_equals",
           "values": [
-            { "name": "compare", "value": { "type": "array", "values": [{ "type": "text", "text": "runner_top", "parsing": "plain" }] } },
-            { "name": "value", "value": { "type": "text", "text": "%entity%", "parsing": "plain" } }
+            {
+              "name": "items",
+              "value": {
+                "type": "array",
+                "values": [
+                  { "type": "item", "item": "{Count:1b,id:\"minecraft:gold_block\"}" }
+                ]
+              }
+            }
           ],
           "operations": [
             { "action": "game_cancel_event", "values": [] },
-            { "action": "call_function", "values": [{ "name": "function_name", "value": { "type": "text", "text": "run_top", "parsing": "plain" } }] }
+            { "action": "call_function", "values": [{ "name": "function_name", "value": { "type": "text", "text": "run_top", "parsing": "plain" } }, { "name": "args", "value": { "type": "map", "values": {} } }] }
           ]
         }
       ]
@@ -196,7 +142,7 @@
             {
               "action": "player_send_message",
               "values": [
-                { "name": "messages", "value": { "type": "array", "values": [{ "type": "text", "text": "&#FF8888Вы умерли! Забег отменён. Нажмите на runner_start.", "parsing": "legacy" }] } }
+                { "name": "messages", "value": { "type": "array", "values": [{ "type": "text", "text": "&#FF8888Вы умерли! Забег отменён. ПКМ часами, чтобы начать заново.", "parsing": "legacy" }] } }
               ]
             }
           ]
@@ -368,7 +314,7 @@
                               "action": "if_variable_less",
                               "values": [
                                 { "name": "value", "value": { "type": "variable", "variable": "%player_uuid%время", "scope": "game" } },
-                                { "name": "compare", "value": { "type": "number", "number": "%math(%var_local(entry_time_str))" } }
+                                { "name": "compare", "value": { "type": "number", "number": "%math(%var_line(entry_time_str))" } }
                               ],
                               "operations": [
                                 {
@@ -487,8 +433,8 @@
                   "value": {
                     "type": "array",
                     "values": [
-                      { "type": "text", "text": "&#FFD966Время: &#FFFFFF%var_local(fmt_time) с", "parsing": "legacy" },
-                      { "type": "text", "text": "&#FFD966Личный рекорд: &#FFFFFF%var_local(fmt_best) с", "parsing": "legacy" }
+                      { "type": "text", "text": "&#FFD966Время: &#FFFFFF%var_line(fmt_time) с", "parsing": "legacy" },
+                      { "type": "text", "text": "&#FFD966Личный рекорд: &#FFFFFF%var_line(fmt_best) с", "parsing": "legacy" }
                     ]
                   }
                 },
@@ -514,7 +460,7 @@
             {
               "action": "player_send_message",
               "values": [
-                { "name": "messages", "value": { "type": "array", "values": [{ "type": "text", "text": "&#FF8888У вас пока нет рекорда. Нажмите на runner_start.", "parsing": "legacy" }] } }
+                { "name": "messages", "value": { "type": "array", "values": [{ "type": "text", "text": "&#FF8888У вас пока нет рекорда. ПКМ часами, чтобы начать.", "parsing": "legacy" }] } }
               ]
             }
           ]
@@ -533,7 +479,7 @@
             {
               "action": "player_send_message",
               "values": [
-                { "name": "messages", "value": { "type": "array", "values": [{ "type": "text", "text": "&#9BFF8FВаш рекорд: &#FFD966%var_local(fmt_best) с", "parsing": "legacy" }] } }
+                { "name": "messages", "value": { "type": "array", "values": [{ "type": "text", "text": "&#9BFF8FВаш рекорд: &#FFD966%var_line(fmt_best) с", "parsing": "legacy" }] } }
               ]
             }
           ]
@@ -562,7 +508,7 @@
             {
               "action": "player_send_message",
               "values": [
-                { "name": "messages", "value": { "type": "array", "values": [{ "type": "text", "text": "&#FF8888Топ пуст. Станьте первым — нажмите на runner_start.", "parsing": "legacy" }] } }
+                { "name": "messages", "value": { "type": "array", "values": [{ "type": "text", "text": "&#FF8888Топ пуст. Станьте первым — ПКМ часами.", "parsing": "legacy" }] } }
               ]
             }
           ]
@@ -622,7 +568,7 @@
                   "action": "set_variable_value",
                   "values": [
                     { "name": "variable", "value": { "type": "variable", "variable": "tp_fmt", "scope": "line" } },
-                    { "name": "value", "value": { "type": "number", "number": "%math(floor(%var_local(tp_time)/10)/100)" } }
+                    { "name": "value", "value": { "type": "number", "number": "%math(floor(%var_line(tp_time)/10)/100)" } }
                   ]
                 },
                 {
@@ -633,7 +579,7 @@
                       "value": {
                         "type": "array",
                         "values": [
-                          { "type": "text", "text": "&#FFD966#%var_local(i) &#FFFFFF%var_local(tp_nick) — &#9BFF8F%var_local(tp_fmt) с", "parsing": "legacy" }
+                          { "type": "text", "text": "&#FFD966#%var_line(i) &#FFFFFF%var_line(tp_nick) — &#9BFF8F%var_line(tp_fmt) с", "parsing": "legacy" }
                         ]
                       }
                     }
