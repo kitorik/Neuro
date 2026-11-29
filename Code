@@ -1232,6 +1232,27 @@
                     }
                   ],
                   "operations": []
+                },
+                {
+                  "action": "call_function",
+                  "values": [
+                    {
+                      "name": "function_name",
+                      "value": {
+                        "type": "text",
+                        "text": "run.progress",
+                        "parsing": "plain"
+                      }
+                    },
+                    {
+                      "name": "args",
+                      "value": {
+                        "type": "map",
+                        "values": {}
+                      }
+                    }
+                  ],
+                  "operations": []
                 }
               ],
               "is_inverted": false
@@ -1360,8 +1381,8 @@
                           "value": {
                             "type": "sound",
                             "sound": "minecraft:block.beacon.deactivate",
-                            "pitch": 1.0,
-                            "volume": 1.0
+                            "pitch": 1,
+                            "volume": 1
                           }
                         },
                         {
@@ -2105,7 +2126,7 @@
                             "type": "sound",
                             "sound": "minecraft:entity.player.levelup",
                             "pitch": 1.5,
-                            "volume": 1.0
+                            "volume": 1
                           }
                         },
                         {
@@ -2160,8 +2181,8 @@
                           "value": {
                             "type": "sound",
                             "sound": "minecraft:entity.villager.no",
-                            "pitch": 1.0,
-                            "volume": 1.0
+                            "pitch": 1,
+                            "volume": 1
                           }
                         },
                         {
@@ -2371,7 +2392,7 @@
                         "type": "sound",
                         "sound": "minecraft:entity.player.levelup",
                         "pitch": 1.2,
-                        "volume": 1.0
+                        "volume": 1
                       }
                     },
                     {
@@ -2426,8 +2447,8 @@
                       "value": {
                         "type": "sound",
                         "sound": "minecraft:entity.villager.no",
-                        "pitch": 1.0,
-                        "volume": 1.0
+                        "pitch": 1,
+                        "volume": 1
                       }
                     },
                     {
@@ -2776,8 +2797,8 @@
                       "value": {
                         "type": "sound",
                         "sound": "minecraft:ui.toast.challenge_complete",
-                        "pitch": 1.0,
-                        "volume": 1.0
+                        "pitch": 1,
+                        "volume": 1
                       }
                     },
                     {
@@ -2832,8 +2853,8 @@
                       "value": {
                         "type": "sound",
                         "sound": "minecraft:entity.villager.no",
-                        "pitch": 1.0,
-                        "volume": 1.0
+                        "pitch": 1,
+                        "volume": 1
                       }
                     },
                     {
@@ -2944,8 +2965,8 @@
                   "value": {
                     "type": "sound",
                     "sound": "minecraft:entity.villager.ambient",
-                    "pitch": 1.0,
-                    "volume": 1.0
+                    "pitch": 1,
+                    "volume": 1
                   }
                 },
                 {
@@ -3196,7 +3217,7 @@
                     "type": "sound",
                     "sound": "minecraft:entity.experience_orb.pickup",
                     "pitch": 1.4,
-                    "volume": 1.0
+                    "volume": 1
                   }
                 },
                 {
@@ -3440,7 +3461,7 @@
                     "type": "sound",
                     "sound": "minecraft:entity.experience_orb.pickup",
                     "pitch": 1.4,
-                    "volume": 1.0
+                    "volume": 1
                   }
                 },
                 {
@@ -3683,8 +3704,8 @@
                   "value": {
                     "type": "sound",
                     "sound": "minecraft:entity.player.levelup",
-                    "pitch": 1.0,
-                    "volume": 1.0
+                    "pitch": 1,
+                    "volume": 1
                   }
                 },
                 {
@@ -3700,6 +3721,155 @@
             }
           ],
           "is_inverted": false
+        },
+        {
+          "action": "if_player_is_standing_on_block",
+          "values": [
+            {
+              "name": "blocks",
+              "value": {
+                "type": "array",
+                "values": [
+                  {
+                    "type": "item",
+                    "item": "{Count:1b,id:\"minecraft:soul_sand\"}"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "locations",
+              "value": {}
+            },
+            {
+              "name": "only_solid",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "game_set_block",
+              "values": [
+                {
+                  "name": "block",
+                  "value": {
+                    "type": "item",
+                    "item": "minecraft:red_terracotta"
+                  }
+                },
+                {
+                  "name": "locations",
+                  "value": {
+                    "type": "array",
+                    "values": [
+                      {
+                        "type": "game_value",
+                        "game_value": "block_beneath",
+                        "selection": "{\"type\":\"default\"}"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "update_blocks",
+                  "value": {
+                    "type": "enum",
+                    "enum": "FALSE"
+                  }
+                }
+              ],
+              "operations": []
+            },
+            {
+              "action": "player_set_velocity",
+              "values": [
+                {
+                  "name": "velocity",
+                  "value": {
+                    "type": "vector",
+                    "x": 0,
+                    "y": 0.9,
+                    "z": 0
+                  }
+                },
+                {
+                  "name": "increment",
+                  "value": {
+                    "type": "enum",
+                    "enum": "SET"
+                  }
+                }
+              ],
+              "operations": []
+            },
+            {
+              "action": "player_send_title",
+              "values": [
+                {
+                  "name": "title",
+                  "value": {
+                    "type": "text",
+                    "text": "&c&l✖ ЛОВУШКА!",
+                    "parsing": "legacy"
+                  }
+                },
+                {
+                  "name": "subtitle",
+                  "value": {
+                    "type": "text",
+                    "text": "&7Это был не буст. Выше не значит лучше.",
+                    "parsing": "legacy"
+                  }
+                },
+                {
+                  "name": "fade_in",
+                  "value": {
+                    "type": "number",
+                    "number": "5"
+                  }
+                },
+                {
+                  "name": "stay",
+                  "value": {
+                    "type": "number",
+                    "number": "30"
+                  }
+                },
+                {
+                  "name": "fade_out",
+                  "value": {
+                    "type": "number",
+                    "number": "10"
+                  }
+                }
+              ],
+              "operations": []
+            },
+            {
+              "action": "player_play_sound",
+              "values": [
+                {
+                  "name": "sound",
+                  "value": {
+                    "type": "sound",
+                    "sound": "minecraft:entity.generic.explode"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "game_value",
+                    "game_value": "location",
+                    "selection": "{\"type\":\"default\"}"
+                  }
+                }
+              ],
+              "operations": []
+            }
+          ]
         }
       ]
     },
@@ -13553,7 +13723,7 @@
               "name": "compare",
               "value": {
                 "type": "number",
-                "number": 12
+                "number": "12"
               }
             }
           ],
@@ -13588,7 +13758,7 @@
                   "name": "y",
                   "value": {
                     "type": "number",
-                    "number": 0
+                    "number": "0"
                   }
                 },
                 {
@@ -13602,14 +13772,14 @@
                   "name": "yaw",
                   "value": {
                     "type": "number",
-                    "number": 0
+                    "number": "0"
                   }
                 },
                 {
                   "name": "pitch",
                   "value": {
                     "type": "number",
-                    "number": 0
+                    "number": "0"
                   }
                 }
               ],
@@ -13651,7 +13821,7 @@
                   "name": "compare",
                   "value": {
                     "type": "number",
-                    "number": 0.06
+                    "number": "0.06"
                   }
                 }
               ],
@@ -13663,7 +13833,7 @@
                       "name": "block",
                       "value": {
                         "type": "item",
-                        "item": "{Count:1b,id:\"minecraft:gold_block\"}"
+                        "item": "minecraft:gold_block"
                       }
                     },
                     {
@@ -13688,9 +13858,29 @@
                     }
                   ],
                   "operations": []
+                },
+                {
+                  "action": "set_variable_increment",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "run.boosts",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "number",
+                      "value": {
+                        "type": "number",
+                        "number": "1"
+                      }
+                    }
+                  ],
+                  "operations": []
                 }
-              ],
-              "is_inverted": false
+              ]
             },
             {
               "action": "else",
@@ -13711,7 +13901,7 @@
                       "name": "compare",
                       "value": {
                         "type": "number",
-                        "number": 0.36
+                        "number": "0.36"
                       }
                     }
                   ],
@@ -13723,7 +13913,7 @@
                           "name": "block",
                           "value": {
                             "type": "item",
-                            "item": "{Count:1b,id:\"minecraft:diamond_block\"}"
+                            "item": "minecraft:diamond_block"
                           }
                         },
                         {
@@ -13748,74 +13938,154 @@
                         }
                       ],
                       "operations": []
-                    }
-                  ],
-                  "is_inverted": false
-                },
-                {
-                  "action": "else",
-                  "values": [],
-                  "operations": [
+                    },
                     {
-                      "action": "game_set_block",
+                      "action": "set_variable_increment",
                       "values": [
                         {
-                          "name": "block",
+                          "name": "variable",
                           "value": {
-                            "type": "item",
-                            "item": "{Count:1b,id:\"minecraft:emerald_block\"}"
+                            "type": "variable",
+                            "variable": "run.boosts",
+                            "scope": "game"
                           }
                         },
                         {
-                          "name": "locations",
+                          "name": "number",
                           "value": {
-                            "type": "array",
-                            "values": [
-                              {
-                                "type": "variable",
-                                "variable": "bl",
-                                "scope": "line"
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "name": "update_blocks",
-                          "value": {
-                            "type": "enum",
-                            "enum": "FALSE"
+                            "type": "number",
+                            "number": "1"
                           }
                         }
                       ],
                       "operations": []
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "action": "set_variable_increment",
-              "values": [
-                {
-                  "name": "variable",
-                  "value": {
-                    "type": "variable",
-                    "variable": "run.boosts",
-                    "scope": "game"
-                  }
                 },
                 {
-                  "name": "number",
-                  "value": {
-                    "type": "number",
-                    "number": 1
-                  }
+                  "action": "else",
+                  "values": [],
+                  "operations": [
+                    {
+                      "action": "if_variable_less",
+                      "values": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "type": "variable",
+                            "variable": "r",
+                            "scope": "line"
+                          }
+                        },
+                        {
+                          "name": "compare",
+                          "value": {
+                            "type": "number",
+                            "number": "0.5"
+                          }
+                        }
+                      ],
+                      "operations": [
+                        {
+                          "action": "game_set_block",
+                          "values": [
+                            {
+                              "name": "block",
+                              "value": {
+                                "type": "item",
+                                "item": "minecraft:soul_sand"
+                              }
+                            },
+                            {
+                              "name": "locations",
+                              "value": {
+                                "type": "array",
+                                "values": [
+                                  {
+                                    "type": "variable",
+                                    "variable": "bl",
+                                    "scope": "line"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "name": "update_blocks",
+                              "value": {
+                                "type": "enum",
+                                "enum": "FALSE"
+                              }
+                            }
+                          ],
+                          "operations": []
+                        }
+                      ]
+                    },
+                    {
+                      "action": "else",
+                      "values": [],
+                      "operations": [
+                        {
+                          "action": "game_set_block",
+                          "values": [
+                            {
+                              "name": "block",
+                              "value": {
+                                "type": "item",
+                                "item": "minecraft:emerald_block"
+                              }
+                            },
+                            {
+                              "name": "locations",
+                              "value": {
+                                "type": "array",
+                                "values": [
+                                  {
+                                    "type": "variable",
+                                    "variable": "bl",
+                                    "scope": "line"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "name": "update_blocks",
+                              "value": {
+                                "type": "enum",
+                                "enum": "FALSE"
+                              }
+                            }
+                          ],
+                          "operations": []
+                        },
+                        {
+                          "action": "set_variable_increment",
+                          "values": [
+                            {
+                              "name": "variable",
+                              "value": {
+                                "type": "variable",
+                                "variable": "run.boosts",
+                                "scope": "game"
+                              }
+                            },
+                            {
+                              "name": "number",
+                              "value": {
+                                "type": "number",
+                                "number": "1"
+                              }
+                            }
+                          ],
+                          "operations": []
+                        }
+                      ]
+                    }
+                  ]
                 }
-              ],
-              "operations": []
+              ]
             }
-          ],
-          "is_inverted": false
+          ]
         }
       ]
     },
@@ -14073,6 +14343,582 @@
           "action": "select_reset",
           "values": [],
           "operations": []
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "run.progress",
+      "position": 11,
+      "values": [
+        {
+          "name": "parameters",
+          "value": {
+            "type": "array",
+            "values": []
+          }
+        },
+        {
+          "name": "is_hidden",
+          "value": {
+            "type": "enum",
+            "enum": "FALSE"
+          }
+        }
+      ],
+      "operations": [
+        {
+          "action": "if_variable_greater_or_equals",
+          "values": [
+            {
+              "name": "value",
+              "value": {
+                "type": "variable",
+                "variable": "run.%player%.dist",
+                "scope": "save"
+              }
+            },
+            {
+              "name": "compare",
+              "value": {
+                "type": "variable",
+                "variable": "run.%player%.ms",
+                "scope": "save"
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "rw",
+                    "scope": "line"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(100 * %var_save(run.%player%.ms) / 500 * (1 + %var_save(run.%player%.reb)))"
+                  }
+                }
+              ],
+              "operations": []
+            },
+            {
+              "action": "set_variable_add",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "run.%player%.coins",
+                    "scope": "save"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "variable",
+                    "variable": "rw",
+                    "scope": "line"
+                  }
+                }
+              ],
+              "operations": []
+            },
+            {
+              "action": "set_variable_increment",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "run.%player%.ms",
+                    "scope": "save"
+                  }
+                },
+                {
+                  "name": "number",
+                  "value": {
+                    "type": "number",
+                    "number": "500"
+                  }
+                }
+              ],
+              "operations": []
+            },
+            {
+              "action": "player_send_title",
+              "values": [
+                {
+                  "name": "title",
+                  "value": {
+                    "type": "text",
+                    "text": "&6&l🎯 Новый отрезок!",
+                    "parsing": "legacy"
+                  }
+                },
+                {
+                  "name": "subtitle",
+                  "value": {
+                    "type": "text",
+                    "text": "&e+%var_line(rw) монет &7— пройдено &f%math(%var_save(run.%player%.ms) - 500) м",
+                    "parsing": "legacy"
+                  }
+                },
+                {
+                  "name": "fade_in",
+                  "value": {
+                    "type": "number",
+                    "number": "5"
+                  }
+                },
+                {
+                  "name": "stay",
+                  "value": {
+                    "type": "number",
+                    "number": "40"
+                  }
+                },
+                {
+                  "name": "fade_out",
+                  "value": {
+                    "type": "number",
+                    "number": "10"
+                  }
+                }
+              ],
+              "operations": []
+            },
+            {
+              "action": "player_play_sound",
+              "values": [
+                {
+                  "name": "sound",
+                  "value": {
+                    "type": "sound",
+                    "sound": "minecraft:entity.player.levelup"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "game_value",
+                    "game_value": "location",
+                    "selection": "{\"type\":\"default\"}"
+                  }
+                }
+              ],
+              "operations": []
+            }
+          ]
+        },
+        {
+          "action": "if_variable_greater_or_equals",
+          "values": [
+            {
+              "name": "value",
+              "value": {
+                "type": "variable",
+                "variable": "run.%player%.dist",
+                "scope": "save"
+              }
+            },
+            {
+              "name": "compare",
+              "value": {
+                "type": "number",
+                "number": "1000"
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "if_variable_exists",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "run.%player%.a1",
+                    "scope": "save"
+                  }
+                },
+                {
+                  "name": "compare_type",
+                  "value": {
+                    "type": "enum",
+                    "enum": "ANY"
+                  }
+                }
+              ],
+              "operations": [
+                {
+                  "action": "set_variable_value",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "run.%player%.a1",
+                        "scope": "save"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "number",
+                        "number": "1"
+                      }
+                    }
+                  ],
+                  "operations": []
+                },
+                {
+                  "action": "set_variable_add",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "run.%player%.coins",
+                        "scope": "save"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "number",
+                        "number": "500"
+                      }
+                    }
+                  ],
+                  "operations": []
+                },
+                {
+                  "action": "player_send_message",
+                  "values": [
+                    {
+                      "name": "messages",
+                      "value": {
+                        "type": "array",
+                        "values": [
+                          {
+                            "type": "text",
+                            "text": "&6&l🏅 Достижение: &eПервая тысяча! &7(+500 монет)",
+                            "parsing": "legacy"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "merging",
+                      "value": {
+                        "type": "enum",
+                        "enum": "SEPARATE_LINES"
+                      }
+                    }
+                  ],
+                  "operations": []
+                },
+                {
+                  "action": "player_play_sound",
+                  "values": [
+                    {
+                      "name": "sound",
+                      "value": {
+                        "type": "sound",
+                        "sound": "minecraft:ui.toast.challenge_complete"
+                      }
+                    },
+                    {
+                      "name": "location",
+                      "value": {
+                        "type": "game_value",
+                        "game_value": "location",
+                        "selection": "{\"type\":\"default\"}"
+                      }
+                    }
+                  ],
+                  "operations": []
+                }
+              ],
+              "is_inverted": true
+            }
+          ]
+        },
+        {
+          "action": "if_variable_greater_or_equals",
+          "values": [
+            {
+              "name": "value",
+              "value": {
+                "type": "variable",
+                "variable": "run.%player%.spd",
+                "scope": "save"
+              }
+            },
+            {
+              "name": "compare",
+              "value": {
+                "type": "number",
+                "number": "10"
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "if_variable_exists",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "run.%player%.a2",
+                    "scope": "save"
+                  }
+                },
+                {
+                  "name": "compare_type",
+                  "value": {
+                    "type": "enum",
+                    "enum": "ANY"
+                  }
+                }
+              ],
+              "operations": [
+                {
+                  "action": "set_variable_value",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "run.%player%.a2",
+                        "scope": "save"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "number",
+                        "number": "1"
+                      }
+                    }
+                  ],
+                  "operations": []
+                },
+                {
+                  "action": "set_variable_add",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "run.%player%.coins",
+                        "scope": "save"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "number",
+                        "number": "1000"
+                      }
+                    }
+                  ],
+                  "operations": []
+                },
+                {
+                  "action": "player_send_message",
+                  "values": [
+                    {
+                      "name": "messages",
+                      "value": {
+                        "type": "array",
+                        "values": [
+                          {
+                            "type": "text",
+                            "text": "&6&l🏅 Достижение: &eРазогнанный! &7(+1000 монет)",
+                            "parsing": "legacy"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "merging",
+                      "value": {
+                        "type": "enum",
+                        "enum": "SEPARATE_LINES"
+                      }
+                    }
+                  ],
+                  "operations": []
+                },
+                {
+                  "action": "player_play_sound",
+                  "values": [
+                    {
+                      "name": "sound",
+                      "value": {
+                        "type": "sound",
+                        "sound": "minecraft:ui.toast.challenge_complete"
+                      }
+                    },
+                    {
+                      "name": "location",
+                      "value": {
+                        "type": "game_value",
+                        "game_value": "location",
+                        "selection": "{\"type\":\"default\"}"
+                      }
+                    }
+                  ],
+                  "operations": []
+                }
+              ],
+              "is_inverted": true
+            }
+          ]
+        },
+        {
+          "action": "if_variable_greater_or_equals",
+          "values": [
+            {
+              "name": "value",
+              "value": {
+                "type": "variable",
+                "variable": "run.%player%.reb",
+                "scope": "save"
+              }
+            },
+            {
+              "name": "compare",
+              "value": {
+                "type": "number",
+                "number": "1"
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "if_variable_exists",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "run.%player%.a3",
+                    "scope": "save"
+                  }
+                },
+                {
+                  "name": "compare_type",
+                  "value": {
+                    "type": "enum",
+                    "enum": "ANY"
+                  }
+                }
+              ],
+              "operations": [
+                {
+                  "action": "set_variable_value",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "run.%player%.a3",
+                        "scope": "save"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "number",
+                        "number": "1"
+                      }
+                    }
+                  ],
+                  "operations": []
+                },
+                {
+                  "action": "set_variable_add",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "run.%player%.coins",
+                        "scope": "save"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "number",
+                        "number": "2000"
+                      }
+                    }
+                  ],
+                  "operations": []
+                },
+                {
+                  "action": "player_send_message",
+                  "values": [
+                    {
+                      "name": "messages",
+                      "value": {
+                        "type": "array",
+                        "values": [
+                          {
+                            "type": "text",
+                            "text": "&6&l🏅 Достижение: &eПерерождённый! &7(+2000 монет)",
+                            "parsing": "legacy"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "merging",
+                      "value": {
+                        "type": "enum",
+                        "enum": "SEPARATE_LINES"
+                      }
+                    }
+                  ],
+                  "operations": []
+                },
+                {
+                  "action": "player_play_sound",
+                  "values": [
+                    {
+                      "name": "sound",
+                      "value": {
+                        "type": "sound",
+                        "sound": "minecraft:ui.toast.challenge_complete"
+                      }
+                    },
+                    {
+                      "name": "location",
+                      "value": {
+                        "type": "game_value",
+                        "game_value": "location",
+                        "selection": "{\"type\":\"default\"}"
+                      }
+                    }
+                  ],
+                  "operations": []
+                }
+              ],
+              "is_inverted": true
+            }
+          ]
         }
       ]
     }
