@@ -1,7 +1,7 @@
 {
   "name": "CasualtiesUnknown",
   "display_name": "Casualties: Unknown — 2D prototype",
-  "description": "2D side-view prototype for 1024-block world, spawn rotation 0/0. Per-player process/state/sprites (desync): walk, sprint+stamina, crouch/crawl, variable jump, coyote time, jump buffer, 1-block mantle. A/D move, SPACE jump, SHIFT crawl, CTRL sprint, W hold = menu. Server 26.2.",
+  "description": "2D side-view prototype. Scene stays at spawn; player camera is locked on it (yaw 180 each tick). Two-layer cave 120x72: z=0 playfield with random tunnels/rooms/ore veins, z=-1 background of blackstone/tuff/bricks with glowstone and magma. 7-part character (legs with walk shuffle, torso, backpack, head, cap, visor) with facing and crawl pose. Per-player process/state/sprites (desync): walk, sprint+stamina, crouch/crawl, variable jump, coyote time, jump buffer, 1-block mantle. A/D move, SPACE jump, SHIFT crawl, CTRL sprint, W hold = menu. Server 26.2.",
   "handlers": [
     {
       "type": "event",
@@ -239,26 +239,6 @@
               "value": {
                 "type": "text",
                 "text": "CN.build.items",
-                "parsing": "plain"
-              }
-            },
-            {
-              "name": "args",
-              "value": {
-                "type": "map",
-                "values": {}
-              }
-            }
-          ]
-        },
-        {
-          "action": "call_function",
-          "values": [
-            {
-              "name": "function_name",
-              "value": {
-                "type": "text",
-                "text": "CN.build.actors",
                 "parsing": "plain"
               }
             },
@@ -744,7 +724,58 @@
               "name": "name_or_uuid",
               "value": {
                 "type": "text",
-                "text": "cn.spr_%player%",
+                "text": "cn.la_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_remove",
+          "values": []
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.lb_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_remove",
+          "values": []
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.bd_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_remove",
+          "values": []
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.bp_%player%",
                 "parsing": "plain"
               }
             }
@@ -762,6 +793,40 @@
               "value": {
                 "type": "text",
                 "text": "cn.hd_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_remove",
+          "values": []
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.cap_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_remove",
+          "values": []
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.eye_%player%",
                 "parsing": "plain"
               }
             }
@@ -826,9 +891,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 100,
+                "x": 0,
                 "y": 168,
-                "z": 202,
+                "z": 8,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -837,9 +902,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 159,
+                "x": 59,
                 "y": 207,
-                "z": 202,
+                "z": 8,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -866,9 +931,9 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 129.5,
+                "x": 29.5,
                 "y": 193.6,
-                "z": 200.7,
+                "z": 9.3,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -987,9 +1052,9 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 129.5,
+                "x": 29.5,
                 "y": 190.9,
-                "z": 200.7,
+                "z": 9.3,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -1108,9 +1173,9 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 129.5,
+                "x": 29.5,
                 "y": 189.2,
-                "z": 200.7,
+                "z": 9.3,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -1216,9 +1281,9 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 126.75,
+                "x": 26.75,
                 "y": 189.95,
-                "z": 200.95,
+                "z": 9.05,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -1343,9 +1408,9 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 122,
+                "x": 22,
                 "y": 187.6,
-                "z": 200.7,
+                "z": 9.3,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -1464,9 +1529,9 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 122,
+                "x": 22,
                 "y": 185.65,
-                "z": 200.7,
+                "z": 9.3,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -1585,9 +1650,9 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 122,
+                "x": 22,
                 "y": 183.7,
-                "z": 200.7,
+                "z": 9.3,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -1706,9 +1771,9 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 122,
+                "x": 22,
                 "y": 181.75,
-                "z": 200.7,
+                "z": 9.3,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -1814,9 +1879,9 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 121.6,
+                "x": 21.6,
                 "y": 187.17,
-                "z": 200.95,
+                "z": 9.05,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -1911,9 +1976,9 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 120.3,
+                "x": 20.3,
                 "y": 187.6,
-                "z": 200.7,
+                "z": 9.3,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -2140,204 +2205,6 @@
     {
       "type": "function",
       "position": 5,
-      "name": "CN.build.actors",
-      "operations": [
-        {
-          "action": "game_spawn_block_display",
-          "values": [
-            {
-              "name": "spawn_location",
-              "value": {
-                "type": "location",
-                "x": 136.7,
-                "y": 181.5,
-                "z": 200.4,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "custom_name",
-              "value": {
-                "type": "text",
-                "text": "cn.spr",
-                "parsing": "plain"
-              }
-            },
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:white_concrete\"}"
-              }
-            }
-          ]
-        },
-        {
-          "action": "select_entity_by_name",
-          "values": [
-            {
-              "name": "name_or_uuid",
-              "value": {
-                "type": "text",
-                "text": "cn.spr",
-                "parsing": "plain"
-              }
-            }
-          ]
-        },
-        {
-          "action": "entity_set_display_scale",
-          "values": [
-            {
-              "name": "scale_vector",
-              "value": {
-                "type": "vector",
-                "x": 0.62,
-                "y": 1.35,
-                "z": 0.35
-              }
-            },
-            {
-              "name": "mode",
-              "value": {
-                "type": "enum",
-                "enum": "SET"
-              }
-            }
-          ]
-        },
-        {
-          "action": "entity_set_display_brightness",
-          "values": [
-            {
-              "name": "block_light_level",
-              "value": {
-                "type": "number",
-                "number": 15
-              }
-            },
-            {
-              "name": "sky_light_level",
-              "value": {
-                "type": "number",
-                "number": 15
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_spawn_block_display",
-          "values": [
-            {
-              "name": "spawn_location",
-              "value": {
-                "type": "location",
-                "x": 136.75,
-                "y": 182.85,
-                "z": 200.4,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "custom_name",
-              "value": {
-                "type": "text",
-                "text": "cn.hd",
-                "parsing": "plain"
-              }
-            },
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:light_gray_concrete\"}"
-              }
-            }
-          ]
-        },
-        {
-          "action": "select_entity_by_name",
-          "values": [
-            {
-              "name": "name_or_uuid",
-              "value": {
-                "type": "text",
-                "text": "cn.hd",
-                "parsing": "plain"
-              }
-            }
-          ]
-        },
-        {
-          "action": "entity_set_display_scale",
-          "values": [
-            {
-              "name": "scale_vector",
-              "value": {
-                "type": "vector",
-                "x": 0.5,
-                "y": 0.5,
-                "z": 0.35
-              }
-            },
-            {
-              "name": "mode",
-              "value": {
-                "type": "enum",
-                "enum": "SET"
-              }
-            }
-          ]
-        },
-        {
-          "action": "entity_set_display_brightness",
-          "values": [
-            {
-              "name": "block_light_level",
-              "value": {
-                "type": "number",
-                "number": 15
-              }
-            },
-            {
-              "name": "sky_light_level",
-              "value": {
-                "type": "number",
-                "number": 15
-              }
-            }
-          ]
-        }
-      ],
-      "values": [
-        {
-          "name": "parameters",
-          "value": {
-            "type": "array",
-            "values": []
-          }
-        },
-        {
-          "name": "is_hidden",
-          "value": {
-            "type": "enum",
-            "enum": "FALSE"
-          }
-        },
-        {
-          "name": "icon",
-          "value": {
-            "type": "item",
-            "item": "{Count:1b,id:\"minecraft:player_head\"}"
-          }
-        }
-      ]
-    },
-    {
-      "type": "function",
-      "position": 6,
       "name": "CN.gen.world",
       "operations": [
         {
@@ -2393,461 +2260,82 @@
               ]
             },
             {
-              "action": "game_set_region",
+              "action": "call_function",
               "values": [
                 {
-                  "name": "block",
+                  "name": "function_name",
                   "value": {
-                    "type": "item",
-                    "item": "{Count:1b,id:\"minecraft:black_concrete\"}"
+                    "type": "text",
+                    "text": "CN.gen.bg",
+                    "parsing": "plain"
                   }
                 },
                 {
-                  "name": "pos_1",
+                  "name": "args",
                   "value": {
-                    "type": "location",
-                    "x": 80,
-                    "y": 75,
-                    "z": 201,
-                    "yaw": 0,
-                    "pitch": 0
-                  }
-                },
-                {
-                  "name": "pos_2",
-                  "value": {
-                    "type": "location",
-                    "x": 207,
-                    "y": 155,
-                    "z": 201,
-                    "yaw": 0,
-                    "pitch": 0
+                    "type": "map",
+                    "values": {}
                   }
                 }
               ]
             },
             {
-              "action": "game_set_region",
+              "action": "call_function",
               "values": [
                 {
-                  "name": "block",
+                  "name": "function_name",
                   "value": {
-                    "type": "item",
-                    "item": "{Count:1b,id:\"minecraft:deepslate\"}"
+                    "type": "text",
+                    "text": "CN.gen.field",
+                    "parsing": "plain"
                   }
                 },
                 {
-                  "name": "pos_1",
+                  "name": "args",
                   "value": {
-                    "type": "location",
-                    "x": 100,
-                    "y": 88,
-                    "z": 200,
-                    "yaw": 0,
-                    "pitch": 0
-                  }
-                },
-                {
-                  "name": "pos_2",
-                  "value": {
-                    "type": "location",
-                    "x": 187,
-                    "y": 143,
-                    "z": 200,
-                    "yaw": 0,
-                    "pitch": 0
+                    "type": "map",
+                    "values": {}
                   }
                 }
               ]
             },
             {
-              "action": "game_set_region",
+              "action": "call_function",
               "values": [
                 {
-                  "name": "block",
+                  "name": "function_name",
                   "value": {
-                    "type": "item",
-                    "item": "{Count:1b,id:\"minecraft:air\"}"
+                    "type": "text",
+                    "text": "CN.gen.rooms",
+                    "parsing": "plain"
                   }
                 },
                 {
-                  "name": "pos_1",
+                  "name": "args",
                   "value": {
-                    "type": "location",
-                    "x": 113,
-                    "y": 124,
-                    "z": 200,
-                    "yaw": 0,
-                    "pitch": 0
-                  }
-                },
-                {
-                  "name": "pos_2",
-                  "value": {
-                    "type": "location",
-                    "x": 121,
-                    "y": 128,
-                    "z": 200,
-                    "yaw": 0,
-                    "pitch": 0
+                    "type": "map",
+                    "values": {}
                   }
                 }
               ]
             },
             {
-              "action": "game_set_region",
+              "action": "call_function",
               "values": [
                 {
-                  "name": "block",
+                  "name": "function_name",
                   "value": {
-                    "type": "item",
-                    "item": "{Count:1b,id:\"minecraft:air\"}"
+                    "type": "text",
+                    "text": "CN.gen.glow",
+                    "parsing": "plain"
                   }
                 },
                 {
-                  "name": "pos_1",
+                  "name": "args",
                   "value": {
-                    "type": "location",
-                    "x": 115,
-                    "y": 105,
-                    "z": 200,
-                    "yaw": 0,
-                    "pitch": 0
+                    "type": "map",
+                    "values": {}
                   }
-                },
-                {
-                  "name": "pos_2",
-                  "value": {
-                    "type": "location",
-                    "x": 117,
-                    "y": 123,
-                    "z": 200,
-                    "yaw": 0,
-                    "pitch": 0
-                  }
-                }
-              ]
-            },
-            {
-              "action": "game_set_region",
-              "values": [
-                {
-                  "name": "block",
-                  "value": {
-                    "type": "item",
-                    "item": "{Count:1b,id:\"minecraft:air\"}"
-                  }
-                },
-                {
-                  "name": "pos_1",
-                  "value": {
-                    "type": "location",
-                    "x": 114,
-                    "y": 102,
-                    "z": 200,
-                    "yaw": 0,
-                    "pitch": 0
-                  }
-                },
-                {
-                  "name": "pos_2",
-                  "value": {
-                    "type": "location",
-                    "x": 173,
-                    "y": 104,
-                    "z": 200,
-                    "yaw": 0,
-                    "pitch": 0
-                  }
-                }
-              ]
-            },
-            {
-              "action": "set_variable_value",
-              "values": [
-                {
-                  "name": "variable",
-                  "value": {
-                    "type": "variable",
-                    "variable": "cn.gx",
-                    "scope": "game"
-                  }
-                },
-                {
-                  "name": "value",
-                  "value": {
-                    "type": "number",
-                    "number": 119
-                  }
-                }
-              ]
-            },
-            {
-              "action": "set_variable_value",
-              "values": [
-                {
-                  "name": "variable",
-                  "value": {
-                    "type": "variable",
-                    "variable": "cn.gy",
-                    "scope": "game"
-                  }
-                },
-                {
-                  "name": "value",
-                  "value": {
-                    "type": "number",
-                    "number": 126
-                  }
-                }
-              ]
-            },
-            {
-              "action": "repeat_multi_times",
-              "values": [
-                {
-                  "name": "variable",
-                  "value": {
-                    "type": "variable",
-                    "variable": "cn.gi",
-                    "scope": "game"
-                  }
-                },
-                {
-                  "name": "amount",
-                  "value": {
-                    "type": "number",
-                    "number": 12
-                  }
-                }
-              ],
-              "operations": [
-                {
-                  "action": "repeat_multi_times",
-                  "values": [
-                    {
-                      "name": "variable",
-                      "value": {
-                        "type": "variable",
-                        "variable": "cn.gj",
-                        "scope": "game"
-                      }
-                    },
-                    {
-                      "name": "amount",
-                      "value": {
-                        "type": "number",
-                        "number": 20
-                      }
-                    }
-                  ],
-                  "operations": [
-                    {
-                      "action": "set_variable_value",
-                      "values": [
-                        {
-                          "name": "variable",
-                          "value": {
-                            "type": "variable",
-                            "variable": "cn.gx",
-                            "scope": "game"
-                          }
-                        },
-                        {
-                          "name": "value",
-                          "value": {
-                            "type": "number",
-                            "number": "%math(clamp(%var(cn.gx) + floor(%random%*3) - 1, 115, 172))"
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "action": "set_variable_value",
-                      "values": [
-                        {
-                          "name": "variable",
-                          "value": {
-                            "type": "variable",
-                            "variable": "cn.gy",
-                            "scope": "game"
-                          }
-                        },
-                        {
-                          "name": "value",
-                          "value": {
-                            "type": "number",
-                            "number": "%math(clamp(%var(cn.gy) + floor(%random%*3) - 1, 103, 126))"
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "action": "set_variable_shift_all_coordinates",
-                      "values": [
-                        {
-                          "name": "variable",
-                          "value": {
-                            "type": "variable",
-                            "variable": "cn.p1",
-                            "scope": "game"
-                          }
-                        },
-                        {
-                          "name": "location",
-                          "value": {
-                            "type": "location",
-                            "x": 0,
-                            "y": 0,
-                            "z": 200,
-                            "yaw": 0,
-                            "pitch": 0
-                          }
-                        },
-                        {
-                          "name": "x",
-                          "value": {
-                            "type": "number",
-                            "number": "%math(%var(cn.gx) - 1)"
-                          }
-                        },
-                        {
-                          "name": "y",
-                          "value": {
-                            "type": "number",
-                            "number": "%math(%var(cn.gy) - 1)"
-                          }
-                        },
-                        {
-                          "name": "z",
-                          "value": {
-                            "type": "number",
-                            "number": 0
-                          }
-                        },
-                        {
-                          "name": "yaw",
-                          "value": {
-                            "type": "number",
-                            "number": 0
-                          }
-                        },
-                        {
-                          "name": "pitch",
-                          "value": {
-                            "type": "number",
-                            "number": 0
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "action": "set_variable_shift_all_coordinates",
-                      "values": [
-                        {
-                          "name": "variable",
-                          "value": {
-                            "type": "variable",
-                            "variable": "cn.p2",
-                            "scope": "game"
-                          }
-                        },
-                        {
-                          "name": "location",
-                          "value": {
-                            "type": "location",
-                            "x": 0,
-                            "y": 0,
-                            "z": 200,
-                            "yaw": 0,
-                            "pitch": 0
-                          }
-                        },
-                        {
-                          "name": "x",
-                          "value": {
-                            "type": "number",
-                            "number": "%math(%var(cn.gx) + 1)"
-                          }
-                        },
-                        {
-                          "name": "y",
-                          "value": {
-                            "type": "number",
-                            "number": "%math(%var(cn.gy) + 1)"
-                          }
-                        },
-                        {
-                          "name": "z",
-                          "value": {
-                            "type": "number",
-                            "number": 0
-                          }
-                        },
-                        {
-                          "name": "yaw",
-                          "value": {
-                            "type": "number",
-                            "number": 0
-                          }
-                        },
-                        {
-                          "name": "pitch",
-                          "value": {
-                            "type": "number",
-                            "number": 0
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "action": "game_set_region",
-                      "values": [
-                        {
-                          "name": "block",
-                          "value": {
-                            "type": "item",
-                            "item": "{Count:1b,id:\"minecraft:air\"}"
-                          }
-                        },
-                        {
-                          "name": "pos_1",
-                          "value": {
-                            "type": "variable",
-                            "variable": "cn.p1",
-                            "scope": "game"
-                          }
-                        },
-                        {
-                          "name": "pos_2",
-                          "value": {
-                            "type": "variable",
-                            "variable": "cn.p2",
-                            "scope": "game"
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "action": "control_wait",
-                  "values": [
-                    {
-                      "name": "duration",
-                      "value": {
-                        "type": "number",
-                        "number": 1
-                      }
-                    },
-                    {
-                      "name": "time_unit",
-                      "value": {
-                        "type": "enum",
-                        "enum": "TICKS"
-                      }
-                    }
-                  ]
                 }
               ]
             }
@@ -2881,7 +2369,2537 @@
     },
     {
       "type": "function",
+      "position": 6,
+      "name": "CN.gen.bg",
+      "operations": [
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:blackstone\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -8,
+                "y": 84,
+                "z": -1,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 127,
+                "y": 163,
+                "z": -1,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "repeat_multi_times",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.gi",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "amount",
+              "value": {
+                "type": "number",
+                "number": 7
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gx",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(3 + floor(%random% * 114))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gy",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(94 + floor(%random% * 60))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": -1,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) - 3)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) - 3)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": -1,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) + 3)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) + 3)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "game_set_region",
+              "values": [
+                {
+                  "name": "block",
+                  "value": {
+                    "type": "item",
+                    "item": "{Count:1b,id:\"minecraft:tuff\"}"
+                  }
+                },
+                {
+                  "name": "pos_1",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "pos_2",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "repeat_multi_times",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.gi",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "amount",
+              "value": {
+                "type": "number",
+                "number": 5
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gx",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(2 + floor(%random% * 116))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gy",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(93 + floor(%random% * 62))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": -1,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) - 2)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) - 2)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": -1,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) + 2)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) + 2)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "game_set_region",
+              "values": [
+                {
+                  "name": "block",
+                  "value": {
+                    "type": "item",
+                    "item": "{Count:1b,id:\"minecraft:deepslate_bricks\"}"
+                  }
+                },
+                {
+                  "name": "pos_1",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "pos_2",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": [
+        {
+          "name": "parameters",
+          "value": {
+            "type": "array",
+            "values": []
+          }
+        },
+        {
+          "name": "is_hidden",
+          "value": {
+            "type": "enum",
+            "enum": "FALSE"
+          }
+        },
+        {
+          "name": "icon",
+          "value": {
+            "type": "item",
+            "item": "{Count:1b,id:\"minecraft:blackstone\"}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "function",
       "position": 7,
+      "name": "CN.gen.field",
+      "operations": [
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:deepslate\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 88,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 119,
+                "y": 159,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "call_function",
+          "values": [
+            {
+              "name": "function_name",
+              "value": {
+                "type": "text",
+                "text": "CN.gen.ore",
+                "parsing": "plain"
+              }
+            },
+            {
+              "name": "args",
+              "value": {
+                "type": "map",
+                "values": {}
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:air\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 13,
+                "y": 124,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 21,
+                "y": 128,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:air\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 15,
+                "y": 105,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 17,
+                "y": 123,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:air\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 14,
+                "y": 102,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 73,
+                "y": 104,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "repeat_multi_times",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.gi",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "amount",
+              "value": {
+                "type": "number",
+                "number": 18
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "call_function",
+              "values": [
+                {
+                  "name": "function_name",
+                  "value": {
+                    "type": "text",
+                    "text": "CN.gen.tunnel",
+                    "parsing": "plain"
+                  }
+                },
+                {
+                  "name": "args",
+                  "value": {
+                    "type": "map",
+                    "values": {}
+                  }
+                }
+              ]
+            },
+            {
+              "action": "control_wait",
+              "values": [
+                {
+                  "name": "duration",
+                  "value": {
+                    "type": "number",
+                    "number": 1
+                  }
+                },
+                {
+                  "name": "time_unit",
+                  "value": {
+                    "type": "enum",
+                    "enum": "TICKS"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": [
+        {
+          "name": "parameters",
+          "value": {
+            "type": "array",
+            "values": []
+          }
+        },
+        {
+          "name": "is_hidden",
+          "value": {
+            "type": "enum",
+            "enum": "FALSE"
+          }
+        },
+        {
+          "name": "icon",
+          "value": {
+            "type": "item",
+            "item": "{Count:1b,id:\"minecraft:deepslate_bricks\"}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "position": 8,
+      "name": "CN.gen.rooms",
+      "operations": [
+        {
+          "action": "repeat_multi_times",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.gi",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "amount",
+              "value": {
+                "type": "number",
+                "number": 5
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gx",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(8 + floor(%random% * 104))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gy",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(97 + floor(%random% * 54))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) - 3)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) - 2)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) + 3)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) + 2)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "game_set_region",
+              "values": [
+                {
+                  "name": "block",
+                  "value": {
+                    "type": "item",
+                    "item": "{Count:1b,id:\"minecraft:air\"}"
+                  }
+                },
+                {
+                  "name": "pos_1",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "pos_2",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "control_wait",
+              "values": [
+                {
+                  "name": "duration",
+                  "value": {
+                    "type": "number",
+                    "number": 1
+                  }
+                },
+                {
+                  "name": "time_unit",
+                  "value": {
+                    "type": "enum",
+                    "enum": "TICKS"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": [
+        {
+          "name": "parameters",
+          "value": {
+            "type": "array",
+            "values": []
+          }
+        },
+        {
+          "name": "is_hidden",
+          "value": {
+            "type": "enum",
+            "enum": "FALSE"
+          }
+        },
+        {
+          "name": "icon",
+          "value": {
+            "type": "item",
+            "item": "{Count:1b,id:\"minecraft:calcite\"}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "position": 9,
+      "name": "CN.gen.tunnel",
+      "operations": [
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.gx",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math(4 + floor(%random% * 112))"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.gy",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math(94 + floor(%random% * 54))"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.tw",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math(1 + floor(%random% * 2))"
+              }
+            }
+          ]
+        },
+        {
+          "action": "repeat_multi_times",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.gj",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "amount",
+              "value": {
+                "type": "number",
+                "number": 22
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gx",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(clamp(%var(cn.gx) + floor(%random%*3) - 1, 3, 116))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gy",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(clamp(%var(cn.gy) + floor(%random%*3) - 1, 92, 150))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) - %var(cn.tw))"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) - %var(cn.tw))"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) + %var(cn.tw))"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) + %var(cn.tw))"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "game_set_region",
+              "values": [
+                {
+                  "name": "block",
+                  "value": {
+                    "type": "item",
+                    "item": "{Count:1b,id:\"minecraft:air\"}"
+                  }
+                },
+                {
+                  "name": "pos_1",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "pos_2",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": [
+        {
+          "name": "parameters",
+          "value": {
+            "type": "array",
+            "values": []
+          }
+        },
+        {
+          "name": "is_hidden",
+          "value": {
+            "type": "enum",
+            "enum": "FALSE"
+          }
+        },
+        {
+          "name": "icon",
+          "value": {
+            "type": "item",
+            "item": "{Count:1b,id:\"minecraft:scaffolding\"}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "position": 10,
+      "name": "CN.gen.ore",
+      "operations": [
+        {
+          "action": "repeat_multi_times",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.gi",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "amount",
+              "value": {
+                "type": "number",
+                "number": 3
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gx",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(3 + floor(%random% * 114))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gy",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(92 + floor(%random% * 62))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) - 1)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) - 1)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) + 1)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) + 1)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "game_set_region",
+              "values": [
+                {
+                  "name": "block",
+                  "value": {
+                    "type": "item",
+                    "item": "{Count:1b,id:\"minecraft:deepslate_gold_ore\"}"
+                  }
+                },
+                {
+                  "name": "pos_1",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "pos_2",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "repeat_multi_times",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.gi",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "amount",
+              "value": {
+                "type": "number",
+                "number": 3
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gx",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(3 + floor(%random% * 114))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gy",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(92 + floor(%random% * 62))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) - 1)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) - 1)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) + 1)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) + 1)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "game_set_region",
+              "values": [
+                {
+                  "name": "block",
+                  "value": {
+                    "type": "item",
+                    "item": "{Count:1b,id:\"minecraft:deepslate_iron_ore\"}"
+                  }
+                },
+                {
+                  "name": "pos_1",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "pos_2",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "repeat_multi_times",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.gi",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "amount",
+              "value": {
+                "type": "number",
+                "number": 3
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gx",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(3 + floor(%random% * 114))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gy",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(92 + floor(%random% * 62))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) - 1)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) - 1)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) + 1)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) + 1)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "game_set_region",
+              "values": [
+                {
+                  "name": "block",
+                  "value": {
+                    "type": "item",
+                    "item": "{Count:1b,id:\"minecraft:deepslate_redstone_ore\"}"
+                  }
+                },
+                {
+                  "name": "pos_1",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "pos_2",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "repeat_multi_times",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.gi",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "amount",
+              "value": {
+                "type": "number",
+                "number": 2
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gx",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(3 + floor(%random% * 114))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gy",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(92 + floor(%random% * 62))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) - 1)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) - 1)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) + 1)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) + 1)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "game_set_region",
+              "values": [
+                {
+                  "name": "block",
+                  "value": {
+                    "type": "item",
+                    "item": "{Count:1b,id:\"minecraft:deepslate_diamond_ore\"}"
+                  }
+                },
+                {
+                  "name": "pos_1",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "pos_2",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": [
+        {
+          "name": "parameters",
+          "value": {
+            "type": "array",
+            "values": []
+          }
+        },
+        {
+          "name": "is_hidden",
+          "value": {
+            "type": "enum",
+            "enum": "FALSE"
+          }
+        },
+        {
+          "name": "icon",
+          "value": {
+            "type": "item",
+            "item": "{Count:1b,id:\"minecraft:deepslate_gold_ore\"}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "position": 11,
+      "name": "CN.gen.glow",
+      "operations": [
+        {
+          "action": "repeat_multi_times",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.gi",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "amount",
+              "value": {
+                "type": "number",
+                "number": 6
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gx",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(floor(%random% * 120))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gy",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(90 + floor(%random% * 66))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": -1,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx))"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy))"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "game_set_block",
+              "values": [
+                {
+                  "name": "block",
+                  "value": {
+                    "type": "item",
+                    "item": "{Count:1b,id:\"minecraft:glowstone\"}"
+                  }
+                },
+                {
+                  "name": "locations",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "update_blocks",
+                  "value": {
+                    "type": "enum",
+                    "enum": "TRUE"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "repeat_multi_times",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.gi",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "amount",
+              "value": {
+                "type": "number",
+                "number": 4
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gx",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(2 + floor(%random% * 116))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.gy",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(92 + floor(%random% * 62))"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": -1,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) - 1)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) - 1)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": -1,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gx) + 1)"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(cn.gy) + 1)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "game_set_region",
+              "values": [
+                {
+                  "name": "block",
+                  "value": {
+                    "type": "item",
+                    "item": "{Count:1b,id:\"minecraft:magma\"}"
+                  }
+                },
+                {
+                  "name": "pos_1",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "pos_2",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.q2",
+                    "scope": "game"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": [
+        {
+          "name": "parameters",
+          "value": {
+            "type": "array",
+            "values": []
+          }
+        },
+        {
+          "name": "is_hidden",
+          "value": {
+            "type": "enum",
+            "enum": "FALSE"
+          }
+        },
+        {
+          "name": "icon",
+          "value": {
+            "type": "item",
+            "item": "{Count:1b,id:\"minecraft:glowstone\"}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "position": 12,
       "name": "CN.player.spawn",
       "operations": [
         {
@@ -2891,7 +4909,58 @@
               "name": "name_or_uuid",
               "value": {
                 "type": "text",
-                "text": "cn.spr_%player%",
+                "text": "cn.la_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_remove",
+          "values": []
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.lb_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_remove",
+          "values": []
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.bd_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_remove",
+          "values": []
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.bp_%player%",
                 "parsing": "plain"
               }
             }
@@ -2909,6 +4978,40 @@
               "value": {
                 "type": "text",
                 "text": "cn.hd_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_remove",
+          "values": []
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.cap_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_remove",
+          "values": []
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.eye_%player%",
                 "parsing": "plain"
               }
             }
@@ -2970,7 +5073,175 @@
               "name": "custom_name",
               "value": {
                 "type": "text",
-                "text": "cn.spr_%player%",
+                "text": "cn.la_%player%",
+                "parsing": "plain"
+              }
+            },
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:gray_concrete\"}"
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.la_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_set_display_scale",
+          "values": [
+            {
+              "name": "scale_vector",
+              "value": {
+                "type": "vector",
+                "x": 0.22,
+                "y": 0.52,
+                "z": 0.3
+              }
+            },
+            {
+              "name": "mode",
+              "value": {
+                "type": "enum",
+                "enum": "SET"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_set_display_brightness",
+          "values": [
+            {
+              "name": "block_light_level",
+              "value": {
+                "type": "number",
+                "number": 15
+              }
+            },
+            {
+              "name": "sky_light_level",
+              "value": {
+                "type": "number",
+                "number": 15
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_spawn_block_display",
+          "values": [
+            {
+              "name": "spawn_location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 240,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "custom_name",
+              "value": {
+                "type": "text",
+                "text": "cn.lb_%player%",
+                "parsing": "plain"
+              }
+            },
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:gray_concrete\"}"
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.lb_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_set_display_scale",
+          "values": [
+            {
+              "name": "scale_vector",
+              "value": {
+                "type": "vector",
+                "x": 0.22,
+                "y": 0.52,
+                "z": 0.3
+              }
+            },
+            {
+              "name": "mode",
+              "value": {
+                "type": "enum",
+                "enum": "SET"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_set_display_brightness",
+          "values": [
+            {
+              "name": "block_light_level",
+              "value": {
+                "type": "number",
+                "number": 15
+              }
+            },
+            {
+              "name": "sky_light_level",
+              "value": {
+                "type": "number",
+                "number": 15
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_spawn_block_display",
+          "values": [
+            {
+              "name": "spawn_location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 240,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "custom_name",
+              "value": {
+                "type": "text",
+                "text": "cn.bd_%player%",
                 "parsing": "plain"
               }
             },
@@ -2990,7 +5261,7 @@
               "name": "name_or_uuid",
               "value": {
                 "type": "text",
-                "text": "cn.spr_%player%",
+                "text": "cn.bd_%player%",
                 "parsing": "plain"
               }
             }
@@ -3003,9 +5274,93 @@
               "name": "scale_vector",
               "value": {
                 "type": "vector",
-                "x": 0.62,
-                "y": 1.35,
-                "z": 0.35
+                "x": 0.6,
+                "y": 0.62,
+                "z": 0.32
+              }
+            },
+            {
+              "name": "mode",
+              "value": {
+                "type": "enum",
+                "enum": "SET"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_set_display_brightness",
+          "values": [
+            {
+              "name": "block_light_level",
+              "value": {
+                "type": "number",
+                "number": 15
+              }
+            },
+            {
+              "name": "sky_light_level",
+              "value": {
+                "type": "number",
+                "number": 15
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_spawn_block_display",
+          "values": [
+            {
+              "name": "spawn_location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 240,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "custom_name",
+              "value": {
+                "type": "text",
+                "text": "cn.bp_%player%",
+                "parsing": "plain"
+              }
+            },
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:brown_concrete\"}"
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.bp_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_set_display_scale",
+          "values": [
+            {
+              "name": "scale_vector",
+              "value": {
+                "type": "vector",
+                "x": 0.16,
+                "y": 0.42,
+                "z": 0.3
               }
             },
             {
@@ -3087,9 +5442,177 @@
               "name": "scale_vector",
               "value": {
                 "type": "vector",
-                "x": 0.5,
+                "x": 0.52,
                 "y": 0.5,
-                "z": 0.35
+                "z": 0.34
+              }
+            },
+            {
+              "name": "mode",
+              "value": {
+                "type": "enum",
+                "enum": "SET"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_set_display_brightness",
+          "values": [
+            {
+              "name": "block_light_level",
+              "value": {
+                "type": "number",
+                "number": 15
+              }
+            },
+            {
+              "name": "sky_light_level",
+              "value": {
+                "type": "number",
+                "number": 15
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_spawn_block_display",
+          "values": [
+            {
+              "name": "spawn_location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 240,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "custom_name",
+              "value": {
+                "type": "text",
+                "text": "cn.cap_%player%",
+                "parsing": "plain"
+              }
+            },
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:red_concrete\"}"
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.cap_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_set_display_scale",
+          "values": [
+            {
+              "name": "scale_vector",
+              "value": {
+                "type": "vector",
+                "x": 0.56,
+                "y": 0.14,
+                "z": 0.36
+              }
+            },
+            {
+              "name": "mode",
+              "value": {
+                "type": "enum",
+                "enum": "SET"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_set_display_brightness",
+          "values": [
+            {
+              "name": "block_light_level",
+              "value": {
+                "type": "number",
+                "number": 15
+              }
+            },
+            {
+              "name": "sky_light_level",
+              "value": {
+                "type": "number",
+                "number": 15
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_spawn_block_display",
+          "values": [
+            {
+              "name": "spawn_location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 240,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "custom_name",
+              "value": {
+                "type": "text",
+                "text": "cn.eye_%player%",
+                "parsing": "plain"
+              }
+            },
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:black_concrete\"}"
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.eye_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_set_display_scale",
+          "values": [
+            {
+              "name": "scale_vector",
+              "value": {
+                "type": "vector",
+                "x": 0.22,
+                "y": 0.12,
+                "z": 0.36
               }
             },
             {
@@ -3352,7 +5875,1165 @@
     },
     {
       "type": "function",
-      "position": 8,
+      "position": 13,
+      "name": "CN.pose.menu",
+      "operations": [
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.la_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_teleport",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 36.43,
+                "y": 181.5,
+                "z": 9.6,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "keep_rotation",
+              "value": {
+                "type": "enum",
+                "enum": "FALSE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.lb_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_teleport",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 36.75,
+                "y": 181.5,
+                "z": 9.6,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "keep_rotation",
+              "value": {
+                "type": "enum",
+                "enum": "FALSE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.bd_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_teleport",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 36.400000000000006,
+                "y": 182.02,
+                "z": 9.6,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "keep_rotation",
+              "value": {
+                "type": "enum",
+                "enum": "FALSE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.bp_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_teleport",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 36.28,
+                "y": 182.12,
+                "z": 9.6,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "keep_rotation",
+              "value": {
+                "type": "enum",
+                "enum": "FALSE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.hd_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_teleport",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 36.440000000000005,
+                "y": 182.64,
+                "z": 9.6,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "keep_rotation",
+              "value": {
+                "type": "enum",
+                "enum": "FALSE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.cap_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_teleport",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 36.42,
+                "y": 183.1,
+                "z": 9.6,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "keep_rotation",
+              "value": {
+                "type": "enum",
+                "enum": "FALSE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.eye_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_teleport",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 36.74,
+                "y": 182.8,
+                "z": 9.6,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "keep_rotation",
+              "value": {
+                "type": "enum",
+                "enum": "FALSE"
+              }
+            }
+          ]
+        }
+      ],
+      "values": [
+        {
+          "name": "parameters",
+          "value": {
+            "type": "array",
+            "values": []
+          }
+        },
+        {
+          "name": "is_hidden",
+          "value": {
+            "type": "enum",
+            "enum": "FALSE"
+          }
+        },
+        {
+          "name": "icon",
+          "value": {
+            "type": "item",
+            "item": "{Count:1b,id:\"minecraft:painting\"}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "position": 14,
+      "name": "CN.sprite",
+      "operations": [
+        {
+          "action": "select_player_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_increment",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.pt_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "number",
+              "value": {
+                "type": "number",
+                "number": 1
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.mv_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math((%var(cn.og_%player%) == 1 && abs(%var(cn.vx_%player%)) > 0.05) ? 1 : 0)"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.ph_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math(floor(%var(cn.pt_%player%) / 3) - 2 * floor(floor(%var(cn.pt_%player%) / 3) / 2))"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.cd_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(cn.cr_%player%) == 1 ? -0.62 : 0)"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lay_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(cn.og_%player%) == 0 ? 0.14 : (%var(cn.mv_%player%) == 1 ? %var(cn.ph_%player%) * 0.07 : 0))"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lby_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(cn.og_%player%) == 0 ? 0.06 : (%var(cn.mv_%player%) == 1 ? (1 - %var(cn.ph_%player%)) * 0.07 : 0))"
+              }
+            }
+          ]
+        },
+        {
+          "action": "if_variable_greater",
+          "values": [
+            {
+              "name": "value",
+              "value": {
+                "type": "variable",
+                "variable": "cn.vx_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "compare",
+              "value": {
+                "type": "number",
+                "number": 0.02
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.fc_%player%",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "if_variable_less",
+          "values": [
+            {
+              "name": "value",
+              "value": {
+                "type": "variable",
+                "variable": "cn.vx_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "compare",
+              "value": {
+                "type": "number",
+                "number": -0.02
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.fc_%player%",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": -1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lp_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": -0.27,
+                "y": 0,
+                "z": 1.25,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": "%var(cn.px_%player%)"
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(cn.py_%player%) + %var(cn.lay_%player%))"
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.la_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_teleport",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lp_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "keep_rotation",
+              "value": {
+                "type": "enum",
+                "enum": "FALSE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lp_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 0.05,
+                "y": 0,
+                "z": 1.25,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": "%var(cn.px_%player%)"
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(cn.py_%player%) + %var(cn.lby_%player%))"
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.lb_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_teleport",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lp_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "keep_rotation",
+              "value": {
+                "type": "enum",
+                "enum": "FALSE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lp_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": -0.3,
+                "y": 0.52,
+                "z": 1.25,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": "%var(cn.px_%player%)"
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(cn.py_%player%) + %var(cn.cd_%player%))"
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.bd_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_teleport",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lp_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "keep_rotation",
+              "value": {
+                "type": "enum",
+                "enum": "FALSE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lp_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 0.62,
+                "z": 1.25,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(cn.px_%player%) - 0.34 * %var(cn.fc_%player%) - 0.08)"
+              }
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(cn.py_%player%) + %var(cn.cd_%player%))"
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.bp_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_teleport",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lp_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "keep_rotation",
+              "value": {
+                "type": "enum",
+                "enum": "FALSE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lp_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": -0.26,
+                "y": 1.14,
+                "z": 1.25,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": "%var(cn.px_%player%)"
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(cn.py_%player%) + %var(cn.cd_%player%))"
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.hd_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_teleport",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lp_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "keep_rotation",
+              "value": {
+                "type": "enum",
+                "enum": "FALSE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lp_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": -0.28,
+                "y": 1.6,
+                "z": 1.25,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": "%var(cn.px_%player%)"
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(cn.py_%player%) + %var(cn.cd_%player%))"
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.cap_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_teleport",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lp_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "keep_rotation",
+              "value": {
+                "type": "enum",
+                "enum": "FALSE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lp_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 1.3,
+                "z": 1.25,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(cn.px_%player%) + 0.15 * %var(cn.fc_%player%) - 0.11)"
+              }
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(cn.py_%player%) + %var(cn.cd_%player%))"
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_entity_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "cn.eye_%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "entity_teleport",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "variable",
+                "variable": "cn.lp_%player%",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "keep_rotation",
+              "value": {
+                "type": "enum",
+                "enum": "FALSE"
+              }
+            }
+          ]
+        }
+      ],
+      "values": [
+        {
+          "name": "parameters",
+          "value": {
+            "type": "array",
+            "values": []
+          }
+        },
+        {
+          "name": "is_hidden",
+          "value": {
+            "type": "enum",
+            "enum": "FALSE"
+          }
+        },
+        {
+          "name": "icon",
+          "value": {
+            "type": "item",
+            "item": "{Count:1b,id:\"minecraft:armor_stand\"}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "position": 15,
       "name": "CN.menu.open",
       "operations": [
         {
@@ -3502,73 +7183,21 @@
           ]
         },
         {
-          "action": "select_entity_by_name",
+          "action": "call_function",
           "values": [
             {
-              "name": "name_or_uuid",
+              "name": "function_name",
               "value": {
                 "type": "text",
-                "text": "cn.spr_%player%",
+                "text": "CN.pose.menu",
                 "parsing": "plain"
-              }
-            }
-          ]
-        },
-        {
-          "action": "entity_teleport",
-          "values": [
-            {
-              "name": "location",
-              "value": {
-                "type": "location",
-                "x": 0,
-                "y": 240,
-                "z": 0,
-                "yaw": 0,
-                "pitch": 0
               }
             },
             {
-              "name": "keep_rotation",
+              "name": "args",
               "value": {
-                "type": "enum",
-                "enum": "FALSE"
-              }
-            }
-          ]
-        },
-        {
-          "action": "select_entity_by_name",
-          "values": [
-            {
-              "name": "name_or_uuid",
-              "value": {
-                "type": "text",
-                "text": "cn.hd_%player%",
-                "parsing": "plain"
-              }
-            }
-          ]
-        },
-        {
-          "action": "entity_teleport",
-          "values": [
-            {
-              "name": "location",
-              "value": {
-                "type": "location",
-                "x": 0,
-                "y": 240,
-                "z": 0,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "keep_rotation",
-              "value": {
-                "type": "enum",
-                "enum": "FALSE"
+                "type": "map",
+                "values": {}
               }
             }
           ]
@@ -3593,10 +7222,10 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 129.5,
+                "x": 29.5,
                 "y": 188,
-                "z": 190,
-                "yaw": 0,
+                "z": 20,
+                "yaw": 180,
                 "pitch": 0
               }
             },
@@ -3737,7 +7366,7 @@
     },
     {
       "type": "function",
-      "position": 9,
+      "position": 16,
       "name": "CN.menu.cursor",
       "operations": [
         {
@@ -3775,9 +7404,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 120.3,
+                "x": 20.3,
                 "y": 0,
-                "z": 200.7,
+                "z": 9.3,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -3868,9 +7497,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 121.6,
+                "x": 21.6,
                 "y": -0.43,
-                "z": 200.95,
+                "z": 9.05,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -3973,7 +7602,7 @@
     },
     {
       "type": "function",
-      "position": 10,
+      "position": 17,
       "name": "CN.menu.act",
       "operations": [
         {
@@ -4479,7 +8108,7 @@
     },
     {
       "type": "function",
-      "position": 11,
+      "position": 18,
       "name": "CN.game.start",
       "operations": [
         {
@@ -4597,7 +8226,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": 119.5
+                    "number": 19.5
                   }
                 }
               ]
@@ -4941,6 +8570,26 @@
           ]
         },
         {
+          "action": "call_function",
+          "values": [
+            {
+              "name": "function_name",
+              "value": {
+                "type": "text",
+                "text": "CN.sprite",
+                "parsing": "plain"
+              }
+            },
+            {
+              "name": "args",
+              "value": {
+                "type": "map",
+                "values": {}
+              }
+            }
+          ]
+        },
+        {
           "action": "set_variable_shift_all_coordinates",
           "values": [
             {
@@ -4957,8 +8606,8 @@
                 "type": "location",
                 "x": 0,
                 "y": 0,
-                "z": 190,
-                "yaw": 0,
+                "z": 10,
+                "yaw": 180,
                 "pitch": 0
               }
             },
@@ -5255,7 +8904,7 @@
     },
     {
       "type": "function",
-      "position": 12,
+      "position": 19,
       "name": "CN.input",
       "operations": [
         {
@@ -6028,7 +9677,7 @@
     },
     {
       "type": "function",
-      "position": 13,
+      "position": 20,
       "name": "CN.phys",
       "operations": [
         {
@@ -6093,7 +9742,7 @@
                     "type": "location",
                     "x": 0,
                     "y": 0,
-                    "z": 200.2,
+                    "z": 0.2,
                     "yaw": 0,
                     "pitch": 0
                   }
@@ -6152,7 +9801,7 @@
                     "type": "location",
                     "x": 0,
                     "y": 0,
-                    "z": 200.8,
+                    "z": 0.8,
                     "yaw": 0,
                     "pitch": 0
                   }
@@ -6296,7 +9945,7 @@
                 "type": "location",
                 "x": 0,
                 "y": 0,
-                "z": 200.2,
+                "z": 0.2,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6355,7 +10004,7 @@
                 "type": "location",
                 "x": 0,
                 "y": 0,
-                "z": 200.8,
+                "z": 0.8,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6504,7 +10153,7 @@
                 "type": "location",
                 "x": 0,
                 "y": 0,
-                "z": 200.2,
+                "z": 0.2,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6563,7 +10212,7 @@
                 "type": "location",
                 "x": 0,
                 "y": 0,
-                "z": 200.8,
+                "z": 0.8,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6802,194 +10451,6 @@
           ]
         },
         {
-          "action": "set_variable_shift_all_coordinates",
-          "values": [
-            {
-              "name": "variable",
-              "value": {
-                "type": "variable",
-                "variable": "cn.sl_%player%",
-                "scope": "game"
-              }
-            },
-            {
-              "name": "location",
-              "value": {
-                "type": "location",
-                "x": -0.31,
-                "y": 0,
-                "z": 198.75,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "x",
-              "value": {
-                "type": "variable",
-                "variable": "cn.px_%player%",
-                "scope": "game"
-              }
-            },
-            {
-              "name": "y",
-              "value": {
-                "type": "variable",
-                "variable": "cn.py_%player%",
-                "scope": "game"
-              }
-            },
-            {
-              "name": "z",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            },
-            {
-              "name": "yaw",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            },
-            {
-              "name": "pitch",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "select_entity_by_name",
-          "values": [
-            {
-              "name": "name_or_uuid",
-              "value": {
-                "type": "text",
-                "text": "cn.spr_%player%",
-                "parsing": "plain"
-              }
-            }
-          ]
-        },
-        {
-          "action": "entity_teleport",
-          "values": [
-            {
-              "name": "location",
-              "value": {
-                "type": "variable",
-                "variable": "cn.sl_%player%",
-                "scope": "game"
-              }
-            },
-            {
-              "name": "keep_rotation",
-              "value": {
-                "type": "enum",
-                "enum": "FALSE"
-              }
-            }
-          ]
-        },
-        {
-          "action": "set_variable_shift_all_coordinates",
-          "values": [
-            {
-              "name": "variable",
-              "value": {
-                "type": "variable",
-                "variable": "cn.hl_%player%",
-                "scope": "game"
-              }
-            },
-            {
-              "name": "location",
-              "value": {
-                "type": "location",
-                "x": -0.25,
-                "y": 1.35,
-                "z": 198.75,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "x",
-              "value": {
-                "type": "variable",
-                "variable": "cn.px_%player%",
-                "scope": "game"
-              }
-            },
-            {
-              "name": "y",
-              "value": {
-                "type": "variable",
-                "variable": "cn.py_%player%",
-                "scope": "game"
-              }
-            },
-            {
-              "name": "z",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            },
-            {
-              "name": "yaw",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            },
-            {
-              "name": "pitch",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "select_entity_by_name",
-          "values": [
-            {
-              "name": "name_or_uuid",
-              "value": {
-                "type": "text",
-                "text": "cn.hd_%player%",
-                "parsing": "plain"
-              }
-            }
-          ]
-        },
-        {
-          "action": "entity_teleport",
-          "values": [
-            {
-              "name": "location",
-              "value": {
-                "type": "variable",
-                "variable": "cn.hl_%player%",
-                "scope": "game"
-              }
-            },
-            {
-              "name": "keep_rotation",
-              "value": {
-                "type": "enum",
-                "enum": "FALSE"
-              }
-            }
-          ]
-        },
-        {
           "action": "if_variable_less",
           "values": [
             {
@@ -7004,7 +10465,7 @@
               "name": "compare",
               "value": {
                 "type": "number",
-                "number": 92
+                "number": 90
               }
             }
           ],
@@ -7024,7 +10485,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": 119.5
+                    "number": 19.5
                   }
                 }
               ]
@@ -7140,7 +10601,7 @@
     },
     {
       "type": "function",
-      "position": 14,
+      "position": 21,
       "name": "CN.mantle",
       "operations": [
         {
@@ -7173,7 +10634,7 @@
                 "type": "location",
                 "x": 0,
                 "y": 0,
-                "z": 200.2,
+                "z": 0.2,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7232,7 +10693,7 @@
                 "type": "location",
                 "x": 0,
                 "y": 0,
-                "z": 200.8,
+                "z": 0.8,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7640,7 +11101,7 @@
     },
     {
       "type": "function",
-      "position": 15,
+      "position": 22,
       "name": "CN.cam",
       "operations": [
         {
@@ -7711,7 +11172,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(clamp(%var(cn.camx_%player%), 112, 175))"
+                "number": "%math(clamp(%var(cn.camx_%player%), 12, 108))"
               }
             }
           ]
@@ -7731,7 +11192,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(clamp(%var(cn.camy_%player%), 100, 126))"
+                "number": "%math(clamp(%var(cn.camy_%player%), 95, 152))"
               }
             }
           ]
@@ -7753,8 +11214,8 @@
                 "type": "location",
                 "x": 0,
                 "y": 0,
-                "z": 190,
-                "yaw": 0,
+                "z": 10,
+                "yaw": 180,
                 "pitch": 0
               }
             },
@@ -7858,7 +11319,7 @@
     },
     {
       "type": "function",
-      "position": 16,
+      "position": 23,
       "name": "CN.hud",
       "operations": [
         {
@@ -7978,7 +11439,7 @@
                     "type": "location",
                     "x": 0,
                     "y": 1,
-                    "z": 197.75,
+                    "z": 2,
                     "yaw": 0,
                     "pitch": 0
                   }
@@ -8126,7 +11587,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(floor((128 - %var(cn.py_%player%)) * 4))"
+                    "number": "%math(max(0, floor((128 - %var(cn.py_%player%)) * 4)))"
                   }
                 }
               ]
@@ -8229,7 +11690,7 @@
     },
     {
       "type": "process",
-      "position": 17,
+      "position": 24,
       "name": "CN.menu.loop",
       "operations": [
         {
@@ -8383,10 +11844,10 @@
                   "name": "location",
                   "value": {
                     "type": "location",
-                    "x": 129.5,
+                    "x": 29.5,
                     "y": 188,
-                    "z": 190,
-                    "yaw": 0,
+                    "z": 20,
+                    "yaw": 180,
                     "pitch": 0
                   }
                 },
@@ -8845,7 +12306,7 @@
     },
     {
       "type": "process",
-      "position": 18,
+      "position": 25,
       "name": "CN.game.loop",
       "operations": [
         {
@@ -9146,6 +12607,26 @@
                   "value": {
                     "type": "text",
                     "text": "CN.phys",
+                    "parsing": "plain"
+                  }
+                },
+                {
+                  "name": "args",
+                  "value": {
+                    "type": "map",
+                    "values": {}
+                  }
+                }
+              ]
+            },
+            {
+              "action": "call_function",
+              "values": [
+                {
+                  "name": "function_name",
+                  "value": {
+                    "type": "text",
+                    "text": "CN.sprite",
                     "parsing": "plain"
                   }
                 },
