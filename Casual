@@ -4550,7 +4550,7 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:light_gray_concrete\"}"
+                "item": "{Count:1b,id:\"minecraft:gray_concrete\"}"
               }
             }
           ]
@@ -4742,7 +4742,7 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:blue_concrete\"}"
+                "item": "{Count:1b,id:\"minecraft:gray_concrete\"}"
               }
             }
           ]
@@ -4964,7 +4964,7 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:orange_concrete\"}"
+                "item": "{Count:1b,id:\"minecraft:black_concrete\"}"
               }
             }
           ]
@@ -5060,7 +5060,7 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:yellow_concrete\"}"
+                "item": "{Count:1b,id:\"minecraft:black_concrete\"}"
               }
             }
           ]
@@ -5156,7 +5156,7 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:cyan_concrete\"}"
+                "item": "{Count:1b,id:\"minecraft:light_gray_concrete\"}"
               }
             }
           ]
@@ -5252,7 +5252,7 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:brown_concrete\"}"
+                "item": "{Count:1b,id:\"minecraft:black_concrete\"}"
               }
             }
           ]
@@ -8434,7 +8434,7 @@
               "name": "subtitle",
               "value": {
                 "type": "text",
-                "text": "&7режем породу плитками... &8· &7это займёт пару секунд",
+                "text": "&7режем породу плитками... &8· &7несколько секунд",
                 "parsing": "legacy"
               }
             },
@@ -9068,11 +9068,56 @@
               "name": "amount",
               "value": {
                 "type": "number",
-                "number": 10
+                "number": 20
               }
             }
           ],
           "operations": [
+            {
+              "action": "repeat_while",
+              "values": [
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "game_value",
+                    "game_value": "cpu_usage",
+                    "selection": "null"
+                  }
+                },
+                {
+                  "name": "compare",
+                  "value": {
+                    "type": "number",
+                    "number": 55
+                  }
+                }
+              ],
+              "operations": [
+                {
+                  "action": "control_wait",
+                  "values": [
+                    {
+                      "name": "duration",
+                      "value": {
+                        "type": "number",
+                        "number": 1
+                      }
+                    },
+                    {
+                      "name": "time_unit",
+                      "value": {
+                        "type": "enum",
+                        "enum": "TICKS"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "conditional": {
+                "action": "if_variable_greater_or_equals",
+                "is_inverted": false
+              }
+            },
             {
               "action": "set_variable_value",
               "values": [
@@ -9088,7 +9133,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(0 + %var(%player%_cn_i) * 20)"
+                    "number": "%math(0 + %var(%player%_cn_i) * 10)"
                   }
                 }
               ]
@@ -9108,7 +9153,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(min(%var(%player%_cn_y1) + 20, 200))"
+                    "number": "%math(min(%var(%player%_cn_y1) + 10, 200))"
                   }
                 }
               ]
@@ -10156,6 +10201,51 @@
           ],
           "operations": [
             {
+              "action": "repeat_while",
+              "values": [
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "game_value",
+                    "game_value": "cpu_usage",
+                    "selection": "null"
+                  }
+                },
+                {
+                  "name": "compare",
+                  "value": {
+                    "type": "number",
+                    "number": 55
+                  }
+                }
+              ],
+              "operations": [
+                {
+                  "action": "control_wait",
+                  "values": [
+                    {
+                      "name": "duration",
+                      "value": {
+                        "type": "number",
+                        "number": 1
+                      }
+                    },
+                    {
+                      "name": "time_unit",
+                      "value": {
+                        "type": "enum",
+                        "enum": "TICKS"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "conditional": {
+                "action": "if_variable_greater_or_equals",
+                "is_inverted": false
+              }
+            },
+            {
               "action": "set_variable_shift_all_coordinates",
               "values": [
                 {
@@ -10385,22 +10475,44 @@
               ]
             },
             {
-              "action": "call_function",
+              "action": "if_variable_greater",
               "values": [
                 {
-                  "name": "function_name",
+                  "name": "value",
                   "value": {
-                    "type": "text",
-                    "text": "CN.cave.link",
-                    "parsing": "plain"
+                    "type": "variable",
+                    "variable": "%player%_cn_k",
+                    "scope": "game"
                   }
                 },
                 {
-                  "name": "args",
+                  "name": "compare",
                   "value": {
-                    "type": "map",
-                    "values": {}
+                    "type": "number",
+                    "number": 0
                   }
+                }
+              ],
+              "operations": [
+                {
+                  "action": "call_function",
+                  "values": [
+                    {
+                      "name": "function_name",
+                      "value": {
+                        "type": "text",
+                        "text": "CN.cave.link",
+                        "parsing": "plain"
+                      }
+                    },
+                    {
+                      "name": "args",
+                      "value": {
+                        "type": "map",
+                        "values": {}
+                      }
+                    }
+                  ]
                 }
               ]
             },
@@ -10472,7 +10584,7 @@
                       "name": "value",
                       "value": {
                         "type": "number",
-                        "number": "%math(%var(%player%_cn_cy) - %var(%player%_cn_ry))"
+                        "number": "%math(%var(%player%_cn_cy) - %var(%player%_cn_ry) + 2)"
                       }
                     }
                   ]
@@ -12173,6 +12285,48 @@
       "name": "CN.cave.link",
       "operations": [
         {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_ppx",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_cpx",
+                "scope": "game"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_ppy",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_cpy",
+                "scope": "game"
+              }
+            }
+          ]
+        },
+        {
           "action": "repeat_multi_times",
           "values": [
             {
@@ -12187,7 +12341,7 @@
               "name": "amount",
               "value": {
                 "type": "number",
-                "number": 10
+                "number": 8
               }
             }
           ],
@@ -12207,7 +12361,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(clamp(floor(%var(%player%_cn_cpx) + (%var(%player%_cn_cx) - %var(%player%_cn_cpx)) * (%var(%player%_cn_t) + 1) / 11 + 0.5), %var(%player%_cn_mx) - 250 + 4, %var(%player%_cn_mx) + 250 - 4))"
+                    "number": "%math(clamp(floor(%var(%player%_cn_cpx) + (%var(%player%_cn_cx) - %var(%player%_cn_cpx)) * (%var(%player%_cn_t) + 1) / 9 + 0.5), %var(%player%_cn_mx) - 250 + 4, %var(%player%_cn_mx) + 250 - 4))"
                   }
                 }
               ]
@@ -12227,7 +12381,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(floor(%var(%player%_cn_cpy) + (%var(%player%_cn_cy) - %var(%player%_cn_cpy)) * (%var(%player%_cn_t) + 1) / 11 + 0.5))"
+                    "number": "%math(floor(%var(%player%_cn_cpy) + (%var(%player%_cn_cy) - %var(%player%_cn_cpy)) * (%var(%player%_cn_t) + 1) / 9 + 0.5))"
                   }
                 }
               ]
@@ -12258,14 +12412,14 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(%var(%player%_cn_ix) - 1)"
+                    "number": "%math(min(%var(%player%_cn_ppx), %var(%player%_cn_ix)) - 1)"
                   }
                 },
                 {
                   "name": "y",
                   "value": {
                     "type": "number",
-                    "number": "%math(%var(%player%_cn_iy) - 1)"
+                    "number": "%math(min(%var(%player%_cn_ppy), %var(%player%_cn_iy)) - 1)"
                   }
                 },
                 {
@@ -12317,14 +12471,14 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(%var(%player%_cn_ix) + 1)"
+                    "number": "%math(max(%var(%player%_cn_ppx), %var(%player%_cn_ix)) + 1)"
                   }
                 },
                 {
                   "name": "y",
                   "value": {
                     "type": "number",
-                    "number": "%math(%var(%player%_cn_iy) + 1)"
+                    "number": "%math(max(%var(%player%_cn_ppy), %var(%player%_cn_iy)) + 1)"
                   }
                 },
                 {
@@ -12377,6 +12531,112 @@
                   }
                 }
               ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_ppx",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_ix",
+                    "scope": "game"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_ppy",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_iy",
+                    "scope": "game"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "repeat_while",
+              "values": [
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "game_value",
+                    "game_value": "cpu_usage",
+                    "selection": "null"
+                  }
+                },
+                {
+                  "name": "compare",
+                  "value": {
+                    "type": "number",
+                    "number": 55
+                  }
+                }
+              ],
+              "operations": [
+                {
+                  "action": "control_wait",
+                  "values": [
+                    {
+                      "name": "duration",
+                      "value": {
+                        "type": "number",
+                        "number": 1
+                      }
+                    },
+                    {
+                      "name": "time_unit",
+                      "value": {
+                        "type": "enum",
+                        "enum": "TICKS"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "conditional": {
+                "action": "if_variable_greater_or_equals",
+                "is_inverted": false
+              }
+            },
+            {
+              "action": "control_wait",
+              "values": [
+                {
+                  "name": "duration",
+                  "value": {
+                    "type": "number",
+                    "number": 1
+                  }
+                },
+                {
+                  "name": "time_unit",
+                  "value": {
+                    "type": "enum",
+                    "enum": "TICKS"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -12422,6 +12682,51 @@
               }
             }
           ]
+        },
+        {
+          "action": "repeat_while",
+          "values": [
+            {
+              "name": "value",
+              "value": {
+                "type": "game_value",
+                "game_value": "cpu_usage",
+                "selection": "null"
+              }
+            },
+            {
+              "name": "compare",
+              "value": {
+                "type": "number",
+                "number": 55
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "control_wait",
+              "values": [
+                {
+                  "name": "duration",
+                  "value": {
+                    "type": "number",
+                    "number": 1
+                  }
+                },
+                {
+                  "name": "time_unit",
+                  "value": {
+                    "type": "enum",
+                    "enum": "TICKS"
+                  }
+                }
+              ]
+            }
+          ],
+          "conditional": {
+            "action": "if_variable_greater_or_equals",
+            "is_inverted": false
+          }
         },
         {
           "action": "set_variable_shift_all_coordinates",
@@ -12714,6 +13019,70 @@
               }
             }
           ]
+        },
+        {
+          "action": "control_wait",
+          "values": [
+            {
+              "name": "duration",
+              "value": {
+                "type": "number",
+                "number": 1
+              }
+            },
+            {
+              "name": "time_unit",
+              "value": {
+                "type": "enum",
+                "enum": "TICKS"
+              }
+            }
+          ]
+        },
+        {
+          "action": "repeat_while",
+          "values": [
+            {
+              "name": "value",
+              "value": {
+                "type": "game_value",
+                "game_value": "cpu_usage",
+                "selection": "null"
+              }
+            },
+            {
+              "name": "compare",
+              "value": {
+                "type": "number",
+                "number": 55
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "control_wait",
+              "values": [
+                {
+                  "name": "duration",
+                  "value": {
+                    "type": "number",
+                    "number": 1
+                  }
+                },
+                {
+                  "name": "time_unit",
+                  "value": {
+                    "type": "enum",
+                    "enum": "TICKS"
+                  }
+                }
+              ]
+            }
+          ],
+          "conditional": {
+            "action": "if_variable_greater_or_equals",
+            "is_inverted": false
+          }
         },
         {
           "action": "set_variable_shift_all_coordinates",
@@ -14800,6 +15169,100 @@
                     "type": "variable",
                     "variable": "%player%_cn_spy",
                     "scope": "game"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_wp",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(%player%_cn_px))"
+              }
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(%player%_cn_py) + 1)"
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "if_game_location_in_block",
+          "values": [
+            {
+              "name": "location",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_wp",
+                "scope": "game"
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_py",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(%player%_cn_py) + 2)"
                   }
                 }
               ]
@@ -20052,23 +20515,8 @@
       "name": "CN.wipe",
       "operations": [
         {
-          "action": "repeat_while",
-          "values": [
-            {
-              "name": "value",
-              "value": {
-                "type": "number",
-                "number": "%math(%length(cn.wq))"
-              }
-            },
-            {
-              "name": "compare",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            }
-          ],
+          "action": "repeat_forever",
+          "values": [],
           "operations": [
             {
               "action": "control_wait",
@@ -20090,242 +20538,56 @@
               ]
             },
             {
-              "action": "set_variable_remove_list_value_at_index",
+              "action": "if_variable_greater",
               "values": [
-                {
-                  "name": "removed_value",
-                  "value": {
-                    "type": "variable",
-                    "variable": "cn.wslot",
-                    "scope": "game"
-                  }
-                },
-                {
-                  "name": "variable",
-                  "value": {
-                    "type": "variable",
-                    "variable": "cn.wq",
-                    "scope": "game"
-                  }
-                },
-                {
-                  "name": "list",
-                  "value": {
-                    "type": "variable",
-                    "variable": "cn.wq",
-                    "scope": "game"
-                  }
-                },
-                {
-                  "name": "index",
-                  "value": {
-                    "type": "number",
-                    "number": 0
-                  }
-                }
-              ]
-            },
-            {
-              "action": "control_wait",
-              "values": [
-                {
-                  "name": "duration",
-                  "value": {
-                    "type": "number",
-                    "number": 40
-                  }
-                },
-                {
-                  "name": "time_unit",
-                  "value": {
-                    "type": "enum",
-                    "enum": "TICKS"
-                  }
-                }
-              ]
-            },
-            {
-              "action": "set_variable_value",
-              "values": [
-                {
-                  "name": "variable",
-                  "value": {
-                    "type": "variable",
-                    "variable": "cn.i",
-                    "scope": "game"
-                  }
-                },
                 {
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": 0
-                  }
-                }
-              ]
-            },
-            {
-              "action": "repeat_multi_times",
-              "values": [
-                {
-                  "name": "variable",
-                  "value": {
-                    "type": "variable",
-                    "variable": "cn.i",
-                    "scope": "game"
+                    "number": "%math(%length(cn.wq))"
                   }
                 },
                 {
-                  "name": "amount",
+                  "name": "compare",
                   "value": {
                     "type": "number",
-                    "number": 10
+                    "number": 0
                   }
                 }
               ],
               "operations": [
                 {
-                  "action": "set_variable_shift_all_coordinates",
+                  "action": "set_variable_remove_list_value_at_index",
                   "values": [
+                    {
+                      "name": "removed_value",
+                      "value": {
+                        "type": "variable",
+                        "variable": "cn.wslot",
+                        "scope": "game"
+                      }
+                    },
                     {
                       "name": "variable",
                       "value": {
                         "type": "variable",
-                        "variable": "cn.q1",
+                        "variable": "cn.wq",
                         "scope": "game"
                       }
                     },
                     {
-                      "name": "location",
-                      "value": {
-                        "type": "location",
-                        "x": 0,
-                        "y": 0,
-                        "z": 0,
-                        "yaw": 0,
-                        "pitch": 0
-                      }
-                    },
-                    {
-                      "name": "x",
-                      "value": {
-                        "type": "number",
-                        "number": "%math(0 + %var(cn.wslot) * 1024 - 256)"
-                      }
-                    },
-                    {
-                      "name": "y",
-                      "value": {
-                        "type": "number",
-                        "number": "%math(0 + %var(cn.i) * 20)"
-                      }
-                    },
-                    {
-                      "name": "z",
-                      "value": {
-                        "type": "number",
-                        "number": 0
-                      }
-                    },
-                    {
-                      "name": "yaw",
-                      "value": {
-                        "type": "number",
-                        "number": 0
-                      }
-                    },
-                    {
-                      "name": "pitch",
-                      "value": {
-                        "type": "number",
-                        "number": 0
-                      }
-                    }
-                  ]
-                },
-                {
-                  "action": "set_variable_shift_all_coordinates",
-                  "values": [
-                    {
-                      "name": "variable",
+                      "name": "list",
                       "value": {
                         "type": "variable",
-                        "variable": "cn.q2",
+                        "variable": "cn.wq",
                         "scope": "game"
                       }
                     },
                     {
-                      "name": "location",
-                      "value": {
-                        "type": "location",
-                        "x": 0,
-                        "y": 0,
-                        "z": 0,
-                        "yaw": 0,
-                        "pitch": 0
-                      }
-                    },
-                    {
-                      "name": "x",
-                      "value": {
-                        "type": "number",
-                        "number": "%math(0 + %var(cn.wslot) * 1024 + 256)"
-                      }
-                    },
-                    {
-                      "name": "y",
-                      "value": {
-                        "type": "number",
-                        "number": "%math(min(0 + %var(cn.i) * 20 + 20, 200))"
-                      }
-                    },
-                    {
-                      "name": "z",
+                      "name": "index",
                       "value": {
                         "type": "number",
                         "number": 0
-                      }
-                    },
-                    {
-                      "name": "yaw",
-                      "value": {
-                        "type": "number",
-                        "number": 0
-                      }
-                    },
-                    {
-                      "name": "pitch",
-                      "value": {
-                        "type": "number",
-                        "number": 0
-                      }
-                    }
-                  ]
-                },
-                {
-                  "action": "game_set_region",
-                  "values": [
-                    {
-                      "name": "block",
-                      "value": {
-                        "type": "item",
-                        "item": "{Count:1b,id:\"minecraft:air\"}"
-                      }
-                    },
-                    {
-                      "name": "pos_1",
-                      "value": {
-                        "type": "variable",
-                        "variable": "cn.q1",
-                        "scope": "game"
-                      }
-                    },
-                    {
-                      "name": "pos_2",
-                      "value": {
-                        "type": "variable",
-                        "variable": "cn.q2",
-                        "scope": "game"
                       }
                     }
                   ]
@@ -20337,7 +20599,7 @@
                       "name": "duration",
                       "value": {
                         "type": "number",
-                        "number": 1
+                        "number": 40
                       }
                     },
                     {
@@ -20348,101 +20610,20 @@
                       }
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "action": "set_variable_value",
-              "values": [
-                {
-                  "name": "variable",
-                  "value": {
-                    "type": "variable",
-                    "variable": "cn.i",
-                    "scope": "game"
-                  }
                 },
                 {
-                  "name": "value",
-                  "value": {
-                    "type": "number",
-                    "number": 0
-                  }
-                }
-              ]
-            },
-            {
-              "action": "repeat_multi_times",
-              "values": [
-                {
-                  "name": "variable",
-                  "value": {
-                    "type": "variable",
-                    "variable": "cn.i",
-                    "scope": "game"
-                  }
-                },
-                {
-                  "name": "amount",
-                  "value": {
-                    "type": "number",
-                    "number": 10
-                  }
-                }
-              ],
-              "operations": [
-                {
-                  "action": "set_variable_shift_all_coordinates",
+                  "action": "set_variable_value",
                   "values": [
                     {
                       "name": "variable",
                       "value": {
                         "type": "variable",
-                        "variable": "cn.q1",
+                        "variable": "cn.i",
                         "scope": "game"
                       }
                     },
                     {
-                      "name": "location",
-                      "value": {
-                        "type": "location",
-                        "x": 0,
-                        "y": 0,
-                        "z": -1,
-                        "yaw": 0,
-                        "pitch": 0
-                      }
-                    },
-                    {
-                      "name": "x",
-                      "value": {
-                        "type": "number",
-                        "number": "%math(0 + %var(cn.wslot) * 1024 - 256)"
-                      }
-                    },
-                    {
-                      "name": "y",
-                      "value": {
-                        "type": "number",
-                        "number": "%math(0 + %var(cn.i) * 20)"
-                      }
-                    },
-                    {
-                      "name": "z",
-                      "value": {
-                        "type": "number",
-                        "number": 0
-                      }
-                    },
-                    {
-                      "name": "yaw",
-                      "value": {
-                        "type": "number",
-                        "number": 0
-                      }
-                    },
-                    {
-                      "name": "pitch",
+                      "name": "value",
                       "value": {
                         "type": "number",
                         "number": 0
@@ -20451,57 +20632,250 @@
                   ]
                 },
                 {
-                  "action": "set_variable_shift_all_coordinates",
+                  "action": "repeat_multi_times",
                   "values": [
                     {
                       "name": "variable",
                       "value": {
                         "type": "variable",
-                        "variable": "cn.q2",
+                        "variable": "cn.i",
                         "scope": "game"
                       }
                     },
                     {
-                      "name": "location",
-                      "value": {
-                        "type": "location",
-                        "x": 0,
-                        "y": 0,
-                        "z": -1,
-                        "yaw": 0,
-                        "pitch": 0
-                      }
-                    },
-                    {
-                      "name": "x",
+                      "name": "amount",
                       "value": {
                         "type": "number",
-                        "number": "%math(0 + %var(cn.wslot) * 1024 + 256)"
+                        "number": 20
+                      }
+                    }
+                  ],
+                  "operations": [
+                    {
+                      "action": "repeat_while",
+                      "values": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "type": "game_value",
+                            "game_value": "cpu_usage",
+                            "selection": "null"
+                          }
+                        },
+                        {
+                          "name": "compare",
+                          "value": {
+                            "type": "number",
+                            "number": 55
+                          }
+                        }
+                      ],
+                      "operations": [
+                        {
+                          "action": "control_wait",
+                          "values": [
+                            {
+                              "name": "duration",
+                              "value": {
+                                "type": "number",
+                                "number": 1
+                              }
+                            },
+                            {
+                              "name": "time_unit",
+                              "value": {
+                                "type": "enum",
+                                "enum": "TICKS"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "conditional": {
+                        "action": "if_variable_greater_or_equals",
+                        "is_inverted": false
                       }
                     },
                     {
-                      "name": "y",
+                      "action": "set_variable_shift_all_coordinates",
+                      "values": [
+                        {
+                          "name": "variable",
+                          "value": {
+                            "type": "variable",
+                            "variable": "cn.q1",
+                            "scope": "game"
+                          }
+                        },
+                        {
+                          "name": "location",
+                          "value": {
+                            "type": "location",
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "yaw": 0,
+                            "pitch": 0
+                          }
+                        },
+                        {
+                          "name": "x",
+                          "value": {
+                            "type": "number",
+                            "number": "%math(0 + %var(cn.wslot) * 1024 - 256)"
+                          }
+                        },
+                        {
+                          "name": "y",
+                          "value": {
+                            "type": "number",
+                            "number": "%math(0 + %var(cn.i) * 10)"
+                          }
+                        },
+                        {
+                          "name": "z",
+                          "value": {
+                            "type": "number",
+                            "number": 0
+                          }
+                        },
+                        {
+                          "name": "yaw",
+                          "value": {
+                            "type": "number",
+                            "number": 0
+                          }
+                        },
+                        {
+                          "name": "pitch",
+                          "value": {
+                            "type": "number",
+                            "number": 0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "action": "set_variable_shift_all_coordinates",
+                      "values": [
+                        {
+                          "name": "variable",
+                          "value": {
+                            "type": "variable",
+                            "variable": "cn.q2",
+                            "scope": "game"
+                          }
+                        },
+                        {
+                          "name": "location",
+                          "value": {
+                            "type": "location",
+                            "x": 0,
+                            "y": 0,
+                            "z": 0,
+                            "yaw": 0,
+                            "pitch": 0
+                          }
+                        },
+                        {
+                          "name": "x",
+                          "value": {
+                            "type": "number",
+                            "number": "%math(0 + %var(cn.wslot) * 1024 + 256)"
+                          }
+                        },
+                        {
+                          "name": "y",
+                          "value": {
+                            "type": "number",
+                            "number": "%math(min(0 + %var(cn.i) * 10 + 10, 200))"
+                          }
+                        },
+                        {
+                          "name": "z",
+                          "value": {
+                            "type": "number",
+                            "number": 0
+                          }
+                        },
+                        {
+                          "name": "yaw",
+                          "value": {
+                            "type": "number",
+                            "number": 0
+                          }
+                        },
+                        {
+                          "name": "pitch",
+                          "value": {
+                            "type": "number",
+                            "number": 0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "action": "game_set_region",
+                      "values": [
+                        {
+                          "name": "block",
+                          "value": {
+                            "type": "item",
+                            "item": "{Count:1b,id:\"minecraft:air\"}"
+                          }
+                        },
+                        {
+                          "name": "pos_1",
+                          "value": {
+                            "type": "variable",
+                            "variable": "cn.q1",
+                            "scope": "game"
+                          }
+                        },
+                        {
+                          "name": "pos_2",
+                          "value": {
+                            "type": "variable",
+                            "variable": "cn.q2",
+                            "scope": "game"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "action": "control_wait",
+                      "values": [
+                        {
+                          "name": "duration",
+                          "value": {
+                            "type": "number",
+                            "number": 1
+                          }
+                        },
+                        {
+                          "name": "time_unit",
+                          "value": {
+                            "type": "enum",
+                            "enum": "TICKS"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "action": "set_variable_value",
+                  "values": [
+                    {
+                      "name": "variable",
                       "value": {
-                        "type": "number",
-                        "number": "%math(min(0 + %var(cn.i) * 20 + 20, 200))"
+                        "type": "variable",
+                        "variable": "cn.i",
+                        "scope": "game"
                       }
                     },
                     {
-                      "name": "z",
-                      "value": {
-                        "type": "number",
-                        "number": 0
-                      }
-                    },
-                    {
-                      "name": "yaw",
-                      "value": {
-                        "type": "number",
-                        "number": 0
-                      }
-                    },
-                    {
-                      "name": "pitch",
+                      "name": "value",
                       "value": {
                         "type": "number",
                         "number": 0
@@ -20510,95 +20884,276 @@
                   ]
                 },
                 {
-                  "action": "game_set_region",
+                  "action": "repeat_multi_times",
                   "values": [
                     {
-                      "name": "block",
-                      "value": {
-                        "type": "item",
-                        "item": "{Count:1b,id:\"minecraft:air\"}"
-                      }
-                    },
-                    {
-                      "name": "pos_1",
+                      "name": "variable",
                       "value": {
                         "type": "variable",
-                        "variable": "cn.q1",
+                        "variable": "cn.i",
                         "scope": "game"
                       }
                     },
                     {
-                      "name": "pos_2",
+                      "name": "amount",
                       "value": {
-                        "type": "variable",
-                        "variable": "cn.q2",
-                        "scope": "game"
+                        "type": "number",
+                        "number": 20
                       }
+                    }
+                  ],
+                  "operations": [
+                    {
+                      "action": "repeat_while",
+                      "values": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "type": "game_value",
+                            "game_value": "cpu_usage",
+                            "selection": "null"
+                          }
+                        },
+                        {
+                          "name": "compare",
+                          "value": {
+                            "type": "number",
+                            "number": 55
+                          }
+                        }
+                      ],
+                      "operations": [
+                        {
+                          "action": "control_wait",
+                          "values": [
+                            {
+                              "name": "duration",
+                              "value": {
+                                "type": "number",
+                                "number": 1
+                              }
+                            },
+                            {
+                              "name": "time_unit",
+                              "value": {
+                                "type": "enum",
+                                "enum": "TICKS"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "conditional": {
+                        "action": "if_variable_greater_or_equals",
+                        "is_inverted": false
+                      }
+                    },
+                    {
+                      "action": "set_variable_shift_all_coordinates",
+                      "values": [
+                        {
+                          "name": "variable",
+                          "value": {
+                            "type": "variable",
+                            "variable": "cn.q1",
+                            "scope": "game"
+                          }
+                        },
+                        {
+                          "name": "location",
+                          "value": {
+                            "type": "location",
+                            "x": 0,
+                            "y": 0,
+                            "z": -1,
+                            "yaw": 0,
+                            "pitch": 0
+                          }
+                        },
+                        {
+                          "name": "x",
+                          "value": {
+                            "type": "number",
+                            "number": "%math(0 + %var(cn.wslot) * 1024 - 256)"
+                          }
+                        },
+                        {
+                          "name": "y",
+                          "value": {
+                            "type": "number",
+                            "number": "%math(0 + %var(cn.i) * 10)"
+                          }
+                        },
+                        {
+                          "name": "z",
+                          "value": {
+                            "type": "number",
+                            "number": 0
+                          }
+                        },
+                        {
+                          "name": "yaw",
+                          "value": {
+                            "type": "number",
+                            "number": 0
+                          }
+                        },
+                        {
+                          "name": "pitch",
+                          "value": {
+                            "type": "number",
+                            "number": 0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "action": "set_variable_shift_all_coordinates",
+                      "values": [
+                        {
+                          "name": "variable",
+                          "value": {
+                            "type": "variable",
+                            "variable": "cn.q2",
+                            "scope": "game"
+                          }
+                        },
+                        {
+                          "name": "location",
+                          "value": {
+                            "type": "location",
+                            "x": 0,
+                            "y": 0,
+                            "z": -1,
+                            "yaw": 0,
+                            "pitch": 0
+                          }
+                        },
+                        {
+                          "name": "x",
+                          "value": {
+                            "type": "number",
+                            "number": "%math(0 + %var(cn.wslot) * 1024 + 256)"
+                          }
+                        },
+                        {
+                          "name": "y",
+                          "value": {
+                            "type": "number",
+                            "number": "%math(min(0 + %var(cn.i) * 10 + 10, 200))"
+                          }
+                        },
+                        {
+                          "name": "z",
+                          "value": {
+                            "type": "number",
+                            "number": 0
+                          }
+                        },
+                        {
+                          "name": "yaw",
+                          "value": {
+                            "type": "number",
+                            "number": 0
+                          }
+                        },
+                        {
+                          "name": "pitch",
+                          "value": {
+                            "type": "number",
+                            "number": 0
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "action": "game_set_region",
+                      "values": [
+                        {
+                          "name": "block",
+                          "value": {
+                            "type": "item",
+                            "item": "{Count:1b,id:\"minecraft:air\"}"
+                          }
+                        },
+                        {
+                          "name": "pos_1",
+                          "value": {
+                            "type": "variable",
+                            "variable": "cn.q1",
+                            "scope": "game"
+                          }
+                        },
+                        {
+                          "name": "pos_2",
+                          "value": {
+                            "type": "variable",
+                            "variable": "cn.q2",
+                            "scope": "game"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "action": "control_wait",
+                      "values": [
+                        {
+                          "name": "duration",
+                          "value": {
+                            "type": "number",
+                            "number": 1
+                          }
+                        },
+                        {
+                          "name": "time_unit",
+                          "value": {
+                            "type": "enum",
+                            "enum": "TICKS"
+                          }
+                        }
+                      ]
                     }
                   ]
                 },
                 {
-                  "action": "control_wait",
+                  "action": "set_variable_remove_list_value",
                   "values": [
                     {
-                      "name": "duration",
+                      "name": "variable",
                       "value": {
-                        "type": "number",
-                        "number": 1
+                        "type": "variable",
+                        "variable": "cn.used",
+                        "scope": "game"
                       }
                     },
                     {
-                      "name": "time_unit",
+                      "name": "list",
+                      "value": {
+                        "type": "variable",
+                        "variable": "cn.used",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "variable",
+                        "variable": "cn.wslot",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "remove_mode",
                       "value": {
                         "type": "enum",
-                        "enum": "TICKS"
+                        "enum": "ALL"
                       }
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "action": "set_variable_remove_list_value",
-              "values": [
-                {
-                  "name": "variable",
-                  "value": {
-                    "type": "variable",
-                    "variable": "cn.used",
-                    "scope": "game"
-                  }
-                },
-                {
-                  "name": "list",
-                  "value": {
-                    "type": "variable",
-                    "variable": "cn.used",
-                    "scope": "game"
-                  }
-                },
-                {
-                  "name": "value",
-                  "value": {
-                    "type": "variable",
-                    "variable": "cn.wslot",
-                    "scope": "game"
-                  }
-                },
-                {
-                  "name": "remove_mode",
-                  "value": {
-                    "type": "enum",
-                    "enum": "ALL"
-                  }
                 }
               ]
             }
-          ],
-          "conditional": {
-            "action": "if_variable_greater",
-            "is_inverted": false
-          }
+          ]
         }
       ],
       "position": 33
