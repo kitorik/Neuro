@@ -1,7 +1,7 @@
 {
   "name": "CasualtiesUnknown",
   "display_name": "Casualties: Unknown — 2D prototype",
-  "description": "2D side-view prototype. У каждого игрока своя область 1024 блока: пещера 512×180 на Перлине, свой seed, свои сущности и процесс; соседние слои разнесены так, что камеры не пересекаются. Раздел «Мультиплеер» — зайти в слой другого игрока наблюдателем. При выходе слой стирается частями через очередь зачистки. Камера жёсткая (yaw 180 / pitch 0) и следует за игроком; курсор мышью живёт внутри экрана. Генерация — маленькими регионами с ожиданием.",
+  "description": "2D side-view prototype. Слои идут от центра мира: первый слой по X=0 (±256 блоков), дальше шаг 1024; пещера 512×200 (Y 0..200) на Перлине, свой seed, свои сущности и процесс; соседние слои разнесены так, что камеры не пересекаются. Раздел «Мультиплеер» — зайти в слой другого игрока наблюдателем. При выходе слой стирается частями через очередь зачистки. Камера жёсткая (yaw 180 / pitch 0) и следует за игроком; курсор мышью живёт внутри экрана. Генерация — маленькими регионами с ожиданием.",
   "handlers": [
     {
       "type": "event",
@@ -1015,6 +1015,46 @@
           ]
         },
         {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_mcx",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_mcy",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math(4.600000000000023)"
+              }
+            }
+          ]
+        },
+        {
           "action": "player_set_rotation",
           "values": [
             {
@@ -1703,7 +1743,7 @@
               "name": "amount",
               "value": {
                 "type": "number",
-                "number": 6
+                "number": 3
               }
             }
           ],
@@ -1734,14 +1774,14 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(240)"
+                    "number": "%math(316)"
                   }
                 },
                 {
                   "name": "y",
                   "value": {
                     "type": "number",
-                    "number": "%math(222 + %var(cn.i) * 21)"
+                    "number": "%math(273 + %var(cn.i) * 10)"
                   }
                 },
                 {
@@ -1793,14 +1833,14 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(460)"
+                    "number": "%math(384)"
                   }
                 },
                 {
                   "name": "y",
                   "value": {
                     "type": "number",
-                    "number": "%math(min(222 + %var(cn.i) * 21 + 21, 348))"
+                    "number": "%math(min(273 + %var(cn.i) * 10 + 10, 301))"
                   }
                 },
                 {
@@ -1889,8 +1929,8 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 333,
-                "y": 295,
+                "x": 334,
+                "y": 291,
                 "z": 68,
                 "yaw": 0,
                 "pitch": 0
@@ -1900,8 +1940,8 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 367,
-                "y": 295,
+                "x": 366,
+                "y": 291,
                 "z": 68,
                 "yaw": 0,
                 "pitch": 0
@@ -1930,7 +1970,7 @@
               "value": {
                 "type": "location",
                 "x": 350,
-                "y": 304.5,
+                "y": 297.2,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -1964,9 +2004,9 @@
               "name": "scale_vector",
               "value": {
                 "type": "vector",
-                "x": 6.5,
-                "y": 6.5,
-                "z": 6.5
+                "x": 3.6,
+                "y": 3.6,
+                "z": 3.6
               }
             },
             {
@@ -2069,7 +2109,7 @@
               "value": {
                 "type": "location",
                 "x": 350,
-                "y": 300.4,
+                "y": 294.4,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -2103,9 +2143,9 @@
               "name": "scale_vector",
               "value": {
                 "type": "vector",
-                "x": 4.2,
-                "y": 4.2,
-                "z": 4.2
+                "x": 2.4,
+                "y": 2.4,
+                "z": 2.4
               }
             },
             {
@@ -2208,7 +2248,7 @@
               "value": {
                 "type": "location",
                 "x": 350,
-                "y": 297.6,
+                "y": 292.3,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -2242,9 +2282,9 @@
               "name": "scale_vector",
               "value": {
                 "type": "vector",
-                "x": 1.8,
-                "y": 1.8,
-                "z": 1.8
+                "x": 1,
+                "y": 1,
+                "z": 1
               }
             },
             {
@@ -2347,7 +2387,7 @@
               "value": {
                 "type": "location",
                 "x": 350,
-                "y": 266,
+                "y": 276,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -2381,9 +2421,9 @@
               "name": "scale_vector",
               "value": {
                 "type": "vector",
-                "x": 1.7,
-                "y": 1.7,
-                "z": 1.7
+                "x": 1,
+                "y": 1,
+                "z": 1
               }
             },
             {
@@ -2725,8 +2765,8 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 344,
-                "y": 290,
+                "x": 346,
+                "y": 288.6,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -2760,9 +2800,9 @@
               "name": "scale_vector",
               "value": {
                 "type": "vector",
-                "x": 2.4,
-                "y": 2.4,
-                "z": 2.4
+                "x": 1.6,
+                "y": 1.6,
+                "z": 1.6
               }
             },
             {
@@ -2864,8 +2904,8 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 344,
-                "y": 286,
+                "x": 346,
+                "y": 286.20000000000005,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -2899,9 +2939,9 @@
               "name": "scale_vector",
               "value": {
                 "type": "vector",
-                "x": 2.4,
-                "y": 2.4,
-                "z": 2.4
+                "x": 1.6,
+                "y": 1.6,
+                "z": 1.6
               }
             },
             {
@@ -3003,8 +3043,8 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 344,
-                "y": 282,
+                "x": 346,
+                "y": 283.8,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -3038,9 +3078,9 @@
               "name": "scale_vector",
               "value": {
                 "type": "vector",
-                "x": 2.4,
-                "y": 2.4,
-                "z": 2.4
+                "x": 1.6,
+                "y": 1.6,
+                "z": 1.6
               }
             },
             {
@@ -3142,8 +3182,8 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 344,
-                "y": 278,
+                "x": 346,
+                "y": 281.40000000000003,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -3177,9 +3217,9 @@
               "name": "scale_vector",
               "value": {
                 "type": "vector",
-                "x": 2.4,
-                "y": 2.4,
-                "z": 2.4
+                "x": 1.6,
+                "y": 1.6,
+                "z": 1.6
               }
             },
             {
@@ -3281,8 +3321,8 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": 344,
-                "y": 274,
+                "x": 346,
+                "y": 279,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -3316,9 +3356,9 @@
               "name": "scale_vector",
               "value": {
                 "type": "vector",
-                "x": 2.4,
-                "y": 2.4,
-                "z": 2.4
+                "x": 1.6,
+                "y": 1.6,
+                "z": 1.6
               }
             },
             {
@@ -5698,9 +5738,9 @@
               "name": "scale_vector",
               "value": {
                 "type": "vector",
-                "x": 2,
-                "y": 2,
-                "z": 2
+                "x": 1.3,
+                "y": 1.3,
+                "z": 1.3
               }
             },
             {
@@ -5789,8 +5829,8 @@
               "name": "spawn_location",
               "value": {
                 "type": "location",
-                "x": -8,
-                "y": 299.96,
+                "x": -5.25,
+                "y": 299.965,
                 "z": -0.03,
                 "yaw": 0,
                 "pitch": 0
@@ -5824,8 +5864,8 @@
               "name": "scale_vector",
               "value": {
                 "type": "vector",
-                "x": 16,
-                "y": 0.08,
+                "x": 10.5,
+                "y": 0.07,
                 "z": 0.06
               }
             },
@@ -6480,7 +6520,47 @@
               "name": "pitch",
               "value": {
                 "type": "number",
-                "number": -5.4
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_mcx",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_mcy",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math(4.600000000000023)"
               }
             }
           ]
@@ -6545,9 +6625,9 @@
               "name": "scale_vector",
               "value": {
                 "type": "vector",
-                "x": 0.2,
-                "y": 0.2,
-                "z": 0.2
+                "x": 1.1,
+                "y": 1.1,
+                "z": 1.1
               }
             },
             {
@@ -6555,32 +6635,6 @@
               "value": {
                 "type": "enum",
                 "enum": "SET"
-              }
-            }
-          ],
-          "selection": {
-            "type": "current"
-          }
-        },
-        {
-          "action": "entity_teleport",
-          "values": [
-            {
-              "name": "location",
-              "value": {
-                "type": "location",
-                "x": 0,
-                "y": 300,
-                "z": 0,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "keep_rotation",
-              "value": {
-                "type": "enum",
-                "enum": "FALSE"
               }
             }
           ],
@@ -6755,7 +6809,7 @@
               "name": "variable",
               "value": {
                 "type": "variable",
-                "variable": "%player%_cn_ay",
+                "variable": "%player%_cn_may",
                 "scope": "game"
               }
             },
@@ -6776,7 +6830,7 @@
               "name": "variable",
               "value": {
                 "type": "variable",
-                "variable": "%player%_cn_ap",
+                "variable": "%player%_cn_map",
                 "scope": "game"
               }
             },
@@ -6797,7 +6851,7 @@
               "name": "variable",
               "value": {
                 "type": "variable",
-                "variable": "%player%_cn_dy",
+                "variable": "%player%_cn_mdy",
                 "scope": "game"
               }
             },
@@ -6805,7 +6859,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_ay) - 180 - 360 * floor(%var(%player%_cn_ay) / 360))"
+                "number": "%math(clamp(%var(%player%_cn_may) - 180 - 360 * floor(%var(%player%_cn_may) / 360), -20, 20))"
               }
             }
           ]
@@ -6817,7 +6871,7 @@
               "name": "variable",
               "value": {
                 "type": "variable",
-                "variable": "%player%_cn_aim",
+                "variable": "%player%_cn_mdp",
                 "scope": "game"
               }
             },
@@ -6825,7 +6879,47 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(284 - %var(%player%_cn_ap) * 0.56)"
+                "number": "%math(clamp(%var(%player%_cn_map), -20, 20))"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_mcx",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math(clamp(%var(%player%_cn_mcx) + %var(%player%_cn_mdy) * 0.18, -26, 26))"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_mcy",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math(clamp(%var(%player%_cn_mcy) - %var(%player%_cn_mdp) * 0.18, -5.5, 5.5))"
               }
             }
           ]
@@ -6845,7 +6939,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(clamp(floor((290 - %var(%player%_cn_aim)) / 4 + 0.5), 0, 4))"
+                "number": "%math(clamp(floor((288.6 - 284 - %var(%player%_cn_mcy)) / 2.4 + 0.5), 0, 4))"
               }
             }
           ]
@@ -6865,7 +6959,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(290 - %var(%player%_cn_sel) * 4)"
+                "number": "%math(288.6 - %var(%player%_cn_sel) * 2.4)"
               }
             }
           ]
@@ -6888,7 +6982,7 @@
               "name": "keep_rotation",
               "value": {
                 "type": "enum",
-                "enum": "TRUE"
+                "enum": "FALSE"
               }
             },
             {
@@ -6908,124 +7002,61 @@
           ]
         },
         {
-          "action": "if_variable_greater",
+          "action": "set_variable_shift_all_coordinates",
           "values": [
             {
-              "name": "value",
-              "value": {
-                "type": "number",
-                "number": "%math(abs(%var(%player%_cn_dy)))"
-              }
-            },
-            {
-              "name": "compare",
-              "value": {
-                "type": "number",
-                "number": 20
-              }
-            }
-          ],
-          "operations": [
-            {
-              "action": "player_set_rotation",
-              "values": [
-                {
-                  "name": "yaw",
-                  "value": {
-                    "type": "number",
-                    "number": "%math(180 + clamp(%var(%player%_cn_dy), -20, 20))"
-                  }
-                },
-                {
-                  "name": "pitch",
-                  "value": {
-                    "type": "number",
-                    "number": "%math(clamp(%var(%player%_cn_ap), -20, 20))"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "action": "if_variable_less",
-          "values": [
-            {
-              "name": "value",
+              "name": "variable",
               "value": {
                 "type": "variable",
-                "variable": "%player%_cn_ap",
+                "variable": "%player%_cn_wp",
                 "scope": "game"
               }
             },
             {
-              "name": "compare",
+              "name": "location",
               "value": {
-                "type": "number",
-                "number": -20
-              }
-            }
-          ],
-          "operations": [
-            {
-              "action": "player_set_rotation",
-              "values": [
-                {
-                  "name": "yaw",
-                  "value": {
-                    "type": "number",
-                    "number": "%math(180 + clamp(%var(%player%_cn_dy), -20, 20))"
-                  }
-                },
-                {
-                  "name": "pitch",
-                  "value": {
-                    "type": "number",
-                    "number": -20
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "action": "if_variable_greater",
-          "values": [
-            {
-              "name": "value",
-              "value": {
-                "type": "variable",
-                "variable": "%player%_cn_ap",
-                "scope": "game"
+                "type": "location",
+                "x": 0,
+                "y": 0,
+                "z": 69.6,
+                "yaw": 0,
+                "pitch": 0
               }
             },
             {
-              "name": "compare",
+              "name": "x",
               "value": {
                 "type": "number",
-                "number": 20
+                "number": "%math(350 + %var(%player%_cn_mcx))"
               }
-            }
-          ],
-          "operations": [
+            },
             {
-              "action": "player_set_rotation",
-              "values": [
-                {
-                  "name": "yaw",
-                  "value": {
-                    "type": "number",
-                    "number": "%math(180 + clamp(%var(%player%_cn_dy), -20, 20))"
-                  }
-                },
-                {
-                  "name": "pitch",
-                  "value": {
-                    "type": "number",
-                    "number": 20
-                  }
-                }
-              ]
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": "%math(284 + %var(%player%_cn_mcy))"
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
             }
           ]
         },
@@ -7048,12 +7079,9 @@
             {
               "name": "location",
               "value": {
-                "type": "location",
-                "x": 0,
-                "y": 300,
-                "z": 0,
-                "yaw": 0,
-                "pitch": 0
+                "type": "variable",
+                "variable": "%player%_cn_wp",
+                "scope": "game"
               }
             },
             {
@@ -7094,7 +7122,7 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(344 - 3)"
+                "number": "%math(346 - 3)"
               }
             },
             {
@@ -7189,14 +7217,14 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(344)"
+                "number": "%math(346 - 1.2)"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_row) - 1.25)"
+                "number": "%math(%var(%player%_cn_row) - 1.0)"
               }
             },
             {
@@ -7945,14 +7973,14 @@
                               "name": "x",
                               "value": {
                                 "type": "number",
-                                "number": "%math(-512 + %var(%player%_cn_spec) * 1024)"
+                                "number": "%math(0 + %var(%player%_cn_spec) * 1024)"
                               }
                             },
                             {
                               "name": "y",
                               "value": {
                                 "type": "number",
-                                "number": 90
+                                "number": 100
                               }
                             },
                             {
@@ -8616,7 +8644,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(-512 + (%var(%player%_cn_slot) - 22 * floor(%var(%player%_cn_slot) / 22)) * 1024)"
+                "number": "%math(0 + (%var(%player%_cn_slot) - 22 * floor(%var(%player%_cn_slot) / 22)) * 1024)"
               }
             }
           ]
@@ -8730,7 +8758,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": 168
+                    "number": 188
                   }
                 }
               ]
@@ -8838,7 +8866,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": 168
+                    "number": 188
                   }
                 }
               ]
@@ -8879,7 +8907,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": 168
+                    "number": 188
                   }
                 }
               ]
@@ -9040,7 +9068,7 @@
               "name": "amount",
               "value": {
                 "type": "number",
-                "number": 9
+                "number": 10
               }
             }
           ],
@@ -9080,7 +9108,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(min(%var(%player%_cn_y1) + 20, 180))"
+                    "number": "%math(min(%var(%player%_cn_y1) + 20, 200))"
                   }
                 }
               ]
@@ -9490,7 +9518,7 @@
               "name": "y",
               "value": {
                 "type": "number",
-                "number": 180
+                "number": 200
               }
             },
             {
@@ -9636,153 +9664,7 @@
               "name": "y",
               "value": {
                 "type": "number",
-                "number": 180
-              }
-            },
-            {
-              "name": "z",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            },
-            {
-              "name": "yaw",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            },
-            {
-              "name": "pitch",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:deepslate_bricks\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "variable",
-                "variable": "%player%_cn_q1",
-                "scope": "game"
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "variable",
-                "variable": "%player%_cn_q2",
-                "scope": "game"
-              }
-            }
-          ]
-        },
-        {
-          "action": "set_variable_shift_all_coordinates",
-          "values": [
-            {
-              "name": "variable",
-              "value": {
-                "type": "variable",
-                "variable": "%player%_cn_q1",
-                "scope": "game"
-              }
-            },
-            {
-              "name": "location",
-              "value": {
-                "type": "location",
-                "x": 0,
-                "y": 0,
-                "z": 0,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "x",
-              "value": {
-                "type": "number",
-                "number": "%math(%var(%player%_cn_mx) - 255)"
-              }
-            },
-            {
-              "name": "y",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            },
-            {
-              "name": "z",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            },
-            {
-              "name": "yaw",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            },
-            {
-              "name": "pitch",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "set_variable_shift_all_coordinates",
-          "values": [
-            {
-              "name": "variable",
-              "value": {
-                "type": "variable",
-                "variable": "%player%_cn_q2",
-                "scope": "game"
-              }
-            },
-            {
-              "name": "location",
-              "value": {
-                "type": "location",
-                "x": 0,
-                "y": 0,
-                "z": 0,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "x",
-              "value": {
-                "type": "number",
-                "number": "%math(%var(%player%_cn_mx) + 255)"
-              }
-            },
-            {
-              "name": "y",
-              "value": {
-                "type": "number",
-                "number": 0
+                "number": 200
               }
             },
             {
@@ -9869,7 +9751,7 @@
               "name": "y",
               "value": {
                 "type": "number",
-                "number": 180
+                "number": 0
               }
             },
             {
@@ -9928,7 +9810,153 @@
               "name": "y",
               "value": {
                 "type": "number",
-                "number": 180
+                "number": 0
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:deepslate_bricks\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q1",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q2",
+                "scope": "game"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q1",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(%player%_cn_mx) - 255)"
+              }
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": 200
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q2",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(%player%_cn_mx) + 255)"
+              }
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": 200
               }
             },
             {
@@ -10061,7 +10089,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": 168
+                "number": 188
               }
             }
           ]
@@ -10102,7 +10130,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": 168
+                "number": 188
               }
             }
           ]
@@ -10331,7 +10359,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(clamp(168 - %var(%player%_cn_k) * 13 + floor(%var(%player%_cn_nz) * 6), 0 + 14, 180 - 14))"
+                    "number": "%math(clamp(188 - %var(%player%_cn_k) * 13 + floor(%var(%player%_cn_nz) * 6), 0 + 14, 200 - 14))"
                   }
                 }
               ]
@@ -13048,6 +13076,92 @@
                 "type": "location",
                 "x": 0,
                 "y": 0,
+                "z": -1,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(%player%_cn_mx) + -2)"
+              }
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": "%math(162)"
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:glowstone\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q1",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q1",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 0,
                 "z": 0,
                 "yaw": 0,
                 "pitch": 0
@@ -13907,6 +14021,238 @@
               "value": {
                 "type": "number",
                 "number": "%math(133)"
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:glowstone\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q1",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q1",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(%player%_cn_mx) + -3 - 1)"
+              }
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": "%math(166)"
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q2",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(%player%_cn_mx) + -3 + 1)"
+              }
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": "%math(168)"
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:amethyst_block\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q1",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q2",
+                "scope": "game"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q1",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(%player%_cn_mx) + -3)"
+              }
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": "%math(169)"
               }
             },
             {
@@ -17645,7 +17991,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(clamp(%var(%player%_cn_py), 0 + 2, 180 - 3))"
+                "number": "%math(clamp(%var(%player%_cn_py), 0 + 2, 200 - 3))"
               }
             }
           ]
@@ -19208,7 +19554,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_camx) + (%var(%player%_cn_px) - %var(%player%_cn_camx)) * 0.35)"
+                "number": "%math(abs(%var(%player%_cn_px) - %var(%player%_cn_camx)) < 0.035 ? %var(%player%_cn_px) : %var(%player%_cn_camx) + (%var(%player%_cn_px) - %var(%player%_cn_camx)) * 0.40)"
               }
             }
           ]
@@ -19228,7 +19574,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_camy) + (%var(%player%_cn_py) + 1.15 - %var(%player%_cn_camy)) * 0.30)"
+                "number": "%math(abs(%var(%player%_cn_py) + 1.15 - %var(%player%_cn_camy)) < 0.035 ? %var(%player%_cn_py) + 1.15 : %var(%player%_cn_camy) + (%var(%player%_cn_py) + 1.15 - %var(%player%_cn_camy)) * 0.34)"
               }
             }
           ]
@@ -19248,7 +19594,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(clamp(%var(%player%_cn_camy), 0 + 4, 180 - 4))"
+                "number": "%math(clamp(%var(%player%_cn_camy), 0 + 4, 200 - 4))"
               }
             }
           ]
@@ -19288,7 +19634,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(clamp(%var(%player%_cn_cdy), 0 + 0.6 - %var(%player%_cn_camy), 180 - 0.6 - %var(%player%_cn_camy)))"
+                "number": "%math(clamp(%var(%player%_cn_cdy), 0 + 0.6 - %var(%player%_cn_camy), 200 - 0.6 - %var(%player%_cn_camy)))"
               }
             }
           ]
@@ -19599,7 +19945,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(max(0, floor(180 - %var(%player%_cn_py))))"
+                    "number": "%math(max(0, floor(200 - %var(%player%_cn_py))))"
                   }
                 }
               ]
@@ -19833,7 +20179,7 @@
                   "name": "amount",
                   "value": {
                     "type": "number",
-                    "number": 9
+                    "number": 10
                   }
                 }
               ],
@@ -19864,7 +20210,7 @@
                       "name": "x",
                       "value": {
                         "type": "number",
-                        "number": "%math(-512 + %var(cn.wslot) * 1024 - 256)"
+                        "number": "%math(0 + %var(cn.wslot) * 1024 - 256)"
                       }
                     },
                     {
@@ -19923,14 +20269,14 @@
                       "name": "x",
                       "value": {
                         "type": "number",
-                        "number": "%math(-512 + %var(cn.wslot) * 1024 + 256)"
+                        "number": "%math(0 + %var(cn.wslot) * 1024 + 256)"
                       }
                     },
                     {
                       "name": "y",
                       "value": {
                         "type": "number",
-                        "number": "%math(min(0 + %var(cn.i) * 20 + 20, 180))"
+                        "number": "%math(min(0 + %var(cn.i) * 20 + 20, 200))"
                       }
                     },
                     {
@@ -20040,7 +20386,7 @@
                   "name": "amount",
                   "value": {
                     "type": "number",
-                    "number": 9
+                    "number": 10
                   }
                 }
               ],
@@ -20071,7 +20417,7 @@
                       "name": "x",
                       "value": {
                         "type": "number",
-                        "number": "%math(-512 + %var(cn.wslot) * 1024 - 256)"
+                        "number": "%math(0 + %var(cn.wslot) * 1024 - 256)"
                       }
                     },
                     {
@@ -20130,14 +20476,14 @@
                       "name": "x",
                       "value": {
                         "type": "number",
-                        "number": "%math(-512 + %var(cn.wslot) * 1024 + 256)"
+                        "number": "%math(0 + %var(cn.wslot) * 1024 + 256)"
                       }
                     },
                     {
                       "name": "y",
                       "value": {
                         "type": "number",
-                        "number": "%math(min(0 + %var(cn.i) * 20 + 20, 180))"
+                        "number": "%math(min(0 + %var(cn.i) * 20 + 20, 200))"
                       }
                     },
                     {
@@ -20422,7 +20768,97 @@
                       "name": "pitch",
                       "value": {
                         "type": "number",
-                        "number": -5.4
+                        "number": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "select_entity_by_name",
+                  "values": [
+                    {
+                      "name": "name_or_uuid",
+                      "value": {
+                        "type": "text",
+                        "text": "%player%_cn_cs",
+                        "parsing": "plain"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "entity_set_display_scale",
+                  "values": [
+                    {
+                      "name": "scale_vector",
+                      "value": {
+                        "type": "vector",
+                        "x": 1.1,
+                        "y": 1.1,
+                        "z": 1.1
+                      }
+                    },
+                    {
+                      "name": "mode",
+                      "value": {
+                        "type": "enum",
+                        "enum": "SET"
+                      }
+                    }
+                  ],
+                  "selection": {
+                    "type": "current"
+                  }
+                },
+                {
+                  "action": "select_player_by_name",
+                  "values": [
+                    {
+                      "name": "name_or_uuid",
+                      "value": {
+                        "type": "text",
+                        "text": "%player%",
+                        "parsing": "plain"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "set_variable_value",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "%player%_cn_mcx",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "set_variable_value",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "%player%_cn_mcy",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(4.600000000000023)"
                       }
                     }
                   ]
