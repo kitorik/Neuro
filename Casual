@@ -1,7 +1,7 @@
 {
   "name": "CasualtiesUnknown",
   "display_name": "Casualties: Unknown — 2D prototype",
-  "description": "2D side-view prototype. Каждому игроку — своя колонка-шахта (24 блока) со своей пещерой на Перлине, своим seed, своими сущностями и процессом. Камера жёсткая (yaw 180 / pitch 0) и следует за игроком относительно мира; курсор мышью живёт внутри экрана. Вся генерация — маленькими регионами с ожиданием.",
+  "description": "2D side-view prototype. У каждого игрока своя область 1024 блока: пещера 512×180 на Перлине, свой seed, свои сущности и процесс; соседние слои разнесены так, что камеры не пересекаются. Раздел «Мультиплеер» — зайти в слой другого игрока наблюдателем. При выходе слой стирается частями через очередь зачистки. Камера жёсткая (yaw 180 / pitch 0) и следует за игроком; курсор мышью живёт внутри экрана. Генерация — маленькими регионами с ожиданием.",
   "handlers": [
     {
       "type": "event",
@@ -242,6 +242,26 @@
           ]
         },
         {
+          "action": "set_variable_create_list",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "cn.wq",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "values",
+              "value": {
+                "type": "array",
+                "values": []
+              }
+            }
+          ]
+        },
+        {
           "action": "call_function",
           "values": [
             {
@@ -270,6 +290,40 @@
                 "type": "text",
                 "text": "CN.build.items",
                 "parsing": "plain"
+              }
+            },
+            {
+              "name": "args",
+              "value": {
+                "type": "map",
+                "values": {}
+              }
+            }
+          ]
+        },
+        {
+          "action": "start_process",
+          "values": [
+            {
+              "name": "process_name",
+              "value": {
+                "type": "text",
+                "text": "CN.wipe",
+                "parsing": "plain"
+              }
+            },
+            {
+              "name": "target_mode",
+              "value": {
+                "type": "enum",
+                "enum": "NO_TARGET"
+              }
+            },
+            {
+              "name": "local_variables_mode",
+              "value": {
+                "type": "enum",
+                "enum": "DONT_COPY"
               }
             },
             {
@@ -901,6 +955,66 @@
           ]
         },
         {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_spec",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_found",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_value",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_mx",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
           "action": "player_set_rotation",
           "values": [
             {
@@ -1161,7 +1275,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": 1
+                    "number": 0
                   }
                 }
               ]
@@ -1169,22 +1283,98 @@
           ]
         },
         {
-          "action": "call_function",
+          "action": "if_variable_equals",
           "values": [
             {
-              "name": "function_name",
+              "name": "value",
               "value": {
-                "type": "text",
-                "text": "CN.slot.drop",
-                "parsing": "plain"
+                "type": "variable",
+                "variable": "%player%_cn_mx",
+                "scope": "game"
               }
             },
             {
-              "name": "args",
+              "name": "compare",
               "value": {
-                "type": "map",
-                "values": {}
+                "type": "array",
+                "values": [
+                  {
+                    "type": "number",
+                    "number": 0
+                  }
+                ]
               }
+            },
+            {
+              "name": "compare_type",
+              "value": {
+                "type": "enum",
+                "enum": "ANY"
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "call_function",
+              "values": [
+                {
+                  "name": "function_name",
+                  "value": {
+                    "type": "text",
+                    "text": "CN.slot.drop",
+                    "parsing": "plain"
+                  }
+                },
+                {
+                  "name": "args",
+                  "value": {
+                    "type": "map",
+                    "values": {}
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "else",
+          "values": [],
+          "operations": [
+            {
+              "action": "set_variable_insert_list_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.wq",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "list",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.wq",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "number",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%length(cn.wq))"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_slot",
+                    "scope": "game"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1513,7 +1703,7 @@
               "name": "amount",
               "value": {
                 "type": "number",
-                "number": 5
+                "number": 6
               }
             }
           ],
@@ -1551,7 +1741,7 @@
                   "name": "y",
                   "value": {
                     "type": "number",
-                    "number": "%math(230 + %var(cn.i) * 22)"
+                    "number": "%math(222 + %var(cn.i) * 21)"
                   }
                 },
                 {
@@ -1610,7 +1800,7 @@
                   "name": "y",
                   "value": {
                     "type": "number",
-                    "number": "%math(min(230 + %var(cn.i) * 22 + 22, 340))"
+                    "number": "%math(min(222 + %var(cn.i) * 21 + 21, 348))"
                   }
                 },
                 {
@@ -2157,7 +2347,7 @@
               "value": {
                 "type": "location",
                 "x": 350,
-                "y": 273,
+                "y": 266,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -2474,6 +2664,48 @@
           ]
         },
         {
+          "action": "if_game_has_entity",
+          "values": [
+            {
+              "name": "names_or_uuids",
+              "value": {
+                "type": "text",
+                "text": "cn.i4",
+                "parsing": "plain"
+              }
+            },
+            {
+              "name": "check_mode",
+              "value": {
+                "type": "enum",
+                "enum": "ANY"
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "select_entity_by_name",
+              "values": [
+                {
+                  "name": "name_or_uuid",
+                  "value": {
+                    "type": "text",
+                    "text": "cn.i4",
+                    "parsing": "plain"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "entity_remove",
+              "values": [],
+              "selection": {
+                "type": "current"
+              }
+            }
+          ]
+        },
+        {
           "action": "game_spawn_text_display",
           "values": [
             {
@@ -2761,7 +2993,7 @@
                 "values": [
                   {
                     "type": "text",
-                    "text": "&f&lНАСТРОЙКИ",
+                    "text": "&f&lМУЛЬТИПЛЕЕР",
                     "parsing": "legacy"
                   }
                 ]
@@ -2900,7 +3132,7 @@
                 "values": [
                   {
                     "type": "text",
-                    "text": "&f&lВЫХОД",
+                    "text": "&f&lНАСТРОЙКИ",
                     "parsing": "legacy"
                   }
                 ]
@@ -2922,6 +3154,145 @@
               "value": {
                 "type": "text",
                 "text": "cn.i3",
+                "parsing": "plain"
+              }
+            },
+            {
+              "name": "merging_mode",
+              "value": {
+                "type": "enum",
+                "enum": "SPACES"
+              }
+            }
+          ]
+        },
+        {
+          "action": "select_last_entity",
+          "values": []
+        },
+        {
+          "action": "entity_set_display_scale",
+          "values": [
+            {
+              "name": "scale_vector",
+              "value": {
+                "type": "vector",
+                "x": 2.4,
+                "y": 2.4,
+                "z": 2.4
+              }
+            },
+            {
+              "name": "mode",
+              "value": {
+                "type": "enum",
+                "enum": "SET"
+              }
+            }
+          ],
+          "selection": {
+            "type": "current"
+          }
+        },
+        {
+          "action": "entity_set_display_billboard",
+          "values": [
+            {
+              "name": "billboard_type",
+              "value": {
+                "type": "enum",
+                "enum": "FIXED"
+              }
+            }
+          ],
+          "selection": {
+            "type": "current"
+          }
+        },
+        {
+          "action": "entity_set_display_brightness",
+          "values": [
+            {
+              "name": "block_light_level",
+              "value": {
+                "type": "number",
+                "number": 15
+              }
+            },
+            {
+              "name": "sky_light_level",
+              "value": {
+                "type": "number",
+                "number": 15
+              }
+            }
+          ],
+          "selection": {
+            "type": "current"
+          }
+        },
+        {
+          "action": "entity_set_text_display_text_shadow",
+          "values": [
+            {
+              "name": "enable_text_shadow",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ],
+          "selection": {
+            "type": "current"
+          }
+        },
+        {
+          "action": "entity_set_text_display_alignment",
+          "values": [
+            {
+              "name": "text_alignment",
+              "value": {
+                "type": "enum",
+                "enum": "LEFT"
+              }
+            }
+          ],
+          "selection": {
+            "type": "current"
+          }
+        },
+        {
+          "action": "game_spawn_text_display",
+          "values": [
+            {
+              "name": "displayed_text",
+              "value": {
+                "type": "array",
+                "values": [
+                  {
+                    "type": "text",
+                    "text": "&f&lВЫХОД",
+                    "parsing": "legacy"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "spawn_location",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 274,
+                "z": 69,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "custom_name",
+              "value": {
+                "type": "text",
+                "text": "cn.i4",
                 "parsing": "plain"
               }
             },
@@ -6474,7 +6845,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(clamp(floor((290 - %var(%player%_cn_aim)) / 4 + 0.5), 0, 3))"
+                "number": "%math(clamp(floor((290 - %var(%player%_cn_aim)) / 4 + 0.5), 0, 4))"
               }
             }
           ]
@@ -6550,7 +6921,7 @@
               "name": "compare",
               "value": {
                 "type": "number",
-                "number": 14
+                "number": 20
               }
             }
           ],
@@ -6562,14 +6933,14 @@
                   "name": "yaw",
                   "value": {
                     "type": "number",
-                    "number": "%math(180 + clamp(%var(%player%_cn_dy), -14, 14))"
+                    "number": "%math(180 + clamp(%var(%player%_cn_dy), -20, 20))"
                   }
                 },
                 {
                   "name": "pitch",
                   "value": {
                     "type": "number",
-                    "number": "%math(clamp(%var(%player%_cn_ap), -14, 14))"
+                    "number": "%math(clamp(%var(%player%_cn_ap), -20, 20))"
                   }
                 }
               ]
@@ -6591,7 +6962,7 @@
               "name": "compare",
               "value": {
                 "type": "number",
-                "number": -14
+                "number": -20
               }
             }
           ],
@@ -6603,14 +6974,14 @@
                   "name": "yaw",
                   "value": {
                     "type": "number",
-                    "number": "%math(180 + clamp(%var(%player%_cn_dy), -14, 14))"
+                    "number": "%math(180 + clamp(%var(%player%_cn_dy), -20, 20))"
                   }
                 },
                 {
                   "name": "pitch",
                   "value": {
                     "type": "number",
-                    "number": -14
+                    "number": -20
                   }
                 }
               ]
@@ -6632,7 +7003,7 @@
               "name": "compare",
               "value": {
                 "type": "number",
-                "number": 14
+                "number": 20
               }
             }
           ],
@@ -6644,14 +7015,14 @@
                   "name": "yaw",
                   "value": {
                     "type": "number",
-                    "number": "%math(180 + clamp(%var(%player%_cn_dy), -14, 14))"
+                    "number": "%math(180 + clamp(%var(%player%_cn_dy), -20, 20))"
                   }
                 },
                 {
                   "name": "pitch",
                   "value": {
                     "type": "number",
-                    "number": 14
+                    "number": 20
                   }
                 }
               ]
@@ -7267,66 +7638,513 @@
                   ],
                   "operations": [
                     {
-                      "action": "player_send_title",
+                      "action": "set_variable_value",
                       "values": [
                         {
-                          "name": "title",
+                          "name": "variable",
                           "value": {
-                            "type": "text",
-                            "text": "&8НАСТРОЙКИ",
-                            "parsing": "legacy"
+                            "type": "variable",
+                            "variable": "%player%_cn_t",
+                            "scope": "game"
                           }
                         },
                         {
-                          "name": "subtitle",
-                          "value": {
-                            "type": "text",
-                            "text": "&7раздел в разработке",
-                            "parsing": "legacy"
-                          }
-                        },
-                        {
-                          "name": "fade_in",
+                          "name": "value",
                           "value": {
                             "type": "number",
-                            "number": 5
-                          }
-                        },
-                        {
-                          "name": "stay",
-                          "value": {
-                            "type": "number",
-                            "number": 45
-                          }
-                        },
-                        {
-                          "name": "fade_out",
-                          "value": {
-                            "type": "number",
-                            "number": 10
+                            "number": 0
                           }
                         }
                       ]
                     },
                     {
-                      "action": "player_play_sound",
+                      "action": "set_variable_value",
                       "values": [
                         {
-                          "name": "sound",
+                          "name": "variable",
                           "value": {
-                            "type": "sound",
-                            "sound": "minecraft:ui.button.click",
-                            "pitch": 1,
-                            "volume": 0.5
+                            "type": "variable",
+                            "variable": "%player%_cn_found",
+                            "scope": "game"
                           }
                         },
                         {
-                          "name": "location",
+                          "name": "value",
                           "value": {
-                            "type": "game_value",
-                            "game_value": "location",
-                            "selection": "null"
+                            "type": "number",
+                            "number": 0
                           }
+                        }
+                      ]
+                    },
+                    {
+                      "action": "repeat_while",
+                      "values": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "type": "variable",
+                            "variable": "%player%_cn_t",
+                            "scope": "game"
+                          }
+                        },
+                        {
+                          "name": "compare",
+                          "value": {
+                            "type": "number",
+                            "number": 22
+                          }
+                        }
+                      ],
+                      "operations": [
+                        {
+                          "action": "if_variable_equals",
+                          "values": [
+                            {
+                              "name": "value",
+                              "value": {
+                                "type": "variable",
+                                "variable": "%player%_cn_t",
+                                "scope": "game"
+                              }
+                            },
+                            {
+                              "name": "compare",
+                              "value": {
+                                "type": "array",
+                                "values": [
+                                  {
+                                    "type": "variable",
+                                    "variable": "%player%_cn_slot",
+                                    "scope": "game"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "name": "compare_type",
+                              "value": {
+                                "type": "enum",
+                                "enum": "ANY"
+                              }
+                            }
+                          ],
+                          "operations": []
+                        },
+                        {
+                          "action": "else",
+                          "values": [],
+                          "operations": [
+                            {
+                              "action": "if_variable_list_contains_value",
+                              "values": [
+                                {
+                                  "name": "list",
+                                  "value": {
+                                    "type": "variable",
+                                    "variable": "cn.used",
+                                    "scope": "game"
+                                  }
+                                },
+                                {
+                                  "name": "values",
+                                  "value": {
+                                    "type": "array",
+                                    "values": [
+                                      {
+                                        "type": "variable",
+                                        "variable": "%player%_cn_t",
+                                        "scope": "game"
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "name": "check_mode",
+                                  "value": {
+                                    "type": "enum",
+                                    "enum": "ANY"
+                                  }
+                                }
+                              ],
+                              "operations": [
+                                {
+                                  "action": "set_variable_value",
+                                  "values": [
+                                    {
+                                      "name": "variable",
+                                      "value": {
+                                        "type": "variable",
+                                        "variable": "%player%_cn_spec",
+                                        "scope": "game"
+                                      }
+                                    },
+                                    {
+                                      "name": "value",
+                                      "value": {
+                                        "type": "variable",
+                                        "variable": "%player%_cn_t",
+                                        "scope": "game"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "action": "set_variable_value",
+                                  "values": [
+                                    {
+                                      "name": "variable",
+                                      "value": {
+                                        "type": "variable",
+                                        "variable": "%player%_cn_found",
+                                        "scope": "game"
+                                      }
+                                    },
+                                    {
+                                      "name": "value",
+                                      "value": {
+                                        "type": "number",
+                                        "number": 1
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "action": "control_stop_repeat",
+                                  "values": []
+                                }
+                              ]
+                            },
+                            {
+                              "action": "else",
+                              "values": [],
+                              "operations": []
+                            }
+                          ]
+                        },
+                        {
+                          "action": "set_variable_increment",
+                          "values": [
+                            {
+                              "name": "variable",
+                              "value": {
+                                "type": "variable",
+                                "variable": "%player%_cn_t",
+                                "scope": "game"
+                              }
+                            },
+                            {
+                              "name": "number",
+                              "value": {
+                                "type": "number",
+                                "number": 1
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "action": "control_wait",
+                          "values": [
+                            {
+                              "name": "duration",
+                              "value": {
+                                "type": "number",
+                                "number": 1
+                              }
+                            },
+                            {
+                              "name": "time_unit",
+                              "value": {
+                                "type": "enum",
+                                "enum": "TICKS"
+                              }
+                            }
+                          ]
+                        }
+                      ],
+                      "conditional": {
+                        "action": "if_variable_less",
+                        "is_inverted": false
+                      }
+                    },
+                    {
+                      "action": "if_variable_equals",
+                      "values": [
+                        {
+                          "name": "value",
+                          "value": {
+                            "type": "variable",
+                            "variable": "%player%_cn_found",
+                            "scope": "game"
+                          }
+                        },
+                        {
+                          "name": "compare",
+                          "value": {
+                            "type": "array",
+                            "values": [
+                              {
+                                "type": "number",
+                                "number": 1
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "compare_type",
+                          "value": {
+                            "type": "enum",
+                            "enum": "ANY"
+                          }
+                        }
+                      ],
+                      "operations": [
+                        {
+                          "action": "set_variable_value",
+                          "values": [
+                            {
+                              "name": "variable",
+                              "value": {
+                                "type": "variable",
+                                "variable": "%player%_cn_st",
+                                "scope": "game"
+                              }
+                            },
+                            {
+                              "name": "value",
+                              "value": {
+                                "type": "number",
+                                "number": 3
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "action": "set_variable_shift_all_coordinates",
+                          "values": [
+                            {
+                              "name": "variable",
+                              "value": {
+                                "type": "variable",
+                                "variable": "%player%_cn_wp",
+                                "scope": "game"
+                              }
+                            },
+                            {
+                              "name": "location",
+                              "value": {
+                                "type": "location",
+                                "x": 0,
+                                "y": 0,
+                                "z": 45,
+                                "yaw": 180,
+                                "pitch": -8
+                              }
+                            },
+                            {
+                              "name": "x",
+                              "value": {
+                                "type": "number",
+                                "number": "%math(-512 + %var(%player%_cn_spec) * 1024)"
+                              }
+                            },
+                            {
+                              "name": "y",
+                              "value": {
+                                "type": "number",
+                                "number": 90
+                              }
+                            },
+                            {
+                              "name": "z",
+                              "value": {
+                                "type": "number",
+                                "number": 0
+                              }
+                            },
+                            {
+                              "name": "yaw",
+                              "value": {
+                                "type": "number",
+                                "number": 0
+                              }
+                            },
+                            {
+                              "name": "pitch",
+                              "value": {
+                                "type": "number",
+                                "number": 0
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "action": "player_teleport",
+                          "values": [
+                            {
+                              "name": "location",
+                              "value": {
+                                "type": "variable",
+                                "variable": "%player%_cn_wp",
+                                "scope": "game"
+                              }
+                            },
+                            {
+                              "name": "keep_rotation",
+                              "value": {
+                                "type": "enum",
+                                "enum": "FALSE"
+                              }
+                            },
+                            {
+                              "name": "keep_velocity",
+                              "value": {
+                                "type": "enum",
+                                "enum": "FALSE"
+                              }
+                            },
+                            {
+                              "name": "dismount",
+                              "value": {
+                                "type": "enum",
+                                "enum": "TRUE"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "action": "player_send_title",
+                          "values": [
+                            {
+                              "name": "title",
+                              "value": {
+                                "type": "text",
+                                "text": "&b&lМУЛЬТИПЛЕЕР",
+                                "parsing": "legacy"
+                              }
+                            },
+                            {
+                              "name": "subtitle",
+                              "value": {
+                                "type": "text",
+                                "text": "&7слой &f%var(%player%_cn_spec) &8· &7SPACE — назад",
+                                "parsing": "legacy"
+                              }
+                            },
+                            {
+                              "name": "fade_in",
+                              "value": {
+                                "type": "number",
+                                "number": 5
+                              }
+                            },
+                            {
+                              "name": "stay",
+                              "value": {
+                                "type": "number",
+                                "number": 45
+                              }
+                            },
+                            {
+                              "name": "fade_out",
+                              "value": {
+                                "type": "number",
+                                "number": 10
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "action": "player_play_sound",
+                          "values": [
+                            {
+                              "name": "sound",
+                              "value": {
+                                "type": "sound",
+                                "sound": "minecraft:ui.button.click",
+                                "pitch": 1.2,
+                                "volume": 0.5
+                              }
+                            },
+                            {
+                              "name": "location",
+                              "value": {
+                                "type": "game_value",
+                                "game_value": "location",
+                                "selection": "null"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "action": "else",
+                      "values": [],
+                      "operations": [
+                        {
+                          "action": "player_send_title",
+                          "values": [
+                            {
+                              "name": "title",
+                              "value": {
+                                "type": "text",
+                                "text": "&8НЕТ ДРУГИХ ИГРОКОВ",
+                                "parsing": "legacy"
+                              }
+                            },
+                            {
+                              "name": "subtitle",
+                              "value": {
+                                "type": "text",
+                                "text": "&7пока не к кому подключаться",
+                                "parsing": "legacy"
+                              }
+                            },
+                            {
+                              "name": "fade_in",
+                              "value": {
+                                "type": "number",
+                                "number": 5
+                              }
+                            },
+                            {
+                              "name": "stay",
+                              "value": {
+                                "type": "number",
+                                "number": 45
+                              }
+                            },
+                            {
+                              "name": "fade_out",
+                              "value": {
+                                "type": "number",
+                                "number": 10
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "action": "player_play_sound",
+                          "values": [
+                            {
+                              "name": "sound",
+                              "value": {
+                                "type": "sound",
+                                "sound": "minecraft:block.note_block.bass",
+                                "pitch": 0.8,
+                                "volume": 0.5
+                              }
+                            },
+                            {
+                              "name": "location",
+                              "value": {
+                                "type": "game_value",
+                                "game_value": "location",
+                                "selection": "null"
+                              }
+                            }
+                          ]
                         }
                       ]
                     }
@@ -7337,66 +8155,170 @@
                   "values": [],
                   "operations": [
                     {
-                      "action": "player_send_title",
+                      "action": "if_variable_equals",
                       "values": [
                         {
-                          "name": "title",
+                          "name": "value",
                           "value": {
-                            "type": "text",
-                            "text": "&8ВЫХОД",
-                            "parsing": "legacy"
+                            "type": "variable",
+                            "variable": "%player%_cn_sel",
+                            "scope": "game"
                           }
                         },
                         {
-                          "name": "subtitle",
+                          "name": "compare",
                           "value": {
-                            "type": "text",
-                            "text": "&7Esc → покинуть мир",
-                            "parsing": "legacy"
+                            "type": "array",
+                            "values": [
+                              {
+                                "type": "number",
+                                "number": 3
+                              }
+                            ]
                           }
                         },
                         {
-                          "name": "fade_in",
+                          "name": "compare_type",
                           "value": {
-                            "type": "number",
-                            "number": 5
+                            "type": "enum",
+                            "enum": "ANY"
                           }
+                        }
+                      ],
+                      "operations": [
+                        {
+                          "action": "player_send_title",
+                          "values": [
+                            {
+                              "name": "title",
+                              "value": {
+                                "type": "text",
+                                "text": "&8НАСТРОЙКИ",
+                                "parsing": "legacy"
+                              }
+                            },
+                            {
+                              "name": "subtitle",
+                              "value": {
+                                "type": "text",
+                                "text": "&7раздел в разработке",
+                                "parsing": "legacy"
+                              }
+                            },
+                            {
+                              "name": "fade_in",
+                              "value": {
+                                "type": "number",
+                                "number": 5
+                              }
+                            },
+                            {
+                              "name": "stay",
+                              "value": {
+                                "type": "number",
+                                "number": 45
+                              }
+                            },
+                            {
+                              "name": "fade_out",
+                              "value": {
+                                "type": "number",
+                                "number": 10
+                              }
+                            }
+                          ]
                         },
                         {
-                          "name": "stay",
-                          "value": {
-                            "type": "number",
-                            "number": 45
-                          }
-                        },
-                        {
-                          "name": "fade_out",
-                          "value": {
-                            "type": "number",
-                            "number": 10
-                          }
+                          "action": "player_play_sound",
+                          "values": [
+                            {
+                              "name": "sound",
+                              "value": {
+                                "type": "sound",
+                                "sound": "minecraft:ui.button.click",
+                                "pitch": 1,
+                                "volume": 0.5
+                              }
+                            },
+                            {
+                              "name": "location",
+                              "value": {
+                                "type": "game_value",
+                                "game_value": "location",
+                                "selection": "null"
+                              }
+                            }
+                          ]
                         }
                       ]
                     },
                     {
-                      "action": "player_play_sound",
-                      "values": [
+                      "action": "else",
+                      "values": [],
+                      "operations": [
                         {
-                          "name": "sound",
-                          "value": {
-                            "type": "sound",
-                            "sound": "minecraft:ui.button.click",
-                            "pitch": 1,
-                            "volume": 0.5
-                          }
+                          "action": "player_send_title",
+                          "values": [
+                            {
+                              "name": "title",
+                              "value": {
+                                "type": "text",
+                                "text": "&8ВЫХОД",
+                                "parsing": "legacy"
+                              }
+                            },
+                            {
+                              "name": "subtitle",
+                              "value": {
+                                "type": "text",
+                                "text": "&7Esc → покинуть мир",
+                                "parsing": "legacy"
+                              }
+                            },
+                            {
+                              "name": "fade_in",
+                              "value": {
+                                "type": "number",
+                                "number": 5
+                              }
+                            },
+                            {
+                              "name": "stay",
+                              "value": {
+                                "type": "number",
+                                "number": 45
+                              }
+                            },
+                            {
+                              "name": "fade_out",
+                              "value": {
+                                "type": "number",
+                                "number": 10
+                              }
+                            }
+                          ]
                         },
                         {
-                          "name": "location",
-                          "value": {
-                            "type": "game_value",
-                            "game_value": "location",
-                            "selection": "null"
-                          }
+                          "action": "player_play_sound",
+                          "values": [
+                            {
+                              "name": "sound",
+                              "value": {
+                                "type": "sound",
+                                "sound": "minecraft:ui.button.click",
+                                "pitch": 1,
+                                "volume": 0.5
+                              }
+                            },
+                            {
+                              "name": "location",
+                              "value": {
+                                "type": "game_value",
+                                "game_value": "location",
+                                "selection": "null"
+                              }
+                            }
+                          ]
                         }
                       ]
                     }
@@ -18781,6 +19703,870 @@
     },
     {
       "type": "process",
+      "name": "CN.wipe",
+      "operations": [
+        {
+          "action": "repeat_while",
+          "values": [
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math(%length(cn.wq))"
+              }
+            },
+            {
+              "name": "compare",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "control_wait",
+              "values": [
+                {
+                  "name": "duration",
+                  "value": {
+                    "type": "number",
+                    "number": 5
+                  }
+                },
+                {
+                  "name": "time_unit",
+                  "value": {
+                    "type": "enum",
+                    "enum": "TICKS"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_remove_list_value_at_index",
+              "values": [
+                {
+                  "name": "removed_value",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.wslot",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.wq",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "list",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.wq",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "index",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "control_wait",
+              "values": [
+                {
+                  "name": "duration",
+                  "value": {
+                    "type": "number",
+                    "number": 40
+                  }
+                },
+                {
+                  "name": "time_unit",
+                  "value": {
+                    "type": "enum",
+                    "enum": "TICKS"
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.i",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "repeat_multi_times",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.i",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "amount",
+                  "value": {
+                    "type": "number",
+                    "number": 9
+                  }
+                }
+              ],
+              "operations": [
+                {
+                  "action": "set_variable_shift_all_coordinates",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "cn.q1",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "location",
+                      "value": {
+                        "type": "location",
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "yaw": 0,
+                        "pitch": 0
+                      }
+                    },
+                    {
+                      "name": "x",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(-512 + %var(cn.wslot) * 1024 - 256)"
+                      }
+                    },
+                    {
+                      "name": "y",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(0 + %var(cn.i) * 20)"
+                      }
+                    },
+                    {
+                      "name": "z",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "yaw",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "pitch",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "set_variable_shift_all_coordinates",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "cn.q2",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "location",
+                      "value": {
+                        "type": "location",
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "yaw": 0,
+                        "pitch": 0
+                      }
+                    },
+                    {
+                      "name": "x",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(-512 + %var(cn.wslot) * 1024 + 256)"
+                      }
+                    },
+                    {
+                      "name": "y",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(min(0 + %var(cn.i) * 20 + 20, 180))"
+                      }
+                    },
+                    {
+                      "name": "z",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "yaw",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "pitch",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "game_set_region",
+                  "values": [
+                    {
+                      "name": "block",
+                      "value": {
+                        "type": "item",
+                        "item": "{Count:1b,id:\"minecraft:air\"}"
+                      }
+                    },
+                    {
+                      "name": "pos_1",
+                      "value": {
+                        "type": "variable",
+                        "variable": "cn.q1",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "pos_2",
+                      "value": {
+                        "type": "variable",
+                        "variable": "cn.q2",
+                        "scope": "game"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "control_wait",
+                  "values": [
+                    {
+                      "name": "duration",
+                      "value": {
+                        "type": "number",
+                        "number": 1
+                      }
+                    },
+                    {
+                      "name": "time_unit",
+                      "value": {
+                        "type": "enum",
+                        "enum": "TICKS"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.i",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "repeat_multi_times",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.i",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "amount",
+                  "value": {
+                    "type": "number",
+                    "number": 9
+                  }
+                }
+              ],
+              "operations": [
+                {
+                  "action": "set_variable_shift_all_coordinates",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "cn.q1",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "location",
+                      "value": {
+                        "type": "location",
+                        "x": 0,
+                        "y": 0,
+                        "z": -1,
+                        "yaw": 0,
+                        "pitch": 0
+                      }
+                    },
+                    {
+                      "name": "x",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(-512 + %var(cn.wslot) * 1024 - 256)"
+                      }
+                    },
+                    {
+                      "name": "y",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(0 + %var(cn.i) * 20)"
+                      }
+                    },
+                    {
+                      "name": "z",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "yaw",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "pitch",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "set_variable_shift_all_coordinates",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "cn.q2",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "location",
+                      "value": {
+                        "type": "location",
+                        "x": 0,
+                        "y": 0,
+                        "z": -1,
+                        "yaw": 0,
+                        "pitch": 0
+                      }
+                    },
+                    {
+                      "name": "x",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(-512 + %var(cn.wslot) * 1024 + 256)"
+                      }
+                    },
+                    {
+                      "name": "y",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(min(0 + %var(cn.i) * 20 + 20, 180))"
+                      }
+                    },
+                    {
+                      "name": "z",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "yaw",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "pitch",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "game_set_region",
+                  "values": [
+                    {
+                      "name": "block",
+                      "value": {
+                        "type": "item",
+                        "item": "{Count:1b,id:\"minecraft:air\"}"
+                      }
+                    },
+                    {
+                      "name": "pos_1",
+                      "value": {
+                        "type": "variable",
+                        "variable": "cn.q1",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "pos_2",
+                      "value": {
+                        "type": "variable",
+                        "variable": "cn.q2",
+                        "scope": "game"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "control_wait",
+                  "values": [
+                    {
+                      "name": "duration",
+                      "value": {
+                        "type": "number",
+                        "number": 1
+                      }
+                    },
+                    {
+                      "name": "time_unit",
+                      "value": {
+                        "type": "enum",
+                        "enum": "TICKS"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "action": "set_variable_remove_list_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.used",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "list",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.used",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "variable",
+                    "variable": "cn.wslot",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "remove_mode",
+                  "value": {
+                    "type": "enum",
+                    "enum": "ALL"
+                  }
+                }
+              ]
+            }
+          ],
+          "conditional": {
+            "action": "if_variable_greater",
+            "is_inverted": false
+          }
+        }
+      ],
+      "position": 33
+    },
+    {
+      "type": "function",
+      "name": "CN.spectate",
+      "operations": [
+        {
+          "action": "select_player_by_name",
+          "values": [
+            {
+              "name": "name_or_uuid",
+              "value": {
+                "type": "text",
+                "text": "%player%",
+                "parsing": "plain"
+              }
+            }
+          ]
+        },
+        {
+          "action": "player_send_action_bar",
+          "values": [
+            {
+              "name": "messages",
+              "value": {
+                "type": "text",
+                "text": "&8[&7SHIFT&8] назад в меню     &8· &7слой игрока &f%var(%player%_cn_spec)",
+                "parsing": "legacy"
+              }
+            },
+            {
+              "name": "merging",
+              "value": {
+                "type": "enum",
+                "enum": "CONCATENATION"
+              }
+            }
+          ]
+        },
+        {
+          "action": "if_player_has_input",
+          "values": [
+            {
+              "name": "input_type",
+              "value": {
+                "type": "enum",
+                "enum": "SNEAK"
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "if_variable_equals",
+              "values": [
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_jheld",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "compare",
+                  "value": {
+                    "type": "array",
+                    "values": [
+                      {
+                        "type": "number",
+                        "number": 0
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "compare_type",
+                  "value": {
+                    "type": "enum",
+                    "enum": "ANY"
+                  }
+                }
+              ],
+              "operations": [
+                {
+                  "action": "set_variable_value",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "%player%_cn_st",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "value",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "select_player_by_name",
+                  "values": [
+                    {
+                      "name": "name_or_uuid",
+                      "value": {
+                        "type": "text",
+                        "text": "%player%",
+                        "parsing": "plain"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "player_teleport",
+                  "values": [
+                    {
+                      "name": "location",
+                      "value": {
+                        "type": "location",
+                        "x": 350,
+                        "y": 284,
+                        "z": 100,
+                        "yaw": 180,
+                        "pitch": 0
+                      }
+                    },
+                    {
+                      "name": "keep_rotation",
+                      "value": {
+                        "type": "enum",
+                        "enum": "TRUE"
+                      }
+                    },
+                    {
+                      "name": "keep_velocity",
+                      "value": {
+                        "type": "enum",
+                        "enum": "FALSE"
+                      }
+                    },
+                    {
+                      "name": "dismount",
+                      "value": {
+                        "type": "enum",
+                        "enum": "TRUE"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "player_set_rotation",
+                  "values": [
+                    {
+                      "name": "yaw",
+                      "value": {
+                        "type": "number",
+                        "number": 180
+                      }
+                    },
+                    {
+                      "name": "pitch",
+                      "value": {
+                        "type": "number",
+                        "number": -5.4
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "player_send_action_bar",
+                  "values": [
+                    {
+                      "name": "messages",
+                      "value": {
+                        "type": "text",
+                        "text": "&8[&7МЫШЬ&8] прицел   &8[&7SPACE&8] подтвердить",
+                        "parsing": "legacy"
+                      }
+                    },
+                    {
+                      "name": "merging",
+                      "value": {
+                        "type": "enum",
+                        "enum": "CONCATENATION"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "call_function",
+                  "values": [
+                    {
+                      "name": "function_name",
+                      "value": {
+                        "type": "text",
+                        "text": "CN.pose.menu",
+                        "parsing": "plain"
+                      }
+                    },
+                    {
+                      "name": "args",
+                      "value": {
+                        "type": "map",
+                        "values": {}
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "player_play_sound",
+                  "values": [
+                    {
+                      "name": "sound",
+                      "value": {
+                        "type": "sound",
+                        "sound": "minecraft:ui.button.click",
+                        "pitch": 0.8,
+                        "volume": 0.4
+                      }
+                    },
+                    {
+                      "name": "location",
+                      "value": {
+                        "type": "game_value",
+                        "game_value": "location",
+                        "selection": "null"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_jheld",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "else",
+          "values": [],
+          "operations": [
+            {
+              "action": "set_variable_value",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_jheld",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "values": [
+        {
+          "name": "parameters",
+          "value": {
+            "type": "array",
+            "values": []
+          }
+        },
+        {
+          "name": "is_hidden",
+          "value": {
+            "type": "enum",
+            "enum": "FALSE"
+          }
+        },
+        {
+          "name": "icon",
+          "value": {
+            "type": "item",
+            "item": "{Count:1b,id:\"minecraft:ender_eye\"}"
+          }
+        }
+      ],
+      "position": 34
+    },
+    {
+      "type": "process",
       "name": "CN.menu.loop",
       "operations": [
         {
@@ -18802,6 +20588,10 @@
                   {
                     "type": "number",
                     "number": 0
+                  },
+                  {
+                    "type": "number",
+                    "number": 3
                   }
                 ]
               }
@@ -18835,42 +20625,102 @@
               ]
             },
             {
-              "action": "call_function",
+              "action": "if_variable_equals",
               "values": [
                 {
-                  "name": "function_name",
+                  "name": "value",
                   "value": {
-                    "type": "text",
-                    "text": "CN.menu.look",
-                    "parsing": "plain"
+                    "type": "variable",
+                    "variable": "%player%_cn_st",
+                    "scope": "game"
                   }
                 },
                 {
-                  "name": "args",
+                  "name": "compare",
                   "value": {
-                    "type": "map",
-                    "values": {}
+                    "type": "array",
+                    "values": [
+                      {
+                        "type": "number",
+                        "number": 0
+                      }
+                    ]
                   }
+                },
+                {
+                  "name": "compare_type",
+                  "value": {
+                    "type": "enum",
+                    "enum": "ANY"
+                  }
+                }
+              ],
+              "operations": [
+                {
+                  "action": "call_function",
+                  "values": [
+                    {
+                      "name": "function_name",
+                      "value": {
+                        "type": "text",
+                        "text": "CN.menu.look",
+                        "parsing": "plain"
+                      }
+                    },
+                    {
+                      "name": "args",
+                      "value": {
+                        "type": "map",
+                        "values": {}
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "call_function",
+                  "values": [
+                    {
+                      "name": "function_name",
+                      "value": {
+                        "type": "text",
+                        "text": "CN.menu.keys",
+                        "parsing": "plain"
+                      }
+                    },
+                    {
+                      "name": "args",
+                      "value": {
+                        "type": "map",
+                        "values": {}
+                      }
+                    }
+                  ]
                 }
               ]
             },
             {
-              "action": "call_function",
-              "values": [
+              "action": "else",
+              "values": [],
+              "operations": [
                 {
-                  "name": "function_name",
-                  "value": {
-                    "type": "text",
-                    "text": "CN.menu.keys",
-                    "parsing": "plain"
-                  }
-                },
-                {
-                  "name": "args",
-                  "value": {
-                    "type": "map",
-                    "values": {}
-                  }
+                  "action": "call_function",
+                  "values": [
+                    {
+                      "name": "function_name",
+                      "value": {
+                        "type": "text",
+                        "text": "CN.spectate",
+                        "parsing": "plain"
+                      }
+                    },
+                    {
+                      "name": "args",
+                      "value": {
+                        "type": "map",
+                        "values": {}
+                      }
+                    }
+                  ]
                 }
               ]
             }
@@ -18881,7 +20731,7 @@
           }
         }
       ],
-      "position": 33
+      "position": 35
     },
     {
       "type": "function",
@@ -19038,7 +20888,7 @@
           }
         }
       ],
-      "position": 34
+      "position": 36
     },
     {
       "type": "process",
@@ -19282,7 +21132,7 @@
           }
         }
       ],
-      "position": 35
+      "position": 37
     }
   ]
 }
