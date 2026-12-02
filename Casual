@@ -1551,7 +1551,7 @@
                   "name": "y",
                   "value": {
                     "type": "number",
-                    "number": "%math(130 + %var(cn.i) * 22)"
+                    "number": "%math(230 + %var(cn.i) * 22)"
                   }
                 },
                 {
@@ -1610,7 +1610,7 @@
                   "name": "y",
                   "value": {
                     "type": "number",
-                    "number": "%math(min(130 + %var(cn.i) * 22 + 22, 240))"
+                    "number": "%math(min(230 + %var(cn.i) * 22 + 22, 340))"
                   }
                 },
                 {
@@ -1700,7 +1700,7 @@
               "value": {
                 "type": "location",
                 "x": 333,
-                "y": 195,
+                "y": 295,
                 "z": 68,
                 "yaw": 0,
                 "pitch": 0
@@ -1711,7 +1711,7 @@
               "value": {
                 "type": "location",
                 "x": 367,
-                "y": 195,
+                "y": 295,
                 "z": 68,
                 "yaw": 0,
                 "pitch": 0
@@ -1740,7 +1740,7 @@
               "value": {
                 "type": "location",
                 "x": 350,
-                "y": 204.5,
+                "y": 304.5,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -1879,7 +1879,7 @@
               "value": {
                 "type": "location",
                 "x": 350,
-                "y": 200.4,
+                "y": 300.4,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -2018,7 +2018,7 @@
               "value": {
                 "type": "location",
                 "x": 350,
-                "y": 197.6,
+                "y": 297.6,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -2157,7 +2157,7 @@
               "value": {
                 "type": "location",
                 "x": 350,
-                "y": 173,
+                "y": 273,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -2494,7 +2494,7 @@
               "value": {
                 "type": "location",
                 "x": 344,
-                "y": 190,
+                "y": 290,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -2633,7 +2633,7 @@
               "value": {
                 "type": "location",
                 "x": 344,
-                "y": 186,
+                "y": 286,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -2772,7 +2772,7 @@
               "value": {
                 "type": "location",
                 "x": 344,
-                "y": 182,
+                "y": 282,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -2911,7 +2911,7 @@
               "value": {
                 "type": "location",
                 "x": 344,
-                "y": 178,
+                "y": 278,
                 "z": 69,
                 "yaw": 0,
                 "pitch": 0
@@ -5571,7 +5571,7 @@
               "value": {
                 "type": "location",
                 "x": 370.77,
-                "y": 181.57,
+                "y": 281.57,
                 "z": 68.94999999999999,
                 "yaw": 0,
                 "pitch": 0
@@ -5610,7 +5610,7 @@
               "value": {
                 "type": "location",
                 "x": 371.01,
-                "y": 181.57,
+                "y": 281.57,
                 "z": 68.96999999999998,
                 "yaw": 0,
                 "pitch": 0
@@ -5649,7 +5649,7 @@
               "value": {
                 "type": "location",
                 "x": 370.74,
-                "y": 181.5,
+                "y": 281.5,
                 "z": 68.98,
                 "yaw": 0,
                 "pitch": 0
@@ -5688,7 +5688,7 @@
               "value": {
                 "type": "location",
                 "x": 370.74,
-                "y": 182.17,
+                "y": 282.17,
                 "z": 68.99,
                 "yaw": 0,
                 "pitch": 0
@@ -5727,7 +5727,7 @@
               "value": {
                 "type": "location",
                 "x": 370.82,
-                "y": 182.77,
+                "y": 282.77,
                 "z": 68.99999999999999,
                 "yaw": 0,
                 "pitch": 0
@@ -5766,7 +5766,7 @@
               "value": {
                 "type": "location",
                 "x": 371.05,
-                "y": 182.29,
+                "y": 282.29,
                 "z": 69.00999999999999,
                 "yaw": 0,
                 "pitch": 0
@@ -5805,7 +5805,7 @@
               "value": {
                 "type": "location",
                 "x": 370.78,
-                "y": 183.04,
+                "y": 283.04,
                 "z": 69.02,
                 "yaw": 0,
                 "pitch": 0
@@ -5844,7 +5844,7 @@
               "value": {
                 "type": "location",
                 "x": 371.125,
-                "y": 182.89999999999998,
+                "y": 282.9,
                 "z": 69.03,
                 "yaw": 0,
                 "pitch": 0
@@ -5883,7 +5883,7 @@
               "value": {
                 "type": "location",
                 "x": 370.56,
-                "y": 182.3,
+                "y": 282.3,
                 "z": 69.08999999999999,
                 "yaw": 0,
                 "pitch": 0
@@ -5922,7 +5922,7 @@
               "value": {
                 "type": "location",
                 "x": 371.235,
-                "y": 182.25,
+                "y": 282.25,
                 "z": 69.12,
                 "yaw": 0,
                 "pitch": 0
@@ -5961,7 +5961,7 @@
               "value": {
                 "type": "location",
                 "x": 371.24,
-                "y": 182.15,
+                "y": 282.15000000000003,
                 "z": 69.17,
                 "yaw": 0,
                 "pitch": 0
@@ -6238,7 +6238,7 @@
               "value": {
                 "type": "location",
                 "x": 350,
-                "y": 184,
+                "y": 284,
                 "z": 100,
                 "yaw": 180,
                 "pitch": 0
@@ -6454,7 +6454,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(184 - %var(%player%_cn_ap) * 0.56)"
+                "number": "%math(284 - %var(%player%_cn_ap) * 0.56)"
               }
             }
           ]
@@ -6474,7 +6474,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(clamp(floor((190 - %var(%player%_cn_aim)) / 4 + 0.5), 0, 3))"
+                "number": "%math(clamp(floor((290 - %var(%player%_cn_aim)) / 4 + 0.5), 0, 3))"
               }
             }
           ]
@@ -6494,7 +6494,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(190 - %var(%player%_cn_sel) * 4)"
+                "number": "%math(290 - %var(%player%_cn_sel) * 4)"
               }
             }
           ]
@@ -6507,7 +6507,7 @@
               "value": {
                 "type": "location",
                 "x": 350,
-                "y": 184,
+                "y": 284,
                 "z": 100,
                 "yaw": 180,
                 "pitch": 0
@@ -9648,14 +9648,14 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx), %var(%player%_cn_mx) - 8))"
+                "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx) - 1, %var(%player%_cn_mx) - 8))"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_cy) - %var(%player%_cn_ry))"
+                "number": "%math(%var(%player%_cn_cy) - %var(%player%_cn_ry) + 1)"
               }
             },
             {
@@ -9707,14 +9707,14 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx), %var(%player%_cn_mx) + 8))"
+                "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx) + 1, %var(%player%_cn_mx) + 8))"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_cy) + %var(%player%_cn_ry))"
+                "number": "%math(%var(%player%_cn_cy) + %var(%player%_cn_ry) - 1)"
               }
             },
             {
@@ -9794,14 +9794,14 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx) + 2, %var(%player%_cn_mx) - 8))"
+                "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx) + 1, %var(%player%_cn_mx) - 8))"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_cy) - %var(%player%_cn_ry) + 2)"
+                "number": "%math(%var(%player%_cn_cy) - %var(%player%_cn_ry) - 1)"
               }
             },
             {
@@ -9853,14 +9853,14 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx) + 3, %var(%player%_cn_mx) + 8))"
+                "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx) - 1, %var(%player%_cn_mx) + 8))"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_cy) + %var(%player%_cn_ry) + 3)"
+                "number": "%math(%var(%player%_cn_cy) + %var(%player%_cn_ry) + 1)"
               }
             },
             {
@@ -10077,6 +10077,853 @@
                 "variable": "%player%_cn_q2",
                 "scope": "game"
               }
+            }
+          ]
+        },
+        {
+          "action": "if_variable_equals",
+          "values": [
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(%player%_cn_k) - 3 * floor(%var(%player%_cn_k) / 3))"
+              }
+            },
+            {
+              "name": "compare",
+              "value": {
+                "type": "array",
+                "values": [
+                  {
+                    "type": "number",
+                    "number": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "compare_type",
+              "value": {
+                "type": "enum",
+                "enum": "ANY"
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx), %var(%player%_cn_mx) - 8))"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(%player%_cn_cy) - %var(%player%_cn_ry))"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_q2",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx), %var(%player%_cn_mx) + 8))"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(%player%_cn_cy) - %var(%player%_cn_ry) + 1)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "game_set_region",
+              "values": [
+                {
+                  "name": "block",
+                  "value": {
+                    "type": "item",
+                    "item": "{Count:1b,id:\"minecraft:gravel\"}"
+                  }
+                },
+                {
+                  "name": "pos_1",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "pos_2",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_q2",
+                    "scope": "game"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "else",
+          "values": [],
+          "operations": [
+            {
+              "action": "if_variable_equals",
+              "values": [
+                {
+                  "name": "value",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(%player%_cn_k) - 3 * floor(%var(%player%_cn_k) / 3))"
+                  }
+                },
+                {
+                  "name": "compare",
+                  "value": {
+                    "type": "array",
+                    "values": [
+                      {
+                        "type": "number",
+                        "number": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "compare_type",
+                  "value": {
+                    "type": "enum",
+                    "enum": "ANY"
+                  }
+                }
+              ],
+              "operations": [
+                {
+                  "action": "set_variable_shift_all_coordinates",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "%player%_cn_q1",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "location",
+                      "value": {
+                        "type": "location",
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "yaw": 0,
+                        "pitch": 0
+                      }
+                    },
+                    {
+                      "name": "x",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx), %var(%player%_cn_mx) - 8))"
+                      }
+                    },
+                    {
+                      "name": "y",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(%var(%player%_cn_cy) - %var(%player%_cn_ry))"
+                      }
+                    },
+                    {
+                      "name": "z",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "yaw",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "pitch",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "set_variable_shift_all_coordinates",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "%player%_cn_q2",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "location",
+                      "value": {
+                        "type": "location",
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "yaw": 0,
+                        "pitch": 0
+                      }
+                    },
+                    {
+                      "name": "x",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx), %var(%player%_cn_mx) + 8))"
+                      }
+                    },
+                    {
+                      "name": "y",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(%var(%player%_cn_cy) - %var(%player%_cn_ry) + 1)"
+                      }
+                    },
+                    {
+                      "name": "z",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "yaw",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "pitch",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "game_set_region",
+                  "values": [
+                    {
+                      "name": "block",
+                      "value": {
+                        "type": "item",
+                        "item": "{Count:1b,id:\"minecraft:clay\"}"
+                      }
+                    },
+                    {
+                      "name": "pos_1",
+                      "value": {
+                        "type": "variable",
+                        "variable": "%player%_cn_q1",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "pos_2",
+                      "value": {
+                        "type": "variable",
+                        "variable": "%player%_cn_q2",
+                        "scope": "game"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "action": "else",
+              "values": [],
+              "operations": [
+                {
+                  "action": "set_variable_shift_all_coordinates",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "%player%_cn_q1",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "location",
+                      "value": {
+                        "type": "location",
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "yaw": 0,
+                        "pitch": 0
+                      }
+                    },
+                    {
+                      "name": "x",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx), %var(%player%_cn_mx) - 8))"
+                      }
+                    },
+                    {
+                      "name": "y",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(%var(%player%_cn_cy) - %var(%player%_cn_ry))"
+                      }
+                    },
+                    {
+                      "name": "z",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "yaw",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "pitch",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "set_variable_shift_all_coordinates",
+                  "values": [
+                    {
+                      "name": "variable",
+                      "value": {
+                        "type": "variable",
+                        "variable": "%player%_cn_q2",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "location",
+                      "value": {
+                        "type": "location",
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "yaw": 0,
+                        "pitch": 0
+                      }
+                    },
+                    {
+                      "name": "x",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx), %var(%player%_cn_mx) + 8))"
+                      }
+                    },
+                    {
+                      "name": "y",
+                      "value": {
+                        "type": "number",
+                        "number": "%math(%var(%player%_cn_cy) - %var(%player%_cn_ry) + 1)"
+                      }
+                    },
+                    {
+                      "name": "z",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "yaw",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    },
+                    {
+                      "name": "pitch",
+                      "value": {
+                        "type": "number",
+                        "number": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "action": "game_set_region",
+                  "values": [
+                    {
+                      "name": "block",
+                      "value": {
+                        "type": "item",
+                        "item": "{Count:1b,id:\"minecraft:andesite\"}"
+                      }
+                    },
+                    {
+                      "name": "pos_1",
+                      "value": {
+                        "type": "variable",
+                        "variable": "%player%_cn_q1",
+                        "scope": "game"
+                      }
+                    },
+                    {
+                      "name": "pos_2",
+                      "value": {
+                        "type": "variable",
+                        "variable": "%player%_cn_q2",
+                        "scope": "game"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "if_variable_equals",
+          "values": [
+            {
+              "name": "value",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(%player%_cn_k) - 2 * floor(%var(%player%_cn_k) / 2))"
+              }
+            },
+            {
+              "name": "compare",
+              "value": {
+                "type": "array",
+                "values": [
+                  {
+                    "type": "number",
+                    "number": 0
+                  }
+                ]
+              }
+            },
+            {
+              "name": "compare_type",
+              "value": {
+                "type": "enum",
+                "enum": "ANY"
+              }
+            }
+          ],
+          "operations": [
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx) + 1, %var(%player%_cn_mx) - 8))"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(%player%_cn_cy) + %var(%player%_cn_ry))"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_q2",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx) - 1, %var(%player%_cn_mx) + 8))"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(%player%_cn_cy) + %var(%player%_cn_ry))"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "game_set_region",
+              "values": [
+                {
+                  "name": "block",
+                  "value": {
+                    "type": "item",
+                    "item": "{Count:1b,id:\"minecraft:tuff\"}"
+                  }
+                },
+                {
+                  "name": "pos_1",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "pos_2",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_q2",
+                    "scope": "game"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "action": "else",
+          "values": [],
+          "operations": [
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx) + 2, %var(%player%_cn_mx) - 8))"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(%player%_cn_cy) + %var(%player%_cn_ry) - 1)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "set_variable_shift_all_coordinates",
+              "values": [
+                {
+                  "name": "variable",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_q2",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "location",
+                  "value": {
+                    "type": "location",
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "yaw": 0,
+                    "pitch": 0
+                  }
+                },
+                {
+                  "name": "x",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx) - 2, %var(%player%_cn_mx) + 8))"
+                  }
+                },
+                {
+                  "name": "y",
+                  "value": {
+                    "type": "number",
+                    "number": "%math(%var(%player%_cn_cy) + %var(%player%_cn_ry) - 1)"
+                  }
+                },
+                {
+                  "name": "z",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "yaw",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                },
+                {
+                  "name": "pitch",
+                  "value": {
+                    "type": "number",
+                    "number": 0
+                  }
+                }
+              ]
+            },
+            {
+              "action": "game_set_region",
+              "values": [
+                {
+                  "name": "block",
+                  "value": {
+                    "type": "item",
+                    "item": "{Count:1b,id:\"minecraft:gravel\"}"
+                  }
+                },
+                {
+                  "name": "pos_1",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_q1",
+                    "scope": "game"
+                  }
+                },
+                {
+                  "name": "pos_2",
+                  "value": {
+                    "type": "variable",
+                    "variable": "%player%_cn_q2",
+                    "scope": "game"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -10390,7 +11237,7 @@
               "name": "amount",
               "value": {
                 "type": "number",
-                "number": 3
+                "number": 5
               }
             }
           ],
@@ -10410,7 +11257,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(clamp(floor(%var(%player%_cn_cpx) + (%var(%player%_cn_cx) - %var(%player%_cn_cpx)) * (%var(%player%_cn_t) + 1) / 4 + 0.5), %var(%player%_cn_mx) - 7, %var(%player%_cn_mx) + 7))"
+                    "number": "%math(clamp(floor(%var(%player%_cn_cpx) + (%var(%player%_cn_cx) - %var(%player%_cn_cpx)) * (%var(%player%_cn_t) + 1) / 6 + 0.5), %var(%player%_cn_mx) - 7, %var(%player%_cn_mx) + 7))"
                   }
                 }
               ]
@@ -10430,7 +11277,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(floor(%var(%player%_cn_cpy) + (%var(%player%_cn_cy) - %var(%player%_cn_cpy)) * (%var(%player%_cn_t) + 1) / 4 + 0.5))"
+                    "number": "%math(floor(%var(%player%_cn_cpy) + (%var(%player%_cn_cy) - %var(%player%_cn_cpy)) * (%var(%player%_cn_t) + 1) / 6 + 0.5))"
                   }
                 }
               ]
