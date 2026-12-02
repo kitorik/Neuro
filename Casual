@@ -7694,7 +7694,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(-252 + (%var(%player%_cn_slot) - 22 * floor(%var(%player%_cn_slot) / 22)) * 24)"
+                "number": "%math(-512 + (%var(%player%_cn_slot) - 22 * floor(%var(%player%_cn_slot) / 22)) * 1024)"
               }
             }
           ]
@@ -7808,7 +7808,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": 200
+                    "number": 168
                   }
                 }
               ]
@@ -7916,7 +7916,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": 200
+                    "number": 168
                   }
                 }
               ]
@@ -7957,7 +7957,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": 200
+                    "number": 168
                   }
                 }
               ]
@@ -8118,7 +8118,7 @@
               "name": "amount",
               "value": {
                 "type": "number",
-                "number": 4
+                "number": 9
               }
             }
           ],
@@ -8138,7 +8138,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(-24 + %var(%player%_cn_i) * 61)"
+                    "number": "%math(0 + %var(%player%_cn_i) * 20)"
                   }
                 }
               ]
@@ -8158,7 +8158,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(min(%var(%player%_cn_y1) + 60, 216))"
+                    "number": "%math(min(%var(%player%_cn_y1) + 20, 180))"
                   }
                 }
               ]
@@ -8189,7 +8189,7 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(%var(%player%_cn_mx) - 11)"
+                    "number": "%math(%var(%player%_cn_mx) - 256)"
                   }
                 },
                 {
@@ -8248,7 +8248,7 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(%var(%player%_cn_mx) + 11)"
+                    "number": "%math(%var(%player%_cn_mx) + 256)"
                   }
                 },
                 {
@@ -8335,7 +8335,7 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(%var(%player%_cn_mx) - 11)"
+                    "number": "%math(%var(%player%_cn_mx) - 256)"
                   }
                 },
                 {
@@ -8394,7 +8394,7 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(%var(%player%_cn_mx) + 11)"
+                    "number": "%math(%var(%player%_cn_mx) + 256)"
                   }
                 },
                 {
@@ -8502,14 +8502,14 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_mx) - 9)"
+                "number": "%math(%var(%player%_cn_mx) - 255)"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": -24
+                "number": 0
               }
             },
             {
@@ -8561,101 +8561,14 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_mx) - 9)"
+                "number": "%math(%var(%player%_cn_mx) - 255)"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": 216
-              }
-            },
-            {
-              "name": "z",
-              "value": {
-                "type": "number",
-                "number": 13
-              }
-            },
-            {
-              "name": "yaw",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            },
-            {
-              "name": "pitch",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:deepslate_bricks\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "variable",
-                "variable": "%player%_cn_q1",
-                "scope": "game"
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "variable",
-                "variable": "%player%_cn_q2",
-                "scope": "game"
-              }
-            }
-          ]
-        },
-        {
-          "action": "set_variable_shift_all_coordinates",
-          "values": [
-            {
-              "name": "variable",
-              "value": {
-                "type": "variable",
-                "variable": "%player%_cn_q1",
-                "scope": "game"
-              }
-            },
-            {
-              "name": "location",
-              "value": {
-                "type": "location",
-                "x": 0,
-                "y": 0,
-                "z": 0,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "x",
-              "value": {
-                "type": "number",
-                "number": "%math(%var(%player%_cn_mx) + 9)"
-              }
-            },
-            {
-              "name": "y",
-              "value": {
-                "type": "number",
-                "number": -24
+                "number": 180
               }
             },
             {
@@ -8663,65 +8576,6 @@
               "value": {
                 "type": "number",
                 "number": 0
-              }
-            },
-            {
-              "name": "yaw",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            },
-            {
-              "name": "pitch",
-              "value": {
-                "type": "number",
-                "number": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "set_variable_shift_all_coordinates",
-          "values": [
-            {
-              "name": "variable",
-              "value": {
-                "type": "variable",
-                "variable": "%player%_cn_q2",
-                "scope": "game"
-              }
-            },
-            {
-              "name": "location",
-              "value": {
-                "type": "location",
-                "x": 0,
-                "y": 0,
-                "z": 0,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "x",
-              "value": {
-                "type": "number",
-                "number": "%math(%var(%player%_cn_mx) + 9)"
-              }
-            },
-            {
-              "name": "y",
-              "value": {
-                "type": "number",
-                "number": 216
-              }
-            },
-            {
-              "name": "z",
-              "value": {
-                "type": "number",
-                "number": 13
               }
             },
             {
@@ -8794,14 +8648,14 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_mx) - 9)"
+                "number": "%math(%var(%player%_cn_mx) + 255)"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": -24
+                "number": 0
               }
             },
             {
@@ -8853,21 +8707,21 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_mx) + 9)"
+                "number": "%math(%var(%player%_cn_mx) + 255)"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": -24
+                "number": 180
               }
             },
             {
               "name": "z",
               "value": {
                 "type": "number",
-                "number": 13
+                "number": 0
               }
             },
             {
@@ -8940,14 +8794,14 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_mx) - 9)"
+                "number": "%math(%var(%player%_cn_mx) - 255)"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": 216
+                "number": 0
               }
             },
             {
@@ -8999,21 +8853,167 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_mx) + 9)"
+                "number": "%math(%var(%player%_cn_mx) + 255)"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": 216
+                "number": 0
               }
             },
             {
               "name": "z",
               "value": {
                 "type": "number",
-                "number": 13
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:deepslate_bricks\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q1",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q2",
+                "scope": "game"
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q1",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(%player%_cn_mx) - 255)"
+              }
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": 180
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "yaw",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            },
+            {
+              "name": "pitch",
+              "value": {
+                "type": "number",
+                "number": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "set_variable_shift_all_coordinates",
+          "values": [
+            {
+              "name": "variable",
+              "value": {
+                "type": "variable",
+                "variable": "%player%_cn_q2",
+                "scope": "game"
+              }
+            },
+            {
+              "name": "location",
+              "value": {
+                "type": "location",
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "x",
+              "value": {
+                "type": "number",
+                "number": "%math(%var(%player%_cn_mx) + 255)"
+              }
+            },
+            {
+              "name": "y",
+              "value": {
+                "type": "number",
+                "number": 180
+              }
+            },
+            {
+              "name": "z",
+              "value": {
+                "type": "number",
+                "number": 0
               }
             },
             {
@@ -9139,7 +9139,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": 200
+                "number": 168
               }
             }
           ]
@@ -9180,7 +9180,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": 200
+                "number": 168
               }
             }
           ]
@@ -9349,7 +9349,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(clamp(floor(%var(%player%_cn_mx) + %var(%player%_cn_nz) * 5 + 0.5), %var(%player%_cn_mx) - 6, %var(%player%_cn_mx) + 6))"
+                    "number": "%math(clamp(floor(%var(%player%_cn_mx) + (%var(%player%_cn_k) - 5.5) * 38 + %var(%player%_cn_nz) * 18 + 0.5), %var(%player%_cn_mx) - 250 + 14, %var(%player%_cn_mx) + 250 - 14))"
                   }
                 }
               ]
@@ -9369,7 +9369,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(3 + floor((%var(%player%_cn_nz) + 1) * 1.2))"
+                    "number": "%math(10 + floor((%var(%player%_cn_nz) + 1) * 2.5))"
                   }
                 }
               ]
@@ -9389,7 +9389,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(3 + floor((%var(%player%_cn_nz) + 1) * 1.4))"
+                    "number": "%math(8 + floor((%var(%player%_cn_nz) + 1) * 2))"
                   }
                 }
               ]
@@ -9409,7 +9409,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(clamp(200 - %var(%player%_cn_k) * 16 + floor(%var(%player%_cn_nz) * 3), -24 + 12, 216 - 14))"
+                    "number": "%math(clamp(168 - %var(%player%_cn_k) * 13 + floor(%var(%player%_cn_nz) * 6), 0 + 14, 180 - 14))"
                   }
                 }
               ]
@@ -9648,7 +9648,7 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx) - 1, %var(%player%_cn_mx) - 8))"
+                "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx) - 1, %var(%player%_cn_mx) - 250))"
               }
             },
             {
@@ -9707,7 +9707,7 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx) + 1, %var(%player%_cn_mx) + 8))"
+                "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx) + 1, %var(%player%_cn_mx) + 250))"
               }
             },
             {
@@ -9794,7 +9794,7 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx) + 1, %var(%player%_cn_mx) - 8))"
+                "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx) + 1, %var(%player%_cn_mx) - 250))"
               }
             },
             {
@@ -9853,7 +9853,7 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx) - 1, %var(%player%_cn_mx) + 8))"
+                "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx) - 1, %var(%player%_cn_mx) + 250))"
               }
             },
             {
@@ -9929,7 +9929,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(clamp(%var(%player%_cn_cx) + (%var(%player%_cn_cx) >= %var(%player%_cn_mx) ? -1 : 1) * (%var(%player%_cn_rx) - 1), %var(%player%_cn_mx) - 7, %var(%player%_cn_mx) + 7))"
+                "number": "%math(%var(%player%_cn_cx) + (%var(%player%_cn_cx) >= %var(%player%_cn_mx) ? -1 : 1) * (%var(%player%_cn_rx) - 1))"
               }
             }
           ]
@@ -10137,7 +10137,7 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx), %var(%player%_cn_mx) - 8))"
+                    "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx), %var(%player%_cn_mx) - 250))"
                   }
                 },
                 {
@@ -10196,7 +10196,7 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx), %var(%player%_cn_mx) + 8))"
+                    "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx), %var(%player%_cn_mx) + 250))"
                   }
                 },
                 {
@@ -10320,7 +10320,7 @@
                       "name": "x",
                       "value": {
                         "type": "number",
-                        "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx), %var(%player%_cn_mx) - 8))"
+                        "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx), %var(%player%_cn_mx) - 250))"
                       }
                     },
                     {
@@ -10379,7 +10379,7 @@
                       "name": "x",
                       "value": {
                         "type": "number",
-                        "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx), %var(%player%_cn_mx) + 8))"
+                        "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx), %var(%player%_cn_mx) + 250))"
                       }
                     },
                     {
@@ -10472,7 +10472,7 @@
                       "name": "x",
                       "value": {
                         "type": "number",
-                        "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx), %var(%player%_cn_mx) - 8))"
+                        "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx), %var(%player%_cn_mx) - 250))"
                       }
                     },
                     {
@@ -10531,7 +10531,7 @@
                       "name": "x",
                       "value": {
                         "type": "number",
-                        "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx), %var(%player%_cn_mx) + 8))"
+                        "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx), %var(%player%_cn_mx) + 250))"
                       }
                     },
                     {
@@ -10653,7 +10653,7 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx) + 1, %var(%player%_cn_mx) - 8))"
+                    "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx) + 1, %var(%player%_cn_mx) - 250))"
                   }
                 },
                 {
@@ -10712,7 +10712,7 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx) - 1, %var(%player%_cn_mx) + 8))"
+                    "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx) - 1, %var(%player%_cn_mx) + 250))"
                   }
                 },
                 {
@@ -10805,7 +10805,7 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx) + 2, %var(%player%_cn_mx) - 8))"
+                    "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx) + 2, %var(%player%_cn_mx) - 250))"
                   }
                 },
                 {
@@ -10864,7 +10864,7 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx) - 2, %var(%player%_cn_mx) + 8))"
+                    "number": "%math(min(%var(%player%_cn_cx) + %var(%player%_cn_rx) - 2, %var(%player%_cn_mx) + 250))"
                   }
                 },
                 {
@@ -10984,7 +10984,7 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx), %var(%player%_cn_mx) - 7))"
+                    "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx), %var(%player%_cn_mx) - 250 + 2))"
                   }
                 },
                 {
@@ -11043,7 +11043,7 @@
                   "name": "x",
                   "value": {
                     "type": "number",
-                    "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx), %var(%player%_cn_mx) - 7) + 1)"
+                    "number": "%math(max(%var(%player%_cn_cx) - %var(%player%_cn_rx), %var(%player%_cn_mx) - 250 + 2) + 1)"
                   }
                 },
                 {
@@ -11237,7 +11237,7 @@
               "name": "amount",
               "value": {
                 "type": "number",
-                "number": 5
+                "number": 10
               }
             }
           ],
@@ -11257,7 +11257,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(clamp(floor(%var(%player%_cn_cpx) + (%var(%player%_cn_cx) - %var(%player%_cn_cpx)) * (%var(%player%_cn_t) + 1) / 6 + 0.5), %var(%player%_cn_mx) - 7, %var(%player%_cn_mx) + 7))"
+                    "number": "%math(clamp(floor(%var(%player%_cn_cpx) + (%var(%player%_cn_cx) - %var(%player%_cn_cpx)) * (%var(%player%_cn_t) + 1) / 11 + 0.5), %var(%player%_cn_mx) - 250 + 4, %var(%player%_cn_mx) + 250 - 4))"
                   }
                 }
               ]
@@ -11277,7 +11277,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(floor(%var(%player%_cn_cpy) + (%var(%player%_cn_cy) - %var(%player%_cn_cpy)) * (%var(%player%_cn_t) + 1) / 6 + 0.5))"
+                    "number": "%math(floor(%var(%player%_cn_cpy) + (%var(%player%_cn_cy) - %var(%player%_cn_cpy)) * (%var(%player%_cn_t) + 1) / 11 + 0.5))"
                   }
                 }
               ]
@@ -11499,14 +11499,14 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_mx) - 8)"
+                "number": "%math(%var(%player%_cn_mx) - 250)"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": "%math(-24 + 3)"
+                "number": "%math(0 + 3)"
               }
             },
             {
@@ -11558,14 +11558,14 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_mx) + 8)"
+                "number": "%math(%var(%player%_cn_mx) + 250)"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": "%math(-24 + 13)"
+                "number": "%math(0 + 13)"
               }
             },
             {
@@ -11645,14 +11645,14 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_mx) - 8)"
+                "number": "%math(%var(%player%_cn_mx) - 250)"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": "%math(-24 + 3)"
+                "number": "%math(0 + 3)"
               }
             },
             {
@@ -11704,14 +11704,14 @@
               "name": "x",
               "value": {
                 "type": "number",
-                "number": "%math(%var(%player%_cn_mx) + 8)"
+                "number": "%math(%var(%player%_cn_mx) + 250)"
               }
             },
             {
               "name": "y",
               "value": {
                 "type": "number",
-                "number": "%math(-24 + 3)"
+                "number": "%math(0 + 3)"
               }
             },
             {
@@ -11798,7 +11798,7 @@
               "name": "y",
               "value": {
                 "type": "number",
-                "number": "%math(-6)"
+                "number": "%math(18)"
               }
             },
             {
@@ -11884,7 +11884,7 @@
               "name": "y",
               "value": {
                 "type": "number",
-                "number": "%math(40)"
+                "number": "%math(54)"
               }
             },
             {
@@ -11970,7 +11970,7 @@
               "name": "y",
               "value": {
                 "type": "number",
-                "number": "%math(86)"
+                "number": "%math(90)"
               }
             },
             {
@@ -12056,7 +12056,7 @@
               "name": "y",
               "value": {
                 "type": "number",
-                "number": "%math(132)"
+                "number": "%math(126)"
               }
             },
             {
@@ -15684,7 +15684,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(clamp(%var(%player%_cn_px), %var(%player%_cn_mx) - 7.65, %var(%player%_cn_mx) + 7.65))"
+                "number": "%math(clamp(%var(%player%_cn_px), %var(%player%_cn_mx) - 249.65, %var(%player%_cn_mx) + 249.65))"
               }
             }
           ]
@@ -16723,7 +16723,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(clamp(%var(%player%_cn_py), -24 + 2, 216 - 3))"
+                "number": "%math(clamp(%var(%player%_cn_py), 0 + 2, 180 - 3))"
               }
             }
           ]
@@ -18326,7 +18326,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(clamp(%var(%player%_cn_camy), -24 + 4, 216 - 4))"
+                "number": "%math(clamp(%var(%player%_cn_camy), 0 + 4, 180 - 4))"
               }
             }
           ]
@@ -18366,7 +18366,7 @@
               "name": "value",
               "value": {
                 "type": "number",
-                "number": "%math(clamp(%var(%player%_cn_cdy), -24 + 0.6 - %var(%player%_cn_camy), 216 - 0.6 - %var(%player%_cn_camy)))"
+                "number": "%math(clamp(%var(%player%_cn_cdy), 0 + 0.6 - %var(%player%_cn_camy), 180 - 0.6 - %var(%player%_cn_camy)))"
               }
             }
           ]
@@ -18388,7 +18388,7 @@
                 "type": "location",
                 "x": 0,
                 "y": 0,
-                "z": 12,
+                "z": 9,
                 "yaw": 180,
                 "pitch": 0
               }
@@ -18481,7 +18481,7 @@
                 "type": "location",
                 "x": 0,
                 "y": 0,
-                "z": 8,
+                "z": 6,
                 "yaw": 180,
                 "pitch": 0
               }
@@ -18677,7 +18677,7 @@
                   "name": "value",
                   "value": {
                     "type": "number",
-                    "number": "%math(max(0, floor(200 - %var(%player%_cn_py))))"
+                    "number": "%math(max(0, floor(180 - %var(%player%_cn_py))))"
                   }
                 }
               ]
