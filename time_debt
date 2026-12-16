@@ -1,7 +1,7 @@
 {
   "name": "td",
   "display_name": "⏳ ДОЛГ ВРЕМЕНИ — 3 ЛОББИ",
-  "description": "⏳ ДОЛГ ВРЕМЕНИ — мини-игра, где время и есть жизнь. Три независимых лобби.\n\n• У каждого 60 секунд жизни. Каждую секунду ты платишь 1с, и долг растёт: каждые 25 секунд цена +1с.\n• Убей игрока — и всё его оставшееся время перейдёт тебе.\n• Три разлома в каждой арене. Каждые 8 секунд один из них просыпается (маяк + сноп частиц) и даёт +4с/сек тому, кто рядом.\n• ⚡ ШТОРМ: раз в ~45 секунд на 8 секунд долг удваивается — босс-бар краснеет.\n• Магазин в центре арены: встань на золотой блок и кликни — 25с за золотое яблоко; на алмазный — 40с за алмазный меч.\n• Время вышло — ты становишься тенью (спектатором). Побеждает последний, у кого осталось время.\n\nХАБ И ОЧЕРЕДЬ:\nТочка входа — каменный хаб в центре мира с тремя столами: изумрудный, алмазный и золотой = лобби 1, 2 и 3.\nПКМ по столу — попадаешь на платформу ожидания своего лобби. Когда на ней стоят 2+ игрока и очередь держится 2 секунды, матч стартует сам.\nДействие-бар на платформе показывает, сколько игроков уже ждёт. У каждой арены свой цикл, свой шторм и свой разлом — три игры могут идти одновременно.\n\nГЕОМЕТРИЯ (мировая ось, мир 1024 блока, центр 0/4/0):\nХаб: пол 25×17 на y=4, точка появления (0, 5, 6), столы лобби на x = -6 / 0 / 6 при z = 0.\nЛобби 1 / 2 / 3 — центры арен (-170, 4, 70), (0, 4, 70), (170, 4, 70); платформы ожидания 9×9 на z = 44.\nВсё строится автоматически при старте мира; координаты задаются в начале time_debt.gen.mjs.",
+  "description": "⏳ ДОЛГ ВРЕМЕНИ — мини-игра, где время и есть жизнь. Три независимых лобби.\n\n• У каждого 60 секунд жизни. Каждую секунду ты платишь 1с, и долг растёт: каждые 25 секунд цена +1с.\n• Убей игрока — и всё его оставшееся время перейдёт тебе.\n• Три разлома в каждой арене. Каждые 8 секунд один из них просыпается (маяк + сноп частиц) и даёт +4с/сек тому, кто рядом.\n• ⚡ ШТОРМ: раз в ~45 секунд на 8 секунд долг удваивается — босс-бар краснеет.\n• Магазин — блоки у края арены: встань на золотой и кликни — 25с за золотое яблоко; на алмазный — 40с за алмазный меч.\n• Время вышло — ты становишься тенью (спектатором). Побеждает последний, у кого осталось время.\n\nХАБ И ОЧЕРЕДЬ:\nТочка входа — каменный хаб в центре мира с тремя столами: изумрудный, алмазный и золотой = лобби 1, 2 и 3.\nПКМ по столу — попадаешь на платформу ожидания своего лобби. Когда на ней стоят 2+ игрока и очередь держится 2 секунды, матч стартует сам.\nДействие-бар на платформе показывает, сколько игроков уже ждёт. У каждой арены свой цикл, свой шторм и свой разлом — три игры могут идти одновременно.\n\nГЕОМЕТРИЯ (мир 1024×1024, центр 0/4/0):\nХаб: пол 25×17 на y=4, точка появления (0, 5, 6), столы лобби на x = -6 / 0 / 6 при z = 0.\nАрены 31×31 стоят по трём углам карты: (-360, 4, -360), (360, 4, -360), (360, 4, 360). Стены — полные блоки высотой 4, сквозь них не видно соседние арены.\nПлатформы ожидания 9×9: (-312, 5, -312), (312, 5, -312), (312, 5, 312) — вокруг невидимые борта, упасть нельзя.\nВсё строится автоматически при старте мира; координаты задаются в начале time_debt.gen.mjs.",
   "handlers": [
     {
       "type": "event",
@@ -102,9 +102,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": -170,
+                "x": -360,
                 "y": 5,
-                "z": 74,
+                "z": -348,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -126,9 +126,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": -170,
+                "x": -360,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -150,9 +150,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": -170,
+                "x": -312,
                 "y": 5,
-                "z": 44,
+                "z": -312,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -174,9 +174,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": -164,
-                "y": 7,
-                "z": 70,
+                "x": -352,
+                "y": 6,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -198,9 +198,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": -176,
-                "y": 7,
-                "z": 70,
+                "x": -368,
+                "y": 6,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -222,9 +222,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": -170,
-                "y": 7,
-                "z": 64,
+                "x": -360,
+                "y": 6,
+                "z": -368,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -246,9 +246,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": -164,
-                "y": 7,
-                "z": 70,
+                "x": -352,
+                "y": 6,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -350,9 +350,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": 0,
+                "x": 360,
                 "y": 5,
-                "z": 74,
+                "z": -348,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -374,9 +374,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": 0,
+                "x": 360,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -398,9 +398,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": 0,
+                "x": 312,
                 "y": 5,
-                "z": 44,
+                "z": -312,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -422,9 +422,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": 6,
-                "y": 7,
-                "z": 70,
+                "x": 368,
+                "y": 6,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -446,9 +446,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": -6,
-                "y": 7,
-                "z": 70,
+                "x": 352,
+                "y": 6,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -470,9 +470,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": 0,
-                "y": 7,
-                "z": 64,
+                "x": 360,
+                "y": 6,
+                "z": -368,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -494,9 +494,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": 6,
-                "y": 7,
-                "z": 70,
+                "x": 368,
+                "y": 6,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -598,9 +598,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": 170,
+                "x": 360,
                 "y": 5,
-                "z": 74,
+                "z": 372,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -622,9 +622,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": 170,
+                "x": 360,
                 "y": 5,
-                "z": 70,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -646,9 +646,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": 170,
+                "x": 312,
                 "y": 5,
-                "z": 44,
+                "z": 312,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -670,9 +670,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": 176,
-                "y": 7,
-                "z": 70,
+                "x": 368,
+                "y": 6,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -694,9 +694,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": 164,
-                "y": 7,
-                "z": 70,
+                "x": 352,
+                "y": 6,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -718,9 +718,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": 170,
-                "y": 7,
-                "z": 64,
+                "x": 360,
+                "y": 6,
+                "z": 352,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -742,9 +742,9 @@
               "name": "value",
               "value": {
                 "type": "location",
-                "x": 176,
-                "y": 7,
-                "z": 70,
+                "x": 368,
+                "y": 6,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -1550,9 +1550,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": -167,
+                "x": -355,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -1602,9 +1602,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": -173,
+                "x": -365,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -1654,9 +1654,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 3,
+                "x": 365,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -1706,9 +1706,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": -3,
+                "x": 355,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -1758,9 +1758,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 173,
+                "x": 365,
                 "y": 5,
-                "z": 70,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -1810,9 +1810,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 167,
+                "x": 355,
                 "y": 5,
-                "z": 70,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -2845,9 +2845,9 @@
                           "name": "location",
                           "value": {
                             "type": "location",
-                            "x": -170,
-                            "y": 14,
-                            "z": 70,
+                            "x": -360,
+                            "y": 20,
+                            "z": -360,
                             "yaw": 0,
                             "pitch": 0
                           }
@@ -3180,9 +3180,9 @@
                           "name": "location",
                           "value": {
                             "type": "location",
-                            "x": 0,
-                            "y": 14,
-                            "z": 70,
+                            "x": 360,
+                            "y": 20,
+                            "z": -360,
                             "yaw": 0,
                             "pitch": 0
                           }
@@ -3515,9 +3515,9 @@
                           "name": "location",
                           "value": {
                             "type": "location",
-                            "x": 170,
-                            "y": 14,
-                            "z": 70,
+                            "x": 360,
+                            "y": 20,
+                            "z": 360,
                             "yaw": 0,
                             "pitch": 0
                           }
@@ -4256,7 +4256,7 @@
               "value": {
                 "type": "location",
                 "x": 14,
-                "y": 20,
+                "y": 24,
                 "z": 10,
                 "yaw": 0,
                 "pitch": 0
@@ -4271,7 +4271,7 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:stone\"}"
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
               }
             },
             {
@@ -4305,7 +4305,41 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_deepslate\"}"
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -12,
+                "y": 4,
+                "z": -8,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 12,
+                "y": 4,
+                "z": -7,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
               }
             },
             {
@@ -4339,41 +4373,7 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -2,
-                "y": 4,
-                "z": 3,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 2,
-                "y": 4,
-                "z": 7,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:chiseled_deepslate\"}"
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
               }
             },
             {
@@ -4407,7 +4407,7 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:chiseled_deepslate\"}"
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
               }
             },
             {
@@ -4441,6 +4441,40 @@
               "name": "block",
               "value": {
                 "type": "item",
+                "item": "{Count:1b,id:\"minecraft:waxed_cut_copper\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -2,
+                "y": 4,
+                "z": 2,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 2,
+                "y": 4,
+                "z": 7,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
                 "item": "{Count:1b,id:\"minecraft:barrier\"}"
               }
             },
@@ -4566,6 +4600,262 @@
                 "z": 8,
                 "yaw": 0,
                 "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -10,
+                "y": 5,
+                "z": -7,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": -10,
+                "y": 10,
+                "z": -7,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 10,
+                "y": 5,
+                "z": -7,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 10,
+                "y": 10,
+                "z": -7,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -10,
+                "y": 5,
+                "z": 7,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": -10,
+                "y": 10,
+                "z": 7,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 10,
+                "y": 5,
+                "z": 7,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 10,
+                "y": 10,
+                "z": 7,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": -10,
+                "y": 11,
+                "z": -7,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 10,
+                "y": 11,
+                "z": -7,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": -10,
+                "y": 11,
+                "z": 7,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 10,
+                "y": 11,
+                "z": 7,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
               }
             }
           ]
@@ -4667,16 +4957,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:smooth_stone\"}"
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -174,
+                "x": -316,
                 "y": 4,
-                "z": 40,
+                "z": -316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4685,9 +4975,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -166,
+                "x": -308,
                 "y": 4,
-                "z": 48,
+                "z": -308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4708,9 +4998,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -174,
+                "x": -316,
                 "y": 5,
-                "z": 40,
+                "z": -316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4719,9 +5009,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -174,
+                "x": -316,
                 "y": 6,
-                "z": 48,
+                "z": -308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4742,9 +5032,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -166,
+                "x": -308,
                 "y": 5,
-                "z": 40,
+                "z": -316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4753,9 +5043,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -166,
+                "x": -308,
                 "y": 6,
-                "z": 48,
+                "z": -308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4776,9 +5066,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -174,
+                "x": -316,
                 "y": 5,
-                "z": 40,
+                "z": -316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4787,9 +5077,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -166,
+                "x": -308,
                 "y": 6,
-                "z": 40,
+                "z": -316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4810,9 +5100,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -174,
+                "x": -316,
                 "y": 5,
-                "z": 48,
+                "z": -308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4821,9 +5111,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -166,
+                "x": -308,
                 "y": 6,
-                "z": 48,
+                "z": -308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4844,9 +5134,99 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": -170,
-                "y": 6,
-                "z": 44,
+                "x": -317,
+                "y": 5,
+                "z": -317,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": -307,
+                "y": 5,
+                "z": -317,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": -317,
+                "y": 5,
+                "z": -307,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": -307,
+                "y": 5,
+                "z": -307,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4867,16 +5247,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:smooth_stone\"}"
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -4,
+                "x": 308,
                 "y": 4,
-                "z": 40,
+                "z": -316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4885,9 +5265,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 4,
+                "x": 316,
                 "y": 4,
-                "z": 48,
+                "z": -308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4908,9 +5288,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -4,
+                "x": 308,
                 "y": 5,
-                "z": 40,
+                "z": -316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4919,9 +5299,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -4,
+                "x": 308,
                 "y": 6,
-                "z": 48,
+                "z": -308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4942,9 +5322,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 4,
+                "x": 316,
                 "y": 5,
-                "z": 40,
+                "z": -316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4953,9 +5333,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 4,
+                "x": 316,
                 "y": 6,
-                "z": 48,
+                "z": -308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4976,9 +5356,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -4,
+                "x": 308,
                 "y": 5,
-                "z": 40,
+                "z": -316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -4987,9 +5367,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 4,
+                "x": 316,
                 "y": 6,
-                "z": 40,
+                "z": -316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -5010,9 +5390,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -4,
+                "x": 308,
                 "y": 5,
-                "z": 48,
+                "z": -308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -5021,9 +5401,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 4,
+                "x": 316,
                 "y": 6,
-                "z": 48,
+                "z": -308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -5044,9 +5424,99 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": 0,
-                "y": 6,
-                "z": 44,
+                "x": 307,
+                "y": 5,
+                "z": -317,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 317,
+                "y": 5,
+                "z": -317,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 307,
+                "y": 5,
+                "z": -307,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 317,
+                "y": 5,
+                "z": -307,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -5067,16 +5537,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:smooth_stone\"}"
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 166,
+                "x": 308,
                 "y": 4,
-                "z": 40,
+                "z": 308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -5085,9 +5555,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 174,
+                "x": 316,
                 "y": 4,
-                "z": 48,
+                "z": 316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -5108,9 +5578,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 166,
+                "x": 308,
                 "y": 5,
-                "z": 40,
+                "z": 308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -5119,9 +5589,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 166,
+                "x": 308,
                 "y": 6,
-                "z": 48,
+                "z": 316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -5142,9 +5612,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 174,
+                "x": 316,
                 "y": 5,
-                "z": 40,
+                "z": 308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -5153,9 +5623,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 174,
+                "x": 316,
                 "y": 6,
-                "z": 48,
+                "z": 316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -5176,9 +5646,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 166,
+                "x": 308,
                 "y": 5,
-                "z": 40,
+                "z": 308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -5187,9 +5657,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 174,
+                "x": 316,
                 "y": 6,
-                "z": 40,
+                "z": 308,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -5210,9 +5680,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 166,
+                "x": 308,
                 "y": 5,
-                "z": 48,
+                "z": 316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -5221,9 +5691,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 174,
+                "x": 316,
                 "y": 6,
-                "z": 48,
+                "z": 316,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -5244,9 +5714,99 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": 170,
-                "y": 6,
-                "z": 44,
+                "x": 307,
+                "y": 5,
+                "z": 307,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 317,
+                "y": 5,
+                "z": 307,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 307,
+                "y": 5,
+                "z": 317,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 317,
+                "y": 5,
+                "z": 317,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6381,9 +6941,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -185,
+                "x": -381,
                 "y": 1,
-                "z": 55,
+                "z": -381,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6392,9 +6952,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -155,
+                "x": -339,
                 "y": 1,
-                "z": 85,
+                "z": -339,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6415,9 +6975,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -185,
+                "x": -381,
                 "y": 2,
-                "z": 55,
+                "z": -381,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6426,9 +6986,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -155,
+                "x": -339,
                 "y": 2,
-                "z": 85,
+                "z": -339,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6449,9 +7009,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -185,
+                "x": -381,
                 "y": 3,
-                "z": 55,
+                "z": -381,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6460,9 +7020,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -155,
+                "x": -339,
                 "y": 3,
-                "z": 85,
+                "z": -339,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6476,9 +7036,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -182,
+                "x": -376,
                 "y": 5,
-                "z": 58,
+                "z": -376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6487,9 +7047,43 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -158,
-                "y": 16,
-                "z": 82,
+                "x": -344,
+                "y": 24,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -376,
+                "y": 4,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": -344,
+                "y": 4,
+                "z": -344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6510,9 +7104,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -180,
+                "x": -372,
                 "y": 4,
-                "z": 60,
+                "z": -372,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6521,9 +7115,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -160,
+                "x": -348,
                 "y": 4,
-                "z": 80,
+                "z": -348,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6537,16 +7131,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
+                "item": "{Count:1b,id:\"minecraft:waxed_cut_copper\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -180,
+                "x": -357,
                 "y": 4,
-                "z": 60,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6555,9 +7149,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -160,
+                "x": -349,
                 "y": 4,
-                "z": 60,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6571,16 +7165,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
+                "item": "{Count:1b,id:\"minecraft:waxed_cut_copper\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -180,
+                "x": -371,
                 "y": 4,
-                "z": 80,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6589,9 +7183,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -160,
+                "x": -363,
                 "y": 4,
-                "z": 80,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6605,16 +7199,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
+                "item": "{Count:1b,id:\"minecraft:waxed_cut_copper\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -180,
+                "x": -360,
                 "y": 4,
-                "z": 60,
+                "z": -357,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6623,9 +7217,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -180,
+                "x": -360,
                 "y": 4,
-                "z": 80,
+                "z": -349,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6639,16 +7233,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
+                "item": "{Count:1b,id:\"minecraft:waxed_cut_copper\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -160,
+                "x": -360,
                 "y": 4,
-                "z": 60,
+                "z": -371,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6657,179 +7251,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -160,
+                "x": -360,
                 "y": 4,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -176,
-                "y": 4,
-                "z": 64,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -164,
-                "y": 4,
-                "z": 76,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -167,
-                "y": 4,
-                "z": 70,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -162,
-                "y": 4,
-                "z": 70,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -178,
-                "y": 4,
-                "z": 70,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -173,
-                "y": 4,
-                "z": 70,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -170,
-                "y": 4,
-                "z": 73,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -170,
-                "y": 4,
-                "z": 78,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -170,
-                "y": 4,
-                "z": 62,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -170,
-                "y": 4,
-                "z": 67,
+                "z": -363,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6850,9 +7274,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -172,
+                "x": -363,
                 "y": 4,
-                "z": 68,
+                "z": -363,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6861,9 +7285,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -168,
+                "x": -357,
                 "y": 4,
-                "z": 72,
+                "z": -357,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -6884,447 +7308,9 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": -170,
+                "x": -360,
                 "y": 5,
-                "z": 70,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "update_blocks",
-              "value": {
-                "type": "enum",
-                "enum": "TRUE"
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -180,
-                "y": 5,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -160,
-                "y": 5,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -180,
-                "y": 5,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -160,
-                "y": 5,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -180,
-                "y": 5,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -180,
-                "y": 5,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -160,
-                "y": 5,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -160,
-                "y": 5,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -180,
-                "y": 6,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -160,
-                "y": 6,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -180,
-                "y": 6,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -160,
-                "y": 6,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -180,
-                "y": 6,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -180,
-                "y": 6,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -160,
-                "y": 6,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -160,
-                "y": 6,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:chiseled_deepslate\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -180,
-                "y": 5,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -180,
-                "y": 7,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:chiseled_deepslate\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -160,
-                "y": 5,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -160,
-                "y": 7,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:chiseled_deepslate\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -180,
-                "y": 5,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -180,
-                "y": 7,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:chiseled_deepslate\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -160,
-                "y": 5,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -160,
-                "y": 7,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_block",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
-              }
-            },
-            {
-              "name": "locations",
-              "value": {
-                "type": "location",
-                "x": -180,
-                "y": 8,
-                "z": 60,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7340,96 +7326,6 @@
         },
         {
           "action": "game_set_block",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
-              }
-            },
-            {
-              "name": "locations",
-              "value": {
-                "type": "location",
-                "x": -160,
-                "y": 8,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "update_blocks",
-              "value": {
-                "type": "enum",
-                "enum": "TRUE"
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_block",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
-              }
-            },
-            {
-              "name": "locations",
-              "value": {
-                "type": "location",
-                "x": -180,
-                "y": 8,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "update_blocks",
-              "value": {
-                "type": "enum",
-                "enum": "TRUE"
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_block",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
-              }
-            },
-            {
-              "name": "locations",
-              "value": {
-                "type": "location",
-                "x": -160,
-                "y": 8,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "update_blocks",
-              "value": {
-                "type": "enum",
-                "enum": "TRUE"
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
           "values": [
             {
               "name": "block",
@@ -7439,12 +7335,132 @@
               }
             },
             {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": -349,
+                "y": 4,
+                "z": -360,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:emerald_block\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": -371,
+                "y": 4,
+                "z": -360,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:emerald_block\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": -360,
+                "y": 4,
+                "z": -349,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:emerald_block\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": -360,
+                "y": 4,
+                "z": -371,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
+              }
+            },
+            {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -165,
-                "y": 4,
-                "z": 69,
+                "x": -376,
+                "y": 5,
+                "z": -376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7453,9 +7469,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -163,
-                "y": 4,
-                "z": 71,
+                "x": -344,
+                "y": 8,
+                "z": -376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7469,16 +7485,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:emerald_block\"}"
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -177,
-                "y": 4,
-                "z": 69,
+                "x": -376,
+                "y": 5,
+                "z": -344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7487,9 +7503,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -175,
-                "y": 4,
-                "z": 71,
+                "x": -344,
+                "y": 8,
+                "z": -344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7503,16 +7519,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:emerald_block\"}"
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -171,
-                "y": 4,
-                "z": 63,
+                "x": -376,
+                "y": 5,
+                "z": -376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7521,11 +7537,437 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -169,
-                "y": 4,
-                "z": 65,
+                "x": -376,
+                "y": 8,
+                "z": -344,
                 "yaw": 0,
                 "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -344,
+                "y": 5,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": -344,
+                "y": 8,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -376,
+                "y": 5,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": -344,
+                "y": 5,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -376,
+                "y": 5,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": -344,
+                "y": 5,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -376,
+                "y": 5,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": -376,
+                "y": 5,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -344,
+                "y": 5,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": -344,
+                "y": 5,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -376,
+                "y": 5,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": -376,
+                "y": 9,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -344,
+                "y": 5,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": -344,
+                "y": 9,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -376,
+                "y": 5,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": -376,
+                "y": 9,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": -344,
+                "y": 5,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": -344,
+                "y": 9,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": -376,
+                "y": 10,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": -344,
+                "y": 10,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": -376,
+                "y": 10,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": -344,
+                "y": 10,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
               }
             }
           ]
@@ -7544,9 +7986,9 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": -167,
+                "x": -355,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7574,9 +8016,9 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": -173,
+                "x": -365,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7604,9 +8046,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -164,
+                "x": -352,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7615,9 +8057,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -164,
-                "y": 6,
-                "z": 70,
+                "x": -352,
+                "y": 5,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7638,9 +8080,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -176,
+                "x": -368,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7649,9 +8091,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -176,
-                "y": 6,
-                "z": 70,
+                "x": -368,
+                "y": 5,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7672,9 +8114,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -170,
+                "x": -360,
                 "y": 5,
-                "z": 64,
+                "z": -368,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -7683,9 +8125,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -170,
-                "y": 6,
-                "z": 64,
+                "x": -360,
+                "y": 5,
+                "z": -368,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -8222,6 +8664,25 @@
               "value": {
                 "type": "number",
                 "number": 32
+              }
+            }
+          ]
+        },
+        {
+          "action": "player_give_items",
+          "values": [
+            {
+              "name": "items",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:cooked_beef\"}"
+              }
+            },
+            {
+              "name": "amount",
+              "value": {
+                "type": "number",
+                "number": 4
               }
             }
           ]
@@ -10165,9 +10626,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": -170,
+                "x": -360,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -10176,7 +10637,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 16
+                "number": 26
               }
             },
             {
@@ -10457,9 +10918,9 @@
                   "name": "location",
                   "value": {
                     "type": "location",
-                    "x": -170,
+                    "x": -360,
                     "y": 5,
-                    "z": 70,
+                    "z": -360,
                     "yaw": 0,
                     "pitch": 0
                   }
@@ -10903,9 +11364,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": -170,
+                "x": -360,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -10914,7 +11375,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 16
+                "number": 26
               }
             },
             {
@@ -11013,9 +11474,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": -170,
+                "x": -360,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11024,7 +11485,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 16
+                "number": 26
               }
             },
             {
@@ -11077,9 +11538,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": -170,
+                "x": -360,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11088,7 +11549,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 16
+                "number": 26
               }
             },
             {
@@ -11158,9 +11619,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": -170,
+                "x": -360,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11169,7 +11630,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 20
+                "number": 28
               }
             },
             {
@@ -11350,9 +11811,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -15,
+                "x": 339,
                 "y": 1,
-                "z": 55,
+                "z": -381,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11361,9 +11822,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 15,
+                "x": 381,
                 "y": 1,
-                "z": 85,
+                "z": -339,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11384,9 +11845,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -15,
+                "x": 339,
                 "y": 2,
-                "z": 55,
+                "z": -381,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11395,9 +11856,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 15,
+                "x": 381,
                 "y": 2,
-                "z": 85,
+                "z": -339,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11418,9 +11879,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -15,
+                "x": 339,
                 "y": 3,
-                "z": 55,
+                "z": -381,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11429,9 +11890,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 15,
+                "x": 381,
                 "y": 3,
-                "z": 85,
+                "z": -339,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11445,9 +11906,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -12,
+                "x": 344,
                 "y": 5,
-                "z": 58,
+                "z": -376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11456,9 +11917,43 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 12,
-                "y": 16,
-                "z": 82,
+                "x": 376,
+                "y": 24,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 4,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 4,
+                "z": -344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11479,9 +11974,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -10,
+                "x": 348,
                 "y": 4,
-                "z": 60,
+                "z": -372,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11490,9 +11985,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 10,
+                "x": 372,
                 "y": 4,
-                "z": 80,
+                "z": -348,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11506,16 +12001,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
+                "item": "{Count:1b,id:\"minecraft:waxed_cut_copper\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -10,
+                "x": 363,
                 "y": 4,
-                "z": 60,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11524,9 +12019,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 10,
+                "x": 371,
                 "y": 4,
-                "z": 60,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11540,16 +12035,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
+                "item": "{Count:1b,id:\"minecraft:waxed_cut_copper\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -10,
+                "x": 349,
                 "y": 4,
-                "z": 80,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11558,9 +12053,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 10,
+                "x": 357,
                 "y": 4,
-                "z": 80,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11574,16 +12069,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
+                "item": "{Count:1b,id:\"minecraft:waxed_cut_copper\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -10,
+                "x": 360,
                 "y": 4,
-                "z": 60,
+                "z": -357,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11592,9 +12087,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -10,
+                "x": 360,
                 "y": 4,
-                "z": 80,
+                "z": -349,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11608,16 +12103,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
+                "item": "{Count:1b,id:\"minecraft:waxed_cut_copper\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 10,
+                "x": 360,
                 "y": 4,
-                "z": 60,
+                "z": -371,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11626,179 +12121,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 10,
+                "x": 360,
                 "y": 4,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -6,
-                "y": 4,
-                "z": 64,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 6,
-                "y": 4,
-                "z": 76,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 3,
-                "y": 4,
-                "z": 70,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 8,
-                "y": 4,
-                "z": 70,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -8,
-                "y": 4,
-                "z": 70,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -3,
-                "y": 4,
-                "z": 70,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 0,
-                "y": 4,
-                "z": 73,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 0,
-                "y": 4,
-                "z": 78,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 0,
-                "y": 4,
-                "z": 62,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 0,
-                "y": 4,
-                "z": 67,
+                "z": -363,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11819,9 +12144,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -2,
+                "x": 357,
                 "y": 4,
-                "z": 68,
+                "z": -363,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11830,9 +12155,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 2,
+                "x": 363,
                 "y": 4,
-                "z": 72,
+                "z": -357,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -11853,447 +12178,9 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": 0,
+                "x": 360,
                 "y": 5,
-                "z": 70,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "update_blocks",
-              "value": {
-                "type": "enum",
-                "enum": "TRUE"
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -10,
-                "y": 5,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 10,
-                "y": 5,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -10,
-                "y": 5,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 10,
-                "y": 5,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -10,
-                "y": 5,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -10,
-                "y": 5,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 10,
-                "y": 5,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 10,
-                "y": 5,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -10,
-                "y": 6,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 10,
-                "y": 6,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -10,
-                "y": 6,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 10,
-                "y": 6,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -10,
-                "y": 6,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -10,
-                "y": 6,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 10,
-                "y": 6,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 10,
-                "y": 6,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:chiseled_deepslate\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -10,
-                "y": 5,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -10,
-                "y": 7,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:chiseled_deepslate\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 10,
-                "y": 5,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 10,
-                "y": 7,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:chiseled_deepslate\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": -10,
-                "y": 5,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": -10,
-                "y": 7,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:chiseled_deepslate\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 10,
-                "y": 5,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 10,
-                "y": 7,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_block",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
-              }
-            },
-            {
-              "name": "locations",
-              "value": {
-                "type": "location",
-                "x": -10,
-                "y": 8,
-                "z": 60,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -12309,96 +12196,6 @@
         },
         {
           "action": "game_set_block",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
-              }
-            },
-            {
-              "name": "locations",
-              "value": {
-                "type": "location",
-                "x": 10,
-                "y": 8,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "update_blocks",
-              "value": {
-                "type": "enum",
-                "enum": "TRUE"
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_block",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
-              }
-            },
-            {
-              "name": "locations",
-              "value": {
-                "type": "location",
-                "x": -10,
-                "y": 8,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "update_blocks",
-              "value": {
-                "type": "enum",
-                "enum": "TRUE"
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_block",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
-              }
-            },
-            {
-              "name": "locations",
-              "value": {
-                "type": "location",
-                "x": 10,
-                "y": 8,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "update_blocks",
-              "value": {
-                "type": "enum",
-                "enum": "TRUE"
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
           "values": [
             {
               "name": "block",
@@ -12408,12 +12205,132 @@
               }
             },
             {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 371,
+                "y": 4,
+                "z": -360,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:diamond_block\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 349,
+                "y": 4,
+                "z": -360,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:diamond_block\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 360,
+                "y": 4,
+                "z": -349,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:diamond_block\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 360,
+                "y": 4,
+                "z": -371,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
+              }
+            },
+            {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 5,
-                "y": 4,
-                "z": 69,
+                "x": 344,
+                "y": 5,
+                "z": -376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -12422,9 +12339,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 7,
-                "y": 4,
-                "z": 71,
+                "x": 376,
+                "y": 8,
+                "z": -376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -12438,16 +12355,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:diamond_block\"}"
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -7,
-                "y": 4,
-                "z": 69,
+                "x": 344,
+                "y": 5,
+                "z": -344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -12456,9 +12373,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -5,
-                "y": 4,
-                "z": 71,
+                "x": 376,
+                "y": 8,
+                "z": -344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -12472,16 +12389,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:diamond_block\"}"
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -1,
-                "y": 4,
-                "z": 63,
+                "x": 344,
+                "y": 5,
+                "z": -376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -12490,11 +12407,437 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 1,
-                "y": 4,
-                "z": 65,
+                "x": 344,
+                "y": 8,
+                "z": -344,
                 "yaw": 0,
                 "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 5,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 8,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 5,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 5,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 5,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 5,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 5,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 5,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 5,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 5,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 5,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 9,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 5,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 9,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 5,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 9,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 5,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 9,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 10,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 10,
+                "z": -376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 10,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:soul_lantern\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 10,
+                "z": -344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
               }
             }
           ]
@@ -12513,9 +12856,9 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": 3,
+                "x": 365,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -12543,9 +12886,9 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": -3,
+                "x": 355,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -12573,9 +12916,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 6,
+                "x": 368,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -12584,9 +12927,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 6,
-                "y": 6,
-                "z": 70,
+                "x": 368,
+                "y": 5,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -12607,9 +12950,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": -6,
+                "x": 352,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -12618,9 +12961,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": -6,
-                "y": 6,
-                "z": 70,
+                "x": 352,
+                "y": 5,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -12641,9 +12984,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 0,
+                "x": 360,
                 "y": 5,
-                "z": 64,
+                "z": -368,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -12652,9 +12995,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 0,
-                "y": 6,
-                "z": 64,
+                "x": 360,
+                "y": 5,
+                "z": -368,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -13191,6 +13534,25 @@
               "value": {
                 "type": "number",
                 "number": 32
+              }
+            }
+          ]
+        },
+        {
+          "action": "player_give_items",
+          "values": [
+            {
+              "name": "items",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:cooked_beef\"}"
+              }
+            },
+            {
+              "name": "amount",
+              "value": {
+                "type": "number",
+                "number": 4
               }
             }
           ]
@@ -15134,9 +15496,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 0,
+                "x": 360,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -15145,7 +15507,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 16
+                "number": 26
               }
             },
             {
@@ -15426,9 +15788,9 @@
                   "name": "location",
                   "value": {
                     "type": "location",
-                    "x": 0,
+                    "x": 360,
                     "y": 5,
-                    "z": 70,
+                    "z": -360,
                     "yaw": 0,
                     "pitch": 0
                   }
@@ -15872,9 +16234,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 0,
+                "x": 360,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -15883,7 +16245,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 16
+                "number": 26
               }
             },
             {
@@ -15982,9 +16344,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 0,
+                "x": 360,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -15993,7 +16355,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 16
+                "number": 26
               }
             },
             {
@@ -16046,9 +16408,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 0,
+                "x": 360,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16057,7 +16419,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 16
+                "number": 26
               }
             },
             {
@@ -16127,9 +16489,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 0,
+                "x": 360,
                 "y": 5,
-                "z": 70,
+                "z": -360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16138,7 +16500,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 20
+                "number": 28
               }
             },
             {
@@ -16319,9 +16681,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 155,
+                "x": 339,
                 "y": 1,
-                "z": 55,
+                "z": 339,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16330,9 +16692,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 185,
+                "x": 381,
                 "y": 1,
-                "z": 85,
+                "z": 381,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16353,9 +16715,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 155,
+                "x": 339,
                 "y": 2,
-                "z": 55,
+                "z": 339,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16364,9 +16726,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 185,
+                "x": 381,
                 "y": 2,
-                "z": 85,
+                "z": 381,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16387,9 +16749,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 155,
+                "x": 339,
                 "y": 3,
-                "z": 55,
+                "z": 339,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16398,9 +16760,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 185,
+                "x": 381,
                 "y": 3,
-                "z": 85,
+                "z": 381,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16414,9 +16776,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 158,
+                "x": 344,
                 "y": 5,
-                "z": 58,
+                "z": 344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16425,9 +16787,43 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 182,
-                "y": 16,
-                "z": 82,
+                "x": 376,
+                "y": 24,
+                "z": 376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 4,
+                "z": 344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 4,
+                "z": 376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16448,9 +16844,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 160,
+                "x": 348,
                 "y": 4,
-                "z": 60,
+                "z": 348,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16459,9 +16855,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 180,
+                "x": 372,
                 "y": 4,
-                "z": 80,
+                "z": 372,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16475,16 +16871,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
+                "item": "{Count:1b,id:\"minecraft:waxed_cut_copper\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 160,
+                "x": 363,
                 "y": 4,
-                "z": 60,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16493,9 +16889,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 180,
+                "x": 371,
                 "y": 4,
-                "z": 60,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16509,16 +16905,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
+                "item": "{Count:1b,id:\"minecraft:waxed_cut_copper\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 160,
+                "x": 349,
                 "y": 4,
-                "z": 80,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16527,9 +16923,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 180,
+                "x": 357,
                 "y": 4,
-                "z": 80,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16543,16 +16939,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
+                "item": "{Count:1b,id:\"minecraft:waxed_cut_copper\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 160,
+                "x": 360,
                 "y": 4,
-                "z": 60,
+                "z": 363,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16561,9 +16957,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 160,
+                "x": 360,
                 "y": 4,
-                "z": 80,
+                "z": 371,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16577,16 +16973,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
+                "item": "{Count:1b,id:\"minecraft:waxed_cut_copper\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 180,
+                "x": 360,
                 "y": 4,
-                "z": 60,
+                "z": 349,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16595,179 +16991,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 180,
+                "x": 360,
                 "y": 4,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 164,
-                "y": 4,
-                "z": 64,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 176,
-                "y": 4,
-                "z": 76,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 173,
-                "y": 4,
-                "z": 70,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 178,
-                "y": 4,
-                "z": 70,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 162,
-                "y": 4,
-                "z": 70,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 167,
-                "y": 4,
-                "z": 70,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 170,
-                "y": 4,
-                "z": 73,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 170,
-                "y": 4,
-                "z": 78,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gilded_blackstone\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 170,
-                "y": 4,
-                "z": 62,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 170,
-                "y": 4,
-                "z": 67,
+                "z": 357,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16788,9 +17014,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 168,
+                "x": 357,
                 "y": 4,
-                "z": 68,
+                "z": 357,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16799,9 +17025,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 172,
+                "x": 363,
                 "y": 4,
-                "z": 72,
+                "z": 363,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16822,9 +17048,129 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": 170,
+                "x": 360,
                 "y": 5,
-                "z": 70,
+                "z": 360,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:gold_block\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 371,
+                "y": 4,
+                "z": 360,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:gold_block\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 349,
+                "y": 4,
+                "z": 360,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:gold_block\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 360,
+                "y": 4,
+                "z": 371,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "update_blocks",
+              "value": {
+                "type": "enum",
+                "enum": "TRUE"
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_block",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:gold_block\"}"
+              }
+            },
+            {
+              "name": "locations",
+              "value": {
+                "type": "location",
+                "x": 360,
+                "y": 4,
+                "z": 349,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16845,16 +17191,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 160,
+                "x": 344,
                 "y": 5,
-                "z": 60,
+                "z": 344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16863,9 +17209,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 180,
-                "y": 5,
-                "z": 60,
+                "x": 376,
+                "y": 8,
+                "z": 344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16879,16 +17225,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 160,
+                "x": 344,
                 "y": 5,
-                "z": 80,
+                "z": 376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16897,9 +17243,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 180,
-                "y": 5,
-                "z": 80,
+                "x": 376,
+                "y": 8,
+                "z": 376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16913,16 +17259,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 160,
+                "x": 344,
                 "y": 5,
-                "z": 60,
+                "z": 344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16931,9 +17277,43 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 160,
+                "x": 344,
+                "y": 8,
+                "z": 376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:tuff_bricks\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 376,
                 "y": 5,
-                "z": 80,
+                "z": 344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 8,
+                "z": 376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16947,16 +17327,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 180,
+                "x": 344,
                 "y": 5,
-                "z": 60,
+                "z": 344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16965,9 +17345,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 180,
+                "x": 376,
                 "y": 5,
-                "z": 80,
+                "z": 344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -16981,152 +17361,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 160,
-                "y": 6,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 180,
-                "y": 6,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 160,
-                "y": 6,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 180,
-                "y": 6,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 160,
-                "y": 6,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 160,
-                "y": 6,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:polished_blackstone_brick_wall\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 180,
-                "y": 6,
-                "z": 60,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 180,
-                "y": 6,
-                "z": 80,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:chiseled_deepslate\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 160,
+                "x": 344,
                 "y": 5,
-                "z": 60,
+                "z": 376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17135,9 +17379,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 160,
-                "y": 7,
-                "z": 60,
+                "x": 376,
+                "y": 5,
+                "z": 376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17151,16 +17395,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:chiseled_deepslate\"}"
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 180,
+                "x": 344,
                 "y": 5,
-                "z": 60,
+                "z": 344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17169,9 +17413,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 180,
-                "y": 7,
-                "z": 60,
+                "x": 344,
+                "y": 5,
+                "z": 376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17185,16 +17429,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:chiseled_deepslate\"}"
+                "item": "{Count:1b,id:\"minecraft:polished_tuff\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 160,
+                "x": 376,
                 "y": 5,
-                "z": 80,
+                "z": 344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17203,9 +17447,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 160,
-                "y": 7,
-                "z": 80,
+                "x": 376,
+                "y": 5,
+                "z": 376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17219,16 +17463,16 @@
               "name": "block",
               "value": {
                 "type": "item",
-                "item": "{Count:1b,id:\"minecraft:chiseled_deepslate\"}"
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
               }
             },
             {
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 180,
+                "x": 344,
                 "y": 5,
-                "z": 80,
+                "z": 344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17237,9 +17481,111 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 180,
-                "y": 7,
-                "z": 80,
+                "x": 344,
+                "y": 9,
+                "z": 344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 5,
+                "z": 344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 9,
+                "z": 344,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 5,
+                "z": 376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 344,
+                "y": 9,
+                "z": 376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            }
+          ]
+        },
+        {
+          "action": "game_set_region",
+          "values": [
+            {
+              "name": "block",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:chiseled_tuff\"}"
+              }
+            },
+            {
+              "name": "pos_1",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 5,
+                "z": 376,
+                "yaw": 0,
+                "pitch": 0
+              }
+            },
+            {
+              "name": "pos_2",
+              "value": {
+                "type": "location",
+                "x": 376,
+                "y": 9,
+                "z": 376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17260,9 +17606,9 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": 160,
-                "y": 8,
-                "z": 60,
+                "x": 344,
+                "y": 10,
+                "z": 344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17290,9 +17636,9 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": 180,
-                "y": 8,
-                "z": 60,
+                "x": 376,
+                "y": 10,
+                "z": 344,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17320,9 +17666,9 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": 160,
-                "y": 8,
-                "z": 80,
+                "x": 344,
+                "y": 10,
+                "z": 376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17350,9 +17696,9 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": 180,
-                "y": 8,
-                "z": 80,
+                "x": 376,
+                "y": 10,
+                "z": 376,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17362,108 +17708,6 @@
               "value": {
                 "type": "enum",
                 "enum": "TRUE"
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gold_block\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 175,
-                "y": 4,
-                "z": 69,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 177,
-                "y": 4,
-                "z": 71,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gold_block\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 163,
-                "y": 4,
-                "z": 69,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 165,
-                "y": 4,
-                "z": 71,
-                "yaw": 0,
-                "pitch": 0
-              }
-            }
-          ]
-        },
-        {
-          "action": "game_set_region",
-          "values": [
-            {
-              "name": "block",
-              "value": {
-                "type": "item",
-                "item": "{Count:1b,id:\"minecraft:gold_block\"}"
-              }
-            },
-            {
-              "name": "pos_1",
-              "value": {
-                "type": "location",
-                "x": 169,
-                "y": 4,
-                "z": 63,
-                "yaw": 0,
-                "pitch": 0
-              }
-            },
-            {
-              "name": "pos_2",
-              "value": {
-                "type": "location",
-                "x": 171,
-                "y": 4,
-                "z": 65,
-                "yaw": 0,
-                "pitch": 0
               }
             }
           ]
@@ -17482,9 +17726,9 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": 173,
+                "x": 365,
                 "y": 5,
-                "z": 70,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17512,9 +17756,9 @@
               "name": "locations",
               "value": {
                 "type": "location",
-                "x": 167,
+                "x": 355,
                 "y": 5,
-                "z": 70,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17542,9 +17786,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 176,
+                "x": 368,
                 "y": 5,
-                "z": 70,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17553,9 +17797,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 176,
-                "y": 6,
-                "z": 70,
+                "x": 368,
+                "y": 5,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17576,9 +17820,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 164,
+                "x": 352,
                 "y": 5,
-                "z": 70,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17587,9 +17831,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 164,
-                "y": 6,
-                "z": 70,
+                "x": 352,
+                "y": 5,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17610,9 +17854,9 @@
               "name": "pos_1",
               "value": {
                 "type": "location",
-                "x": 170,
+                "x": 360,
                 "y": 5,
-                "z": 64,
+                "z": 352,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -17621,9 +17865,9 @@
               "name": "pos_2",
               "value": {
                 "type": "location",
-                "x": 170,
-                "y": 6,
-                "z": 64,
+                "x": 360,
+                "y": 5,
+                "z": 352,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -18160,6 +18404,25 @@
               "value": {
                 "type": "number",
                 "number": 32
+              }
+            }
+          ]
+        },
+        {
+          "action": "player_give_items",
+          "values": [
+            {
+              "name": "items",
+              "value": {
+                "type": "item",
+                "item": "{Count:1b,id:\"minecraft:cooked_beef\"}"
+              }
+            },
+            {
+              "name": "amount",
+              "value": {
+                "type": "number",
+                "number": 4
               }
             }
           ]
@@ -20103,9 +20366,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 170,
+                "x": 360,
                 "y": 5,
-                "z": 70,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -20114,7 +20377,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 16
+                "number": 26
               }
             },
             {
@@ -20395,9 +20658,9 @@
                   "name": "location",
                   "value": {
                     "type": "location",
-                    "x": 170,
+                    "x": 360,
                     "y": 5,
-                    "z": 70,
+                    "z": 360,
                     "yaw": 0,
                     "pitch": 0
                   }
@@ -20841,9 +21104,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 170,
+                "x": 360,
                 "y": 5,
-                "z": 70,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -20852,7 +21115,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 16
+                "number": 26
               }
             },
             {
@@ -20951,9 +21214,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 170,
+                "x": 360,
                 "y": 5,
-                "z": 70,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -20962,7 +21225,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 16
+                "number": 26
               }
             },
             {
@@ -21015,9 +21278,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 170,
+                "x": 360,
                 "y": 5,
-                "z": 70,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -21026,7 +21289,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 16
+                "number": 26
               }
             },
             {
@@ -21096,9 +21359,9 @@
               "name": "location",
               "value": {
                 "type": "location",
-                "x": 170,
+                "x": 360,
                 "y": 5,
-                "z": 70,
+                "z": 360,
                 "yaw": 0,
                 "pitch": 0
               }
@@ -21107,7 +21370,7 @@
               "name": "range",
               "value": {
                 "type": "number",
-                "number": 20
+                "number": 28
               }
             },
             {
